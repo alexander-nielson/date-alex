@@ -50,7 +50,7 @@ function Find-Gcloud {
             return $exe
         }
     }
-    throw "gcloud CLI not found. Install Google Cloud SDK (`winget install Google.CloudSDK`) and re-run."
+    throw "gcloud CLI not found. Install Google Cloud SDK ('winget install Google.CloudSDK') and re-run."
 }
 
 function Invoke-Gcloud {
@@ -86,8 +86,13 @@ function Add-SecretVersionFromString {
 }
 
 function New-HexSecret32 {
-    $bytes = [byte[]]::new(32)
-    [System.Security.Cryptography.RandomNumberGenerator]::Fill($bytes)
+    $bytes = New-Object byte[] 32
+    $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    try {
+        $rng.GetBytes($bytes)
+    } finally {
+        $rng.Dispose()
+    }
     return ([System.BitConverter]::ToString($bytes)).Replace("-", "").ToLowerInvariant()
 }
 
@@ -188,7 +193,10 @@ foreach ($secretName in $Secrets) {
 
 $MissingVersions = @()
 foreach ($secretName in $Secrets) {
-    $ver = (& gcloud secrets versions list $secretName --limit=1 --format="value(name)") | Select-Object -First 1
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    $ver = (& gcloud secrets versions list $secretName --limit=1 --format="value(name)" 2>$null) | Select-Object -First 1
+    $ErrorActionPreference = $prev
     if ([string]::IsNullOrWhiteSpace($ver)) {
         if ($InitPlaceholders) {
             if ($secretName -eq "CF_ORIGIN_SECRET") {
@@ -261,7 +269,7 @@ if (-not (Test-Gcloud builds triggers describe "deploy-datealex-main")) {
 if ($SkipInitialDeploy) {
     Write-Host ""
     Write-Host "==> Skipping initial manual deploy (-SkipInitialDeploy set)." -ForegroundColor Cyan
-    Write-Host "    Next: push 'staging' to GitHub (`git push -u origin staging`) to trigger Cloud Build for datealex-app-staging!" -ForegroundColor Green
+    Write-Host "    Next: push 'staging' to GitHub ('git push -u origin staging') to trigger Cloud Build for datealex-app-staging!" -ForegroundColor Green
     return
 }
 
@@ -295,3 +303,4 @@ if (-not (Test-Gcloud beta run domain-mappings describe --domain=$StagingDomain 
 Invoke-Gcloud run services update "datealex-app-staging" --region=$Region --no-default-url
 
 Write-Host "==> Setup complete!" -ForegroundColor Green
+
