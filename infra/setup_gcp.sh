@@ -143,9 +143,9 @@ EOF
   exit 0
 fi
 
-echo "==> 8. Building & deploying initial images for main & staging..."
+echo "==> 8. Building & deploying initial images for main & staging in ${REGION}..."
 BOOTSTRAP_TAG="${REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${AR_REPO}/app:bootstrap"
-gcloud builds submit --tag "${BOOTSTRAP_TAG}" .
+gcloud builds submit --region="${REGION}" --tag "${BOOTSTRAP_TAG}" .
 
 deploy_service() {
   local svc="$1"
@@ -194,30 +194,47 @@ echo "==> 10. DNS records to enter in Cloudflare (start Grey-Cloud for ACME cert
 gcloud beta run domain-mappings describe --domain="${PROD_DOMAIN}" --region="${REGION}" --format="table(status.resourceRecords)"
 gcloud beta run domain-mappings describe --domain="${STAGING_DOMAIN}" --region="${REGION}" --format="table(status.resourceRecords)"
 
-echo "==> 11. Creating Cloud Build GitHub triggers (requires GitHub App repo connection once in GCP Console)..."
+echo "==> 11. Creating Cloud Build GitHub triggers in ${REGION} (2nd-gen repository)..."
 SA_RESOURCE="projects/${GCP_PROJECT_ID}/serviceAccounts/${DEPLOYER_SA}"
 
-if ! gcloud builds triggers describe "deploy-datealex-main" >/dev/null 2>&1; then
-  gcloud builds triggers create github \
-    --name="deploy-datealex-main" \
-    --repo-owner="${GITHUB_OWNER}" \
-    --repo-name="${GITHUB_REPO}" \
-    --branch-pattern="^main$" \
-    --build-config="cloudbuild.yaml" \
-    --service-account="${SA_RESOURCE}" \
-    --substitutions="_REGION=${REGION},_AR_REPO=${AR_REPO},_SERVICE_NAME=datealex-app-main,_ENV=production,_BASE_URL=https://${PROD_DOMAIN},_FIRESTORE_COLLECTION=threads,_TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY}" || \
-    echo "    [NOTE] Connect GitHub repo ${GITHUB_OWNER}/${GITHUB_REPO} in GCP Console -> Cloud Build -> Repositories, then re-run this script to create triggers."
-fi
+REGIONAL_REPO=""
+for conn in $(gcloud builds connections list --region="${REGION}" --format="value(name)" 2>/dev/null || true); do
+  conn_id="${conn##*/}"
+  while IFS=, read -r repo_path remote_uri; do
+    if [[ "${remote_uri}" == *"${GITHUB_OWNER}/${GITHUB_REPO}"* ]]; then
+      REGIONAL_REPO="${repo_path}"
+      break
+    fi
+  done < <(gcloud builds repositories list --connection="${conn_id}" --region="${REGION}" --format="csv[no-heading](name,remoteUri)" 2>/dev/null || true)
+  if [[ -n "${REGIONAL_REPO}" ]]; then
+    break
+  fi
+done
 
-if ! gcloud builds triggers describe "deploy-datealex-staging" >/dev/null 2>&1; then
-  gcloud builds triggers create github \
-    --name="deploy-datealex-staging" \
-    --repo-owner="${GITHUB_OWNER}" \
-    --repo-name="${GITHUB_REPO}" \
-    --branch-pattern="^staging$" \
-    --build-config="cloudbuild.yaml" \
-    --service-account="${SA_RESOURCE}" \
-    --substitutions="_REGION=${REGION},_AR_REPO=${AR_REPO},_SERVICE_NAME=datealex-app-staging,_ENV=staging,_BASE_URL=https://${STAGING_DOMAIN},_FIRESTORE_COLLECTION=staging_threads,_TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY}" || true
+if [[ -z "${REGIONAL_REPO}" ]]; then
+  echo "    [NOTE] Link ${GITHUB_OWNER}/${GITHUB_REPO} under Cloud Build -> Repositories (2nd gen) in region ${REGION}, then re-run this script."
+else
+  if ! gcloud builds triggers describe "deploy-datealex-main" --region="${REGION}" >/dev/null 2>&1; then
+    gcloud builds triggers create github \
+      --name="deploy-datealex-main" \
+      --region="${REGION}" \
+      --repository="${REGIONAL_REPO}" \
+      --branch-pattern="^main$" \
+      --build-config="cloudbuild.yaml" \
+      --service-account="${SA_RESOURCE}" \
+      --substitutions="_REGION=${REGION},_AR_REPO=${AR_REPO},_SERVICE_NAME=datealex-app-main,_ENV=production,_BASE_URL=https://${PROD_DOMAIN},_FIRESTORE_COLLECTION=threads,_TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY}"
+  fi
+
+  if ! gcloud builds triggers describe "deploy-datealex-staging" --region="${REGION}" >/dev/null 2>&1; then
+    gcloud builds triggers create github \
+      --name="deploy-datealex-staging" \
+      --region="${REGION}" \
+      --repository="${REGIONAL_REPO}" \
+      --branch-pattern="^staging$" \
+      --build-config="cloudbuild.yaml" \
+      --service-account="${SA_RESOURCE}" \
+      --substitutions="_REGION=${REGION},_AR_REPO=${AR_REPO},_SERVICE_NAME=datealex-app-staging,_ENV=staging,_BASE_URL=https://${STAGING_DOMAIN},_FIRESTORE_COLLECTION=staging_threads,_TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY}"
+  fi
 fi
 
 echo "==> Setup complete!"

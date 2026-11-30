@@ -22,6 +22,7 @@ param(
     [string]$MediaBucket = "",
     [string]$GitHubOwner = "alexander-nielson",
     [string]$GitHubRepo = "date-alex",
+    [string]$CloudBuildConnection = "",
     [string]$TurnstileSiteKey = "",
 
     [switch]$InitPlaceholders,
@@ -228,54 +229,94 @@ if ($MissingVersions.Count -gt 0) {
     return
 }
 
-Write-Host "==> 8. Creating Cloud Build GitHub triggers (staging & main)..." -ForegroundColor Cyan
-$SaResource = "projects/$ProjectId/serviceAccounts/$DeployerSA"
-
-if (-not (Test-Gcloud builds triggers describe "deploy-datealex-staging")) {
+function Find-RegionalGitHubRepo {
+    param(
+        [string]$RegionName,
+        [string]$ConnectionOverride,
+        [string]$Owner,
+        [string]$Repo
+    )
     $prev = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
-    & gcloud builds triggers create github `
-        --name="deploy-datealex-staging" `
-        --repo-owner=$GitHubOwner `
-        --repo-name=$GitHubRepo `
-        --branch-pattern="^staging$" `
-        --build-config="cloudbuild.yaml" `
-        --service-account=$SaResource `
-        --substitutions="_REGION=$Region,_AR_REPO=$ArRepo,_SERVICE_NAME=datealex-app-staging,_ENV=staging,_BASE_URL=https://$StagingDomain,_FIRESTORE_COLLECTION=staging_threads,_TURNSTILE_SITE_KEY=$TurnstileSiteKey"
-    $stagingTriggerExit = $LASTEXITCODE
-    $ErrorActionPreference = $prev
-    if ($stagingTriggerExit -ne 0) {
-        Write-Host ""
-        Write-Host "[ACTION NEEDED] Connect GitHub repo $GitHubOwner/$GitHubRepo in GCP Console:" -ForegroundColor Yellow
-        Write-Host "  https://console.cloud.google.com/cloud-build/triggers/connect?project=$ProjectId" -ForegroundColor Cyan
-        Write-Host "Select 'GitHub (Cloud Build GitHub App)', authorize $GitHubOwner/$GitHubRepo, then re-run this script!" -ForegroundColor Yellow
+    try {
+        $connections = @()
+        if (-not [string]::IsNullOrWhiteSpace($ConnectionOverride)) {
+            $connections = @($ConnectionOverride)
+        } else {
+            $rawConns = & gcloud builds connections list --region=$RegionName --format="value(name)" 2>$null
+            if ($LASTEXITCODE -eq 0 -and $rawConns) {
+                $connections = @($rawConns | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" })
+            }
+        }
+        $targetSuffix = "$Owner/$Repo.git".ToLowerInvariant()
+        $targetNoGit = "$Owner/$Repo".ToLowerInvariant()
+        foreach ($conn in $connections) {
+            $connId = ($conn -split "/")[-1]
+            $reposCsv = & gcloud builds repositories list --connection=$connId --region=$RegionName --format="csv[no-heading](name,remoteUri)" 2>$null
+            if ($LASTEXITCODE -ne 0 -or -not $reposCsv) { continue }
+            foreach ($line in $reposCsv) {
+                $parts = $line -split ",", 2
+                if ($parts.Count -ne 2) { continue }
+                $repoPath = $parts[0].Trim()
+                $uri = $parts[1].Trim().ToLowerInvariant()
+                if ($uri.EndsWith($targetSuffix) -or $uri.EndsWith($targetNoGit)) {
+                    return $repoPath
+                }
+            }
+        }
+        return ""
+    } finally {
+        $ErrorActionPreference = $prev
     }
 }
 
-if (-not (Test-Gcloud builds triggers describe "deploy-datealex-main")) {
-    $prev = $ErrorActionPreference
-    $ErrorActionPreference = "Continue"
-    & gcloud builds triggers create github `
-        --name="deploy-datealex-main" `
-        --repo-owner=$GitHubOwner `
-        --repo-name=$GitHubRepo `
-        --branch-pattern="^main$" `
-        --build-config="cloudbuild.yaml" `
-        --service-account=$SaResource `
-        --substitutions="_REGION=$Region,_AR_REPO=$ArRepo,_SERVICE_NAME=datealex-app-main,_ENV=production,_BASE_URL=https://$ProdDomain,_FIRESTORE_COLLECTION=threads,_TURNSTILE_SITE_KEY=$TurnstileSiteKey"
-    $ErrorActionPreference = $prev
+Write-Host "==> 8. Creating Cloud Build GitHub triggers in $Region (staging & main)..." -ForegroundColor Cyan
+$SaResource = "projects/$ProjectId/serviceAccounts/$DeployerSA"
+$RegionalRepoResource = Find-RegionalGitHubRepo -RegionName $Region -ConnectionOverride $CloudBuildConnection -Owner $GitHubOwner -Repo $GitHubRepo
+
+if ([string]::IsNullOrWhiteSpace($RegionalRepoResource)) {
+    Write-Host ""
+    Write-Host "[ACTION NEEDED] No 2nd-gen Cloud Build repository found for $GitHubOwner/$GitHubRepo in $Region." -ForegroundColor Yellow
+    Write-Host "  1. Open: https://console.cloud.google.com/cloud-build/repositories/2nd-gen?project=$ProjectId" -ForegroundColor Cyan
+    Write-Host "  2. Set Region at the top to '$Region' (do NOT use global)." -ForegroundColor Yellow
+    Write-Host "  3. Click 'Create host connection' -> GitHub, then 'Link repository' -> $GitHubOwner/$GitHubRepo." -ForegroundColor Yellow
+    Write-Host "  4. Re-run this exact script to auto-create the '$Region' triggers!" -ForegroundColor Yellow
+} else {
+    Write-Host "    Found 2nd-gen repository in ${Region}: $RegionalRepoResource" -ForegroundColor Green
+
+    if (-not (Test-Gcloud builds triggers describe "deploy-datealex-staging" --region=$Region)) {
+        Invoke-Gcloud builds triggers create github `
+            --name="deploy-datealex-staging" `
+            --region=$Region `
+            --repository=$RegionalRepoResource `
+            --branch-pattern="^staging$" `
+            --build-config="cloudbuild.yaml" `
+            --service-account=$SaResource `
+            --substitutions="_REGION=$Region,_AR_REPO=$ArRepo,_SERVICE_NAME=datealex-app-staging,_ENV=staging,_BASE_URL=https://$StagingDomain,_FIRESTORE_COLLECTION=staging_threads,_TURNSTILE_SITE_KEY=$TurnstileSiteKey"
+    }
+
+    if (-not (Test-Gcloud builds triggers describe "deploy-datealex-main" --region=$Region)) {
+        Invoke-Gcloud builds triggers create github `
+            --name="deploy-datealex-main" `
+            --region=$Region `
+            --repository=$RegionalRepoResource `
+            --branch-pattern="^main$" `
+            --build-config="cloudbuild.yaml" `
+            --service-account=$SaResource `
+            --substitutions="_REGION=$Region,_AR_REPO=$ArRepo,_SERVICE_NAME=datealex-app-main,_ENV=production,_BASE_URL=https://$ProdDomain,_FIRESTORE_COLLECTION=threads,_TURNSTILE_SITE_KEY=$TurnstileSiteKey"
+    }
 }
 
 if ($SkipInitialDeploy) {
     Write-Host ""
     Write-Host "==> Skipping initial manual deploy (-SkipInitialDeploy set)." -ForegroundColor Cyan
-    Write-Host "    Next: push 'staging' to GitHub ('git push -u origin staging') to trigger Cloud Build for datealex-app-staging!" -ForegroundColor Green
+    Write-Host "    Next: push 'staging' to GitHub ('git push -u origin staging') to trigger Cloud Build in $Region for datealex-app-staging!" -ForegroundColor Green
     return
 }
 
-Write-Host "==> 9. Building & deploying initial images..." -ForegroundColor Cyan
+Write-Host "==> 9. Building & deploying initial images in $Region..." -ForegroundColor Cyan
 $BootstrapTag = "$Region-docker.pkg.dev/$ProjectId/$ArRepo/app:bootstrap"
-Invoke-Gcloud builds submit --tag $BootstrapTag .
+Invoke-Gcloud builds submit --region=$Region --tag $BootstrapTag .
 
 function Deploy-Service {
     param([string]$Service, [string]$EnvName, [string]$BaseUrl, [string]$Collection)

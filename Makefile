@@ -17,4 +17,4 @@ docker-build:
 	docker build -t datealex .
 
 deploy:
-	gcloud builds submit --config=cloudbuild.yaml .
+	gcloud builds submit --region=us-west1 --config=cloudbuild.yaml .
