@@ -1,0 +1,77 @@
+package components
+
+import "github.com/alexander-nielson/date-alex/content"
+
+templ ProfileSections(p *content.Profile) {
+	<section id="about" class="mx-auto max-w-5xl px-6 py-16 space-y-20">
+		<!-- Positive Qualities -->
+		<div class="space-y-8">
+			<div class="max-w-2xl">
+				<p class="text-xs font-semibold tracking-widest text-copper uppercase">Who You're Meeting</p>
+				<h2 class="mt-2 font-editorial text-4xl font-semibold text-moonbone">A Few Things You Should Know</h2>
+			</div>
+			<div class="grid gap-6 sm:grid-cols-2">
+				for _, q := range p.PositiveQualities {
+					<article class="tarot-card rounded-2xl p-6 transition-colors hover:border-gold/45">
+						<h3 class="font-editorial text-2xl font-semibold text-moonbone">{ q.Title }</h3>
+						<p class="mt-2 text-sm leading-relaxed text-ash">{ q.Description }</p>
+					</article>
+				}
+			</div>
+		</div>
+
+		<!-- Life Philosophy & Pillars (Charred Grimoire Card) -->
+		<div class="parchment-surface parchment-grain rounded-3xl border border-gold/30 p-8 sm:p-12">
+			<div class="relative z-10 grid gap-8 md:grid-cols-12 md:items-start">
+				<div class="md:col-span-6 space-y-3">
+					<p class="text-xs font-semibold tracking-widest text-gold uppercase">Life Philosophy</p>
+					<h2 class="font-editorial text-3xl sm:text-4xl font-semibold leading-snug text-moonbone">
+						{ p.LifePhilosophy.Summary }
+					</h2>
+				</div>
+				<div class="md:col-span-6">
+					<ul class="space-y-3">
+						for _, pillar := range p.LifePhilosophy.Pillars {
+							<li class="flex items-start gap-3 rounded-xl border border-gold/20 bg-obsidian/70 px-4 py-3 text-sm font-medium text-moonbone">
+								<span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold"></span>
+								<span>{ pillar }</span>
+							</li>
+						}
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<!-- Hobbies & Desired Partner Traits -->
+		<div class="grid gap-10 md:grid-cols-2">
+			<div class="tarot-card rounded-2xl p-7 space-y-5">
+				<div>
+					<p class="text-xs font-semibold tracking-widest text-sage uppercase">Offline &amp; Unplugged</p>
+					<h2 class="mt-1 font-editorial text-3xl font-semibold text-moonbone">Hobbies &amp; Rituals</h2>
+				</div>
+				<ul class="space-y-3">
+					for _, hobby := range p.HobbiesAndFun {
+						<li class="flex items-start gap-3 text-sm leading-relaxed text-ash">
+							<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage"></span>
+							<span>{ hobby }</span>
+						</li>
+					}
+				</ul>
+			</div>
+			<div class="tarot-card rounded-2xl p-7 space-y-5">
+				<div>
+					<p class="text-xs font-semibold tracking-widest text-copper uppercase">Who I'm Hoping to Meet</p>
+					<h2 class="mt-1 font-editorial text-3xl font-semibold text-moonbone">You Might Be My Match If...</h2>
+				</div>
+				<ul class="space-y-3">
+					for _, trait := range p.DesiredPartnerTraits {
+						<li class="flex items-start gap-3 text-sm leading-relaxed text-ash">
+							<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-copper"></span>
+							<span>{ trait }</span>
+						</li>
+					}
+				</ul>
+			</div>
+		</div>
+	</section>
+}

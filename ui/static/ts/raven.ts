@@ -1,0 +1,50 @@
+// Wax seal stamp, parchment fold, and raven flight controller.
+// Triggered automatically when Datastar patches $poemState === 'sealed' onto #raven-stage.
+
+export function initRavenStage(): void {
+  const stage = document.getElementById("raven-stage");
+  if (!stage) return;
+
+  let animated = false;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const revealConfirmation = () => {
+    const slot = document.getElementById("poem-confirmation-slot");
+    if (!slot) return;
+    const pending = slot.querySelector(".poem-reveal-pending");
+    if (pending) {
+      pending.classList.remove("poem-reveal-pending");
+    }
+    const editor = stage.querySelector<HTMLElement>(".parchment-editor-wrap");
+    if (editor) {
+      editor.style.display = "none";
+    }
+  };
+
+  const handleStateChange = () => {
+    const state = stage.getAttribute("data-poem-state");
+    if (state !== "sealed" || animated) return;
+    animated = true;
+
+    if (reducedMotion) {
+      revealConfirmation();
+      return;
+    }
+
+    // Allow wax-seal fold + raven soar choreography (~1.6s) before revealing confirmation card.
+    window.setTimeout(() => {
+      revealConfirmation();
+    }, 1600);
+  };
+
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.type === "attributes" && m.attributeName === "data-poem-state") {
+        handleStateChange();
+      }
+    }
+  });
+
+  observer.observe(stage, { attributes: true });
+  handleStateChange();
+}

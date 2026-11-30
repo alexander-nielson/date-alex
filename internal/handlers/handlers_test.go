@@ -1,0 +1,312 @@
+package handlers
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"regexp"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/alexander-nielson/date-alex/content"
+	"github.com/alexander-nielson/date-alex/internal/security"
+	"github.com/alexander-nielson/date-alex/internal/store"
+)
+
+type spyNotifier struct {
+	created  []*store.Thread
+	replies  []store.Note
+	upgrades []*store.Thread
+}
+
+func (s *spyNotifier) NotifyNewThread(t *store.Thread) { s.created = append(s.created, t) }
+func (s *spyNotifier) NotifyScrollReply(_ *store.Thread, n store.Note) {
+	s.replies = append(s.replies, n)
+}
+func (s *spyNotifier) NotifyPhoneUpgrade(t *store.Thread) { s.upgrades = append(s.upgrades, t) }
+
+func newTestRig(t *testing.T) (*SubmissionHandler, *ScrollHandler, *store.MemoryStore, *spyNotifier, []byte, time.Time) {
+	t.Helper()
+	t.Setenv("ALEX_PHONE_NUMBER", "+15550199999")
+
+	secret := []byte("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")
+	baseNow := time.Unix(1750000000, 0).UTC()
+	mem := store.NewMemoryStore()
+	spy := &spyNotifier{}
+	profile := content.MustLoad()
+
+	sub := &SubmissionHandler{
+		Profile:       profile,
+		Store:         mem,
+		Turnstile:     security.NoopTurnstileVerifier{},
+		Notifier:      spy,
+		SigningSecret: secret,
+		BaseURL:       "https://datealex.love",
+		NowFn:         func() time.Time { return baseNow.Add(10 * time.Second) },
+	}
+	scr := &ScrollHandler{
+		Store:         mem,
+		Turnstile:     security.NoopTurnstileVerifier{},
+		Notifier:      spy,
+		SigningSecret: secret,
+		BaseURL:       "https://datealex.love",
+		NowFn:         func() time.Time { return baseNow.Add(15 * time.Second) },
+	}
+	return sub, scr, mem, spy, secret, baseNow
+}
+
+func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
+	sub, scr, mem, spy, secret, baseNow := newTestRig(t)
+	validTS := security.SignFormTimestamp(baseNow, secret)
+
+	t.Run("poem scroll submission seals and yields private scroll link without PII", func(t *testing.T) {
+		form := url.Values{
+			"form_ts":      {validTS},
+			"anonymous":    {"true"},
+			"sender_name":  {"ShouldBeCleared"},
+			"body":         {"Midnight candles on obsidian stone."},
+			"reply_method": {"scroll"},
+		}
+		req := httptest.NewRequest(http.MethodPost, "/submit/poem", strings.NewReader(form.Encode()))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		rec := httptest.NewRecorder()
+
+		sub.HandlePoem(rec, req)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("status = %d, want 200", rec.Code)
+		}
+		sseBody := rec.Body.String()
+		if !strings.Contains(sseBody, `"poemState":"sealed"`) {
+			t.Fatalf("expected poemState sealed signal patch, got:\n%s", sseBody)
+		}
+		if !strings.Contains(sseBody, "https://datealex.love/scroll/") {
+			t.Fatalf("expected scroll URL in confirmation, got:\n%s", sseBody)
+		}
+		if strings.Contains(sseBody, "+15550199999") {
+			t.Fatal("leaked ALEX_PHONE_NUMBER in SSE response")
+		}
+		if len(spy.created) != 1 || spy.created[0].SenderName != "" {
+			t.Fatalf("expected anonymous poem thread without sender_name, got %+v", spy.created)
+		}
+
+		// Extract token and verify GET /scroll/{token}
+		re := regexp.MustCompile(`https://datealex\.love/scroll/([A-Za-z0-9_-]{22})`)
+		m := re.FindStringSubmatch(sseBody)
+		if len(m) != 2 {
+			t.Fatalf("could not extract scroll token from SSE body:\n%s", sseBody)
+		}
+		token := m[1]
+
+		getReq := httptest.NewRequest(http.MethodGet, "/scroll/"+token, nil)
+		getReq.SetPathValue("token", token)
+		getRec := httptest.NewRecorder()
+		scr.ViewScroll(getRec, getReq)
+		if getRec.Code != http.StatusOK {
+			t.Fatalf("GET /scroll status = %d, want 200", getRec.Code)
+		}
+		if cc := getRec.Header().Get("Cache-Control"); !strings.Contains(cc, "no-store") {
+			t.Errorf("Cache-Control = %q, want no-store", cc)
+		}
+		if robots := getRec.Header().Get("X-Robots-Tag"); robots != "noindex, nofollow" {
+			t.Errorf("X-Robots-Tag = %q, want noindex, nofollow", robots)
+		}
+		if !strings.Contains(getRec.Body.String(), `name="robots" content="noindex, nofollow"`) {
+			t.Errorf("missing robots meta tag")
+		}
+		if strings.Contains(getRec.Body.String(), "+15550199999") {
+			t.Fatal("leaked ALEX_PHONE_NUMBER in /scroll view")
+		}
+	})
+
+	t.Run("date request sms normalizes phone and rejects invalid social_url", func(t *testing.T) {
+		badForm := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Elena"},
+			"date_choice":  {"coffee-stroll"},
+			"social_url":   {"http://insecure.example.com"},
+			"reply_method": {"sms"},
+			"phone":        {"(415) 555-0133"},
+		}
+		reqBad := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(badForm.Encode()))
+		reqBad.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recBad := httptest.NewRecorder()
+		sub.HandleDate(recBad, reqBad)
+		if !strings.Contains(recBad.Body.String(), "https://") {
+			t.Fatalf("expected https:// validation error, got:\n%s", recBad.Body.String())
+		}
+
+		goodForm := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Elena"},
+			"date_choice":  {"custom"},
+			"custom_idea":  {"Midnight tea & tarot walk"},
+			"interests":    {"Coffee & Bookstores", "Art & Museums"},
+			"availability": {"Friday Night"},
+			"social_url":   {"https://instagram.com/elena"},
+			"reply_method": {"sms"},
+			"phone":        {"(415) 555-0133"},
+		}
+		reqGood := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(goodForm.Encode()))
+		reqGood.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recGood := httptest.NewRecorder()
+		sub.HandleDate(recGood, reqGood)
+
+		sse := recGood.Body.String()
+		if !strings.Contains(sse, "Your date invitation is on its way to Alex") {
+			t.Fatalf("expected date confirmation, got:\n%s", sse)
+		}
+		if strings.Contains(sse, "+14155550133") || strings.Contains(sse, "+15550199999") {
+			t.Fatal("phone number leaked in visitor SSE response")
+		}
+
+		last := spy.created[len(spy.created)-1]
+		if last.Phone != "+14155550133" {
+			t.Fatalf("normalized Phone = %q, want +14155550133", last.Phone)
+		}
+		stored, err := mem.Get(reqGood.Context(), last.ID)
+		if err != nil || stored.CustomIdea != "Midnight tea & tarot walk" {
+			t.Fatalf("unexpected stored thread: %+v err=%v", stored, err)
+		}
+	})
+
+	t.Run("message email flow and anti-abuse rejection", func(t *testing.T) {
+		// Fast submit (< 3s)
+		tooFastTS := security.SignFormTimestamp(baseNow.Add(9*time.Second), secret)
+		fastForm := url.Values{
+			"form_ts":      {tooFastTS},
+			"body":         {"Bot fast submit"},
+			"reply_method": {"email"},
+			"email":        {"bot@example.com"},
+		}
+		reqFast := httptest.NewRequest(http.MethodPost, "/submit/message", strings.NewReader(fastForm.Encode()))
+		reqFast.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recFast := httptest.NewRecorder()
+		sub.HandleMessage(recFast, reqFast)
+		if !strings.Contains(recFast.Body.String(), "moment before submitting") {
+			t.Fatalf("expected fast-submit error, got:\n%s", recFast.Body.String())
+		}
+
+		// Honeypot tripped
+		botForm := url.Values{
+			"form_ts":      {validTS},
+			"website_url":  {"https://spam.invalid"},
+			"body":         {"Hello"},
+			"reply_method": {"scroll"},
+		}
+		reqBot := httptest.NewRequest(http.MethodPost, "/submit/message", strings.NewReader(botForm.Encode()))
+		reqBot.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recBot := httptest.NewRecorder()
+		sub.HandleMessage(recBot, reqBot)
+		if !strings.Contains(recBot.Body.String(), "automated submission rejected") {
+			t.Fatalf("expected honeypot error, got:\n%s", recBot.Body.String())
+		}
+
+		// Valid email message
+		okForm := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Clara"},
+			"body":         {"Loved your philosophy pillars."},
+			"reply_method": {"email"},
+			"email":        {"clara@example.com"},
+		}
+		reqOK := httptest.NewRequest(http.MethodPost, "/submit/message", strings.NewReader(okForm.Encode()))
+		reqOK.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recOK := httptest.NewRecorder()
+		sub.HandleMessage(recOK, reqOK)
+		if !strings.Contains(recOK.Body.String(), "digital raven just dispatched a warm receipt") {
+			t.Fatalf("expected email confirmation, got:\n%s", recOK.Body.String())
+		}
+	})
+}
+
+func TestScrollTwoWayReplyAndUpgrade(t *testing.T) {
+	_, scr, mem, spy, secret, baseNow := newTestRig(t)
+	validTS := security.SignFormTimestamp(baseNow, secret)
+
+	id, err := store.NewThreadID()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := mem.Create(t.Context(), &store.Thread{
+		ID:          id,
+		Type:        store.ThreadPoem,
+		CreatedAt:   baseNow,
+		UpdatedAt:   baseNow,
+		ReplyMethod: store.ReplyScroll,
+		Email:       "hidden-visitor@example.com",
+		Messages:    []store.Note{{Author: "visitor", Body: "First note", SentAt: baseNow}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	// Visitor view must NOT leak Email or Phone
+	reqVisitor := httptest.NewRequest(http.MethodGet, "/scroll/"+id, nil)
+	reqVisitor.SetPathValue("token", id)
+	recVisitor := httptest.NewRecorder()
+	scr.ViewScroll(recVisitor, reqVisitor)
+	if strings.Contains(recVisitor.Body.String(), "hidden-visitor@example.com") {
+		t.Fatal("visitor view leaked visitor email")
+	}
+	if strings.Contains(recVisitor.Body.String(), "Seal Alex") {
+		t.Fatal("visitor view must not render admin reply button")
+	}
+
+	// Admin view with valid HMAC token
+	adminMAC := security.SignAdminToken(id, secret)
+	reqAdmin := httptest.NewRequest(http.MethodGet, "/scroll/"+id+"?admin="+adminMAC, nil)
+	reqAdmin.SetPathValue("token", id)
+	recAdmin := httptest.NewRecorder()
+	scr.ViewScroll(recAdmin, reqAdmin)
+	if !strings.Contains(recAdmin.Body.String(), "Write Back as Alex") {
+		t.Fatalf("expected admin reply composer")
+	}
+
+	// Admin posts reply
+	adminReplyForm := url.Values{
+		"admin": {adminMAC},
+		"body":  {"Thank you for writing—would love to meet."},
+	}
+	reqAdminPost := httptest.NewRequest(http.MethodPost, "/scroll/"+id+"/reply", strings.NewReader(adminReplyForm.Encode()))
+	reqAdminPost.SetPathValue("token", id)
+	reqAdminPost.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	recAdminPost := httptest.NewRecorder()
+	scr.HandleReply(recAdminPost, reqAdminPost)
+	if !strings.Contains(recAdminPost.Body.String(), "Thank you for writing") {
+		t.Fatalf("expected admin reply in SSE patch, got:\n%s", recAdminPost.Body.String())
+	}
+
+	// Visitor posts follow-up reply (triggers NotifyScrollReply)
+	visitorReplyForm := url.Values{
+		"form_ts": {validTS},
+		"body":    {"Saturday afternoon works great!"},
+	}
+	reqVisitorPost := httptest.NewRequest(http.MethodPost, "/scroll/"+id+"/reply", strings.NewReader(visitorReplyForm.Encode()))
+	reqVisitorPost.SetPathValue("token", id)
+	reqVisitorPost.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	recVisitorPost := httptest.NewRecorder()
+	scr.HandleReply(recVisitorPost, reqVisitorPost)
+	if len(spy.replies) != 1 || spy.replies[0].Author != "visitor" {
+		t.Fatalf("expected visitor scroll reply notification, got %+v", spy.replies)
+	}
+
+	// Visitor upgrades scroll with phone number
+	upgradeForm := url.Values{
+		"form_ts": {validTS},
+		"phone":   {"206-555-0188"},
+	}
+	reqUpgrade := httptest.NewRequest(http.MethodPost, "/scroll/"+id+"/upgrade", strings.NewReader(upgradeForm.Encode()))
+	reqUpgrade.SetPathValue("token", id)
+	reqUpgrade.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	recUpgrade := httptest.NewRecorder()
+	scr.HandleUpgrade(recUpgrade, reqUpgrade)
+	if !strings.Contains(recUpgrade.Body.String(), "Number shared privately with Alex") {
+		t.Fatalf("expected upgrade confirmation, got:\n%s", recUpgrade.Body.String())
+	}
+	if strings.Contains(recUpgrade.Body.String(), "2065550188") || strings.Contains(recUpgrade.Body.String(), "+15550199999") {
+		t.Fatal("upgrade SSE leaked phone number")
+	}
+	if len(spy.upgrades) != 1 || spy.upgrades[0].Phone != "+12065550188" {
+		t.Fatalf("expected upgrade notification with normalized phone, got %+v", spy.upgrades)
+	}
+}

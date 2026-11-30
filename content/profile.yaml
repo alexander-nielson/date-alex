@@ -1,0 +1,64 @@
+hero:
+  headline: "Hi, I'm Alex Nielson."
+  subheadline: "Off social media, big on real life. Built this quiet corner of the internet to meet someone great."
+  intro_video_url: "https://media.datealex.love/intro.mp4"
+  portrait_url: "https://media.datealex.love/alex-portrait.webp"
+
+positive_qualities:
+  - title: "Intentional & Present"
+    description: "No doomscrolling across the dinner table—when we're hanging out, you have my full attention."
+  - title: "Curious Builder"
+    description: "I love understanding how things work, making things from scratch, and turning small ideas into real memories."
+  - title: "Warm & Steady"
+    description: "Clear communication, zero mixed signals, and someone you can genuinely rely on when life gets busy."
+  - title: "Playful Optimist"
+    description: "Serious about showing up for the people I care about, never too serious to laugh at a detour."
+
+hobbies_and_fun:
+  - "Cooking slow Sunday dinners from scratch (and trying bold street food)"
+  - "Morning espresso walks & hunting down independent bookstores"
+  - "Weekend mountain drives, scenic overlooks, and spontaneous road trips"
+  - "Building thoughtful software & tinkering with tactile creative projects"
+  - "Live music, cozy trivia nights, and unhurried conversations over tea"
+
+life_philosophy:
+  summary: "Life feels richest offline—shared slowly with people who care deeply, stay curious, and choose kindness on purpose."
+  pillars:
+    - "Curiosity over judgment"
+    - "Presence over distraction"
+    - "Directness wrapped in warmth"
+    - "Shared adventures over curated appearances"
+
+desired_partner_traits:
+  - "Kind, communicative, and emotionally grounded"
+  - "Genuinely curious about the world and up for spontaneous adventures"
+  - "Values real-world connection more than social media feeds"
+  - "Brings warmth, humor, and her own passions to the table"
+
+interest_tags:
+  - "Coffee & Bookstores"
+  - "Cooking Together"
+  - "Live Music"
+  - "Sunset Walks"
+  - "Art & Museums"
+  - "Hiking & Nature"
+  - "Board Games"
+  - "Street Tacos"
+
+curated_dates:
+  - slug: "coffee-stroll"
+    title: "Local Coffee & Bookstore Stroll"
+    vibe: "Low-key, 45–60 mins, easy conversation"
+  - slug: "sunset-tacos"
+    title: "Street Tacos & Sunset Overlook"
+    vibe: "Casual, scenic, zero pressure"
+  - slug: "custom"
+    title: "Pitch Your Own Idea"
+    vibe: "You pick the spot—I'm game"
+
+availability_presets:
+  - "Weekday Evenings"
+  - "Friday Night"
+  - "Saturday Morning"
+  - "Saturday Evening"
+  - "Sunday Afternoon"

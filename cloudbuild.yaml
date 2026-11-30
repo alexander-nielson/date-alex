@@ -1,0 +1,65 @@
+# GCP Cloud Build CI/CD pipeline for datealex.love
+# Automatically builds, tests, and deploys:
+#   - main    -> Cloud Run service `datealex-app-main`    (https://datealex.love, ENV=production, collection=threads)
+#   - staging -> Cloud Run service `datealex-app-staging` (https://staging.datealex.love, ENV=staging, collection=staging_threads)
+
+substitutions:
+  _REGION: us-west1
+  _AR_REPO: datealex
+  _SERVICE_NAME: datealex-app-${BRANCH_NAME}
+  _ENV: production
+  _BASE_URL: https://datealex.love
+  _FIRESTORE_COLLECTION: threads
+  _TURNSTILE_SITE_KEY: ""
+
+steps:
+  # 1. Multi-stage Docker build (runs Tailwind v4, esbuild, templ generate, and `go test -race ./...`)
+  - name: gcr.io/cloud-builders/docker
+    id: build-and-test
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/app:$COMMIT_SHA
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/app:${BRANCH_NAME}-latest
+      - .
+
+  # 2. Push commit-tagged and branch-latest images to Artifact Registry
+  - name: gcr.io/cloud-builders/docker
+    id: push-images
+    waitFor: ["build-and-test"]
+    args:
+      - push
+      - --all-tags
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/app
+
+  # 3. Deploy to Cloud Run using least-privilege runtime SA and Secret Manager bindings
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    id: deploy-cloud-run
+    waitFor: ["push-images"]
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE_NAME}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/app:$COMMIT_SHA
+      - --region=${_REGION}
+      - --platform=managed
+      - --service-account=datealex-runner@${PROJECT_ID}.iam.gserviceaccount.com
+      - --min-instances=0
+      - --max-instances=3
+      - --cpu=1
+      - --memory=256Mi
+      - --concurrency=80
+      - --timeout=60
+      - --allow-unauthenticated
+      - --no-default-url
+      - --set-env-vars=ENV=${_ENV},BASE_URL=${_BASE_URL},GCP_PROJECT_ID=${PROJECT_ID},FIRESTORE_DATABASE_ID=(default),FIRESTORE_COLLECTION=${_FIRESTORE_COLLECTION},TURNSTILE_SITE_KEY=${_TURNSTILE_SITE_KEY}
+      - --set-secrets=CF_ORIGIN_SECRET=CF_ORIGIN_SECRET:latest,TURNSTILE_SECRET_KEY=TURNSTILE_SECRET_KEY:latest,ADMIN_SIGNING_SECRET=ADMIN_SIGNING_SECRET:latest,ALEX_PHONE_NUMBER=ALEX_PHONE_NUMBER:latest,ALEX_ALERT_EMAIL=ALEX_ALERT_EMAIL:latest,RESEND_API_KEY=RESEND_API_KEY:latest,PUSHOVER_APP_TOKEN=PUSHOVER_APP_TOKEN:latest,PUSHOVER_USER_KEY=PUSHOVER_USER_KEY:latest
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/app:$COMMIT_SHA
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/app:${BRANCH_NAME}-latest
+
+options:
+  logging: CLOUD_LOGGING_ONLY

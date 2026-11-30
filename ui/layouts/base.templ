@@ -1,0 +1,81 @@
+package layouts
+
+// PageMeta configures head metadata, SEO flags, and Turnstile script inclusion.
+type PageMeta struct {
+	Title            string
+	Description      string
+	BaseURL          string
+	NoIndex          bool
+	TurnstileSiteKey string
+}
+
+templ Base(meta PageMeta) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<title>{ meta.Title }</title>
+			<meta name="description" content={ meta.Description }/>
+			if meta.NoIndex {
+				<meta name="robots" content="noindex, nofollow"/>
+			}
+			<meta property="og:title" content={ meta.Title }/>
+			<meta property="og:description" content={ meta.Description }/>
+			<meta property="og:type" content="website"/>
+			if meta.BaseURL != "" {
+				<meta property="og:url" content={ meta.BaseURL }/>
+			}
+			<link rel="preconnect" href="https://fonts.googleapis.com"/>
+			<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+			<link
+				href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+				rel="stylesheet"
+			/>
+			<link rel="stylesheet" href="/static/styles.css"/>
+			<script type="module" src="/static/datastar.js"></script>
+			<script src="/static/main.js" defer></script>
+			if meta.TurnstileSiteKey != "" {
+				<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+			}
+		</head>
+		<body class="min-h-screen bg-obsidian text-moonbone selection:bg-copper/30 selection:text-moonbone">
+			<!-- SVG paper grain filter tuned for charred/smoked vellum -->
+			<svg class="hidden" aria-hidden="true" width="0" height="0">
+				<filter id="parchment-grain">
+					<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" result="noise"></feTurbulence>
+					<feDiffuseLighting in="noise" lighting-color="#c9a256" surfaceScale="1.2">
+						<feDistantLight azimuth="45" elevation="52"></feDistantLight>
+					</feDiffuseLighting>
+				</filter>
+			</svg>
+			<header class="sticky top-0 z-30 border-b border-gold/20 bg-obsidian/90 backdrop-blur-md">
+				<div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+					<a href="/" class="font-arcane text-xl tracking-wider text-moonbone hover:text-gold transition-colors">
+						datealex<span class="text-copper">.love</span>
+					</a>
+					<nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-ash">
+						<a href="/#about" class="hover:text-moonbone transition-colors">About Alex</a>
+						<a href="/#date-builder" class="hover:text-moonbone transition-colors">Plan a Date</a>
+						<a href="/#parchment-poem" class="hover:text-moonbone transition-colors">Smoked Scroll</a>
+					</nav>
+					<a
+						href="/#date-builder"
+						class="rounded-full border border-gold/35 bg-wax px-4 py-2 text-xs font-semibold tracking-wider text-moonbone uppercase hover:bg-wax-hover transition-colors"
+					>
+						Say Hello
+					</a>
+				</div>
+			</header>
+			<main>
+				{ children... }
+			</main>
+			<footer class="mt-20 border-t border-gold/20 bg-grimoire/70 py-10">
+				<div class="mx-auto max-w-5xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ash">
+					<p class="font-editorial text-lg italic text-moonbone">Crafted offline-first by Alex Nielson</p>
+					<p class="text-xs">No tracking pixels, no algorithmic feeds — just real conversation.</p>
+				</div>
+			</footer>
+		</body>
+	</html>
+}
