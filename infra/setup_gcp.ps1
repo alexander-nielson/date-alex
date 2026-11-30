@@ -23,7 +23,7 @@ param(
     [string]$GitHubOwner = "alexander-nielson",
     [string]$GitHubRepo = "date-alex",
     [string]$CloudBuildConnection = "",
-    [string]$TurnstileSiteKey = "",
+    [string]$TurnstileSiteKey = "0x4AAAAAAGZGtyjuXz-F1kcQ",
 
     [switch]$InitPlaceholders,
     [switch]$SkipInitialDeploy
