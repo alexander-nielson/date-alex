@@ -158,7 +158,8 @@ if (-not (Test-Gcloud iam service-accounts describe $RunnerSA)) {
 foreach ($role in @("roles/datastore.user", "roles/secretmanager.secretAccessor")) {
     Invoke-Gcloud projects add-iam-policy-binding $ProjectId `
         --member="serviceAccount:$RunnerSA" `
-        --role=$role --quiet | Out-Null
+        --role=$role `
+        --condition=None --quiet | Out-Null
 }
 
 Write-Host "==> 6. Ensuring Cloud Build deployer SA ($DeployerSA)..." -ForegroundColor Cyan
@@ -168,11 +169,13 @@ if (-not (Test-Gcloud iam service-accounts describe $DeployerSA)) {
 foreach ($role in @("roles/run.admin", "roles/artifactregistry.writer", "roles/logging.logWriter")) {
     Invoke-Gcloud projects add-iam-policy-binding $ProjectId `
         --member="serviceAccount:$DeployerSA" `
-        --role=$role --quiet | Out-Null
+        --role=$role `
+        --condition=None --quiet | Out-Null
 }
 Invoke-Gcloud iam service-accounts add-iam-policy-binding $RunnerSA `
     --member="serviceAccount:$DeployerSA" `
-    --role="roles/iam.serviceAccountUser" --quiet | Out-Null
+    --role="roles/iam.serviceAccountUser" `
+    --condition=None --quiet | Out-Null
 
 Write-Host "==> 7. Ensuring Secret Manager secrets..." -ForegroundColor Cyan
 $Secrets = @(
@@ -284,6 +287,13 @@ if ([string]::IsNullOrWhiteSpace($RegionalRepoResource)) {
 } else {
     Write-Host "    Found 2nd-gen repository in ${Region}: $RegionalRepoResource" -ForegroundColor Green
 
+    $stagingSubs = "_REGION=$Region,_AR_REPO=$ArRepo,_SERVICE_NAME=datealex-app-staging,_ENV=staging,_BASE_URL=https://$StagingDomain,_FIRESTORE_COLLECTION=staging_threads"
+    $mainSubs = "_REGION=$Region,_AR_REPO=$ArRepo,_SERVICE_NAME=datealex-app-main,_ENV=production,_BASE_URL=https://$ProdDomain,_FIRESTORE_COLLECTION=threads"
+    if (-not [string]::IsNullOrWhiteSpace($TurnstileSiteKey)) {
+        $stagingSubs += ",_TURNSTILE_SITE_KEY=$TurnstileSiteKey"
+        $mainSubs += ",_TURNSTILE_SITE_KEY=$TurnstileSiteKey"
+    }
+
     if (-not (Test-Gcloud builds triggers describe "deploy-datealex-staging" --region=$Region)) {
         Invoke-Gcloud builds triggers create github `
             --name="deploy-datealex-staging" `
@@ -292,7 +302,7 @@ if ([string]::IsNullOrWhiteSpace($RegionalRepoResource)) {
             --branch-pattern="^staging$" `
             --build-config="cloudbuild.yaml" `
             --service-account=$SaResource `
-            --substitutions="_REGION=$Region,_AR_REPO=$ArRepo,_SERVICE_NAME=datealex-app-staging,_ENV=staging,_BASE_URL=https://$StagingDomain,_FIRESTORE_COLLECTION=staging_threads,_TURNSTILE_SITE_KEY=$TurnstileSiteKey"
+            --substitutions=$stagingSubs
     }
 
     if (-not (Test-Gcloud builds triggers describe "deploy-datealex-main" --region=$Region)) {
@@ -303,7 +313,7 @@ if ([string]::IsNullOrWhiteSpace($RegionalRepoResource)) {
             --branch-pattern="^main$" `
             --build-config="cloudbuild.yaml" `
             --service-account=$SaResource `
-            --substitutions="_REGION=$Region,_AR_REPO=$ArRepo,_SERVICE_NAME=datealex-app-main,_ENV=production,_BASE_URL=https://$ProdDomain,_FIRESTORE_COLLECTION=threads,_TURNSTILE_SITE_KEY=$TurnstileSiteKey"
+            --substitutions=$mainSubs
     }
 }
 

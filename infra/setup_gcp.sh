@@ -77,7 +77,8 @@ fi
 for role in roles/datastore.user roles/secretmanager.secretAccessor; do
   gcloud projects add-iam-policy-binding "${GCP_PROJECT_ID}" \
     --member="serviceAccount:${RUNNER_SA}" \
-    --role="${role}" >/dev/null
+    --role="${role}" \
+    --condition=None >/dev/null
 done
 
 echo "==> 6. Creating Cloud Build deployer SA (${DEPLOYER_SA})..."
@@ -89,13 +90,15 @@ fi
 for role in roles/run.admin roles/artifactregistry.writer roles/logging.logWriter; do
   gcloud projects add-iam-policy-binding "${GCP_PROJECT_ID}" \
     --member="serviceAccount:${DEPLOYER_SA}" \
-    --role="${role}" >/dev/null
+    --role="${role}" \
+    --condition=None >/dev/null
 done
 
 # Restrict ServiceAccountUser permission strictly to datealex-runner (not project-wide)
 gcloud iam service-accounts add-iam-policy-binding "${RUNNER_SA}" \
   --member="serviceAccount:${DEPLOYER_SA}" \
-  --role="roles/iam.serviceAccountUser" >/dev/null
+  --role="roles/iam.serviceAccountUser" \
+  --condition=None >/dev/null
 
 echo "==> 7. Creating Secret Manager secret shells (no secret values logged)..."
 SECRETS=(
@@ -214,6 +217,13 @@ done
 if [[ -z "${REGIONAL_REPO}" ]]; then
   echo "    [NOTE] Link ${GITHUB_OWNER}/${GITHUB_REPO} under Cloud Build -> Repositories (2nd gen) in region ${REGION}, then re-run this script."
 else
+  MAIN_SUBS="_REGION=${REGION},_AR_REPO=${AR_REPO},_SERVICE_NAME=datealex-app-main,_ENV=production,_BASE_URL=https://${PROD_DOMAIN},_FIRESTORE_COLLECTION=threads"
+  STAGING_SUBS="_REGION=${REGION},_AR_REPO=${AR_REPO},_SERVICE_NAME=datealex-app-staging,_ENV=staging,_BASE_URL=https://${STAGING_DOMAIN},_FIRESTORE_COLLECTION=staging_threads"
+  if [[ -n "${TURNSTILE_SITE_KEY}" ]]; then
+    MAIN_SUBS="${MAIN_SUBS},_TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY}"
+    STAGING_SUBS="${STAGING_SUBS},_TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY}"
+  fi
+
   if ! gcloud builds triggers describe "deploy-datealex-main" --region="${REGION}" >/dev/null 2>&1; then
     gcloud builds triggers create github \
       --name="deploy-datealex-main" \
@@ -222,7 +232,7 @@ else
       --branch-pattern="^main$" \
       --build-config="cloudbuild.yaml" \
       --service-account="${SA_RESOURCE}" \
-      --substitutions="_REGION=${REGION},_AR_REPO=${AR_REPO},_SERVICE_NAME=datealex-app-main,_ENV=production,_BASE_URL=https://${PROD_DOMAIN},_FIRESTORE_COLLECTION=threads,_TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY}"
+      --substitutions="${MAIN_SUBS}"
   fi
 
   if ! gcloud builds triggers describe "deploy-datealex-staging" --region="${REGION}" >/dev/null 2>&1; then
@@ -233,7 +243,7 @@ else
       --branch-pattern="^staging$" \
       --build-config="cloudbuild.yaml" \
       --service-account="${SA_RESOURCE}" \
-      --substitutions="_REGION=${REGION},_AR_REPO=${AR_REPO},_SERVICE_NAME=datealex-app-staging,_ENV=staging,_BASE_URL=https://${STAGING_DOMAIN},_FIRESTORE_COLLECTION=staging_threads,_TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY}"
+      --substitutions="${STAGING_SUBS}"
   fi
 fi
 
