@@ -6,10 +6,10 @@
 substitutions:
   _REGION: us-west1
   _AR_REPO: datealex
-  _SERVICE_NAME: datealex-app-${BRANCH_NAME}
-  _ENV: production
-  _BASE_URL: https://datealex.love
-  _FIRESTORE_COLLECTION: threads
+  _SERVICE_NAME: ""
+  _ENV: ""
+  _BASE_URL: ""
+  _FIRESTORE_COLLECTION: ""
   _TURNSTILE_SITE_KEY: ""
 
 steps:
@@ -33,29 +33,53 @@ steps:
       - --all-tags
       - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/app
 
-  # 3. Deploy to Cloud Run using least-privilege runtime SA and Secret Manager bindings
+  # 3. Deploy to Cloud Run using branch-derived defaults (overridable via trigger substitutions)
   - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
     id: deploy-cloud-run
     waitFor: ["push-images"]
-    entrypoint: gcloud
+    entrypoint: bash
     args:
-      - run
-      - deploy
-      - ${_SERVICE_NAME}
-      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/app:$COMMIT_SHA
-      - --region=${_REGION}
-      - --platform=managed
-      - --service-account=datealex-runner@${PROJECT_ID}.iam.gserviceaccount.com
-      - --min-instances=0
-      - --max-instances=3
-      - --cpu=1
-      - --memory=256Mi
-      - --concurrency=80
-      - --timeout=60
-      - --allow-unauthenticated
-      - --no-default-url
-      - --set-env-vars=ENV=${_ENV},BASE_URL=${_BASE_URL},GCP_PROJECT_ID=${PROJECT_ID},FIRESTORE_DATABASE_ID=(default),FIRESTORE_COLLECTION=${_FIRESTORE_COLLECTION},TURNSTILE_SITE_KEY=${_TURNSTILE_SITE_KEY}
-      - --set-secrets=CF_ORIGIN_SECRET=CF_ORIGIN_SECRET:latest,TURNSTILE_SECRET_KEY=TURNSTILE_SECRET_KEY:latest,ADMIN_SIGNING_SECRET=ADMIN_SIGNING_SECRET:latest,ALEX_PHONE_NUMBER=ALEX_PHONE_NUMBER:latest,ALEX_ALERT_EMAIL=ALEX_ALERT_EMAIL:latest,RESEND_API_KEY=RESEND_API_KEY:latest,PUSHOVER_APP_TOKEN=PUSHOVER_APP_TOKEN:latest,PUSHOVER_USER_KEY=PUSHOVER_USER_KEY:latest
+      - -ceu
+      - |
+        OVERRIDE_ENV="${_ENV}"
+        OVERRIDE_BASE_URL="${_BASE_URL}"
+        OVERRIDE_COLLECTION="${_FIRESTORE_COLLECTION}"
+        OVERRIDE_SERVICE="${_SERVICE_NAME}"
+
+        case "${BRANCH_NAME}" in
+          main)
+            APP_ENV="$${OVERRIDE_ENV:-production}"
+            APP_BASE_URL="$${OVERRIDE_BASE_URL:-https://datealex.love}"
+            APP_COLLECTION="$${OVERRIDE_COLLECTION:-threads}"
+            SERVICE_NAME="$${OVERRIDE_SERVICE:-datealex-app-main}"
+            ;;
+          staging)
+            APP_ENV="$${OVERRIDE_ENV:-staging}"
+            APP_BASE_URL="$${OVERRIDE_BASE_URL:-https://staging.datealex.love}"
+            APP_COLLECTION="$${OVERRIDE_COLLECTION:-staging_threads}"
+            SERVICE_NAME="$${OVERRIDE_SERVICE:-datealex-app-staging}"
+            ;;
+          *)
+            echo "Skipping Cloud Run deploy for non-release branch '${BRANCH_NAME}'."
+            exit 0
+            ;;
+        esac
+
+        gcloud run deploy "$${SERVICE_NAME}" \
+          --image="${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/app:$COMMIT_SHA" \
+          --region="${_REGION}" \
+          --platform=managed \
+          --service-account="datealex-runner@${PROJECT_ID}.iam.gserviceaccount.com" \
+          --min-instances=0 \
+          --max-instances=3 \
+          --cpu=1 \
+          --memory=256Mi \
+          --concurrency=80 \
+          --timeout=60 \
+          --allow-unauthenticated \
+          --no-default-url \
+          --set-env-vars="ENV=$${APP_ENV},BASE_URL=$${APP_BASE_URL},GCP_PROJECT_ID=${PROJECT_ID},FIRESTORE_DATABASE_ID=(default),FIRESTORE_COLLECTION=$${APP_COLLECTION},TURNSTILE_SITE_KEY=${_TURNSTILE_SITE_KEY}" \
+          --set-secrets="CF_ORIGIN_SECRET=CF_ORIGIN_SECRET:latest,TURNSTILE_SECRET_KEY=TURNSTILE_SECRET_KEY:latest,ADMIN_SIGNING_SECRET=ADMIN_SIGNING_SECRET:latest,ALEX_PHONE_NUMBER=ALEX_PHONE_NUMBER:latest,ALEX_ALERT_EMAIL=ALEX_ALERT_EMAIL:latest,RESEND_API_KEY=RESEND_API_KEY:latest,PUSHOVER_APP_TOKEN=PUSHOVER_APP_TOKEN:latest,PUSHOVER_USER_KEY=PUSHOVER_USER_KEY:latest"
 
 images:
   - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/app:$COMMIT_SHA
