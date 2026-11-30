@@ -1,0 +1,334 @@
+package handlers
+
+import (
+	"fmt"
+	"net"
+	"net/http"
+	"strings"
+	"time"
+
+	"github.com/starfederation/datastar-go/datastar"
+
+	"github.com/alexander-nielson/date-alex/content"
+	"github.com/alexander-nielson/date-alex/internal/security"
+	"github.com/alexander-nielson/date-alex/internal/store"
+	"github.com/alexander-nielson/date-alex/ui/components"
+)
+
+// ThreadNotifier dispatches asynchronous alerts without blocking SSE handlers.
+type ThreadNotifier interface {
+	NotifyNewThread(t *store.Thread)
+	NotifyScrollReply(t *store.Thread, note store.Note)
+	NotifyPhoneUpgrade(t *store.Thread)
+}
+
+// SubmissionHandler handles Datastar SSE form submissions (/submit/*).
+type SubmissionHandler struct {
+	Profile       *content.Profile
+	Store         store.ThreadStore
+	Turnstile     security.TurnstileVerifier
+	Notifier      ThreadNotifier
+	SigningSecret []byte
+	BaseURL       string
+	IsCloudEnv    bool
+	NowFn         func() time.Time
+}
+
+func (h *SubmissionHandler) now() time.Time {
+	if h.NowFn != nil {
+		return h.NowFn()
+	}
+	return time.Now()
+}
+
+func (h *SubmissionHandler) remoteIP(r *http.Request) string {
+	if h.IsCloudEnv {
+		if cfIP := strings.TrimSpace(r.Header.Get("CF-Connecting-IP")); cfIP != "" {
+			return cfIP
+		}
+	}
+	host, _, err := net.SplitHostPort(strings.TrimSpace(r.RemoteAddr))
+	if err == nil && host != "" {
+		return host
+	}
+	return r.RemoteAddr
+}
+
+func (h *SubmissionHandler) verifyAntiAbuse(r *http.Request) error {
+	if err := security.CheckHoneypot(r.FormValue("website_url")); err != nil {
+		return err
+	}
+	if err := security.VerifyFormTimestamp(r.FormValue("form_ts"), h.now(), h.SigningSecret); err != nil {
+		return err
+	}
+	if h.Turnstile != nil {
+		if err := h.Turnstile.Verify(r.Context(), r.FormValue("cf-turnstile-response"), h.remoteIP(r)); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func patchErrorSSE(w http.ResponseWriter, r *http.Request, errSlotID, msg string) {
+	sse := datastar.NewSSE(w, r)
+	_ = sse.PatchElementTempl(components.FormErrorBanner(errSlotID, msg))
+}
+
+// HandlePoem handles POST /submit/poem.
+func (h *SubmissionHandler) HandlePoem(w http.ResponseWriter, r *http.Request) {
+	if err := r.ParseForm(); err != nil {
+		patchErrorSSE(w, r, "poem-form-error", "Could not read your form submission. Please try again.")
+		return
+	}
+	if err := h.verifyAntiAbuse(r); err != nil {
+		patchErrorSSE(w, r, "poem-form-error", err.Error())
+		return
+	}
+
+	body, err := validateBody(r.FormValue("body"), "poem or note")
+	if err != nil {
+		patchErrorSSE(w, r, "poem-form-error", err.Error())
+		return
+	}
+
+	method, phone, email, err := ParseReplyMethod(r.FormValue("reply_method"), r.FormValue("phone"), r.FormValue("email"))
+	if err != nil {
+		patchErrorSSE(w, r, "poem-form-error", err.Error())
+		return
+	}
+
+	senderName := ""
+	if strings.ToLower(strings.TrimSpace(r.FormValue("anonymous"))) != "true" {
+		senderName = truncateClean(r.FormValue("sender_name"), MaxNameLen)
+	}
+
+	id, err := store.NewThreadID()
+	if err != nil {
+		patchErrorSSE(w, r, "poem-form-error", "Temporary issue sealing your scroll. Please try again.")
+		return
+	}
+
+	now := h.now().UTC()
+	thread := &store.Thread{
+		ID:          id,
+		Type:        store.ThreadPoem,
+		CreatedAt:   now,
+		UpdatedAt:   now,
+		SenderName:  senderName,
+		ReplyMethod: method,
+		Phone:       phone,
+		Email:       email,
+		Messages: []store.Note{
+			{Author: "visitor", Body: body, SentAt: now},
+		},
+	}
+
+	if err := h.Store.Create(r.Context(), thread); err != nil {
+		patchErrorSSE(w, r, "poem-form-error", "Could not save your parchment right now. Please try again.")
+		return
+	}
+
+	if h.Notifier != nil {
+		h.Notifier.NotifyNewThread(thread)
+	}
+
+	scrollURL := ""
+	if method == store.ReplyScroll {
+		scrollURL = fmt.Sprintf("%s/scroll/%s", strings.TrimRight(h.BaseURL, "/"), thread.ID)
+	}
+
+	sse := datastar.NewSSE(w, r)
+	_ = sse.PatchElementTempl(components.FormErrorBanner("poem-form-error", ""))
+	_ = sse.MarshalAndPatchSignals(map[string]any{"poemState": "sealed"})
+	_ = sse.PatchElementTempl(components.SubmissionConfirmation("poem-confirmation-slot", string(thread.Type), string(method), scrollURL, true))
+}
+
+// HandleDate handles POST /submit/date.
+func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
+	if err := r.ParseForm(); err != nil {
+		patchErrorSSE(w, r, "date-form-error", "Could not read your form submission. Please try again.")
+		return
+	}
+	if err := h.verifyAntiAbuse(r); err != nil {
+		patchErrorSSE(w, r, "date-form-error", err.Error())
+		return
+	}
+
+	senderName := truncateClean(r.FormValue("sender_name"), MaxNameLen)
+	dateChoice := strings.TrimSpace(r.FormValue("date_choice"))
+	if dateChoice == "" || !h.Profile.HasCuratedDate(dateChoice) {
+		patchErrorSSE(w, r, "date-form-error", "Please select a first date vibe.")
+		return
+	}
+	customIdea := truncateClean(r.FormValue("custom_idea"), MaxCustomIdeaLen)
+	if dateChoice == "custom" && customIdea == "" {
+		patchErrorSSE(w, r, "date-form-error", "Tell me a bit about your custom date idea!")
+		return
+	}
+
+	socialURL, err := ValidateSocialURL(r.FormValue("social_url"))
+	if err != nil {
+		patchErrorSSE(w, r, "date-form-error", err.Error())
+		return
+	}
+
+	method, phone, email, err := ParseReplyMethod(r.FormValue("reply_method"), r.FormValue("phone"), r.FormValue("email"))
+	if err != nil {
+		patchErrorSSE(w, r, "date-form-error", err.Error())
+		return
+	}
+
+	interests := cleanSlice(r.Form["interests"], 12, 60)
+	if extra := truncateClean(r.FormValue("custom_interest"), MaxInterestLen); extra != "" {
+		interests = append(interests, extra)
+	}
+	availability := cleanSlice(r.Form["availability"], 10, 60)
+	preferredDay := truncateClean(r.FormValue("preferred_day"), MaxPrefDayLen)
+
+	summaryLines := []string{"Date idea: " + h.Profile.CuratedDateTitle(dateChoice)}
+	if customIdea != "" {
+		summaryLines = append(summaryLines, "Pitch: "+customIdea)
+	}
+	if len(interests) > 0 {
+		summaryLines = append(summaryLines, "Interests: "+strings.Join(interests, ", "))
+	}
+	if len(availability) > 0 {
+		summaryLines = append(summaryLines, "Availability: "+strings.Join(availability, ", "))
+	}
+	if preferredDay != "" {
+		summaryLines = append(summaryLines, "Timing note: "+preferredDay)
+	}
+
+	id, err := store.NewThreadID()
+	if err != nil {
+		patchErrorSSE(w, r, "date-form-error", "Temporary issue sending your invitation. Please try again.")
+		return
+	}
+
+	now := h.now().UTC()
+	thread := &store.Thread{
+		ID:           id,
+		Type:         store.ThreadDateRequest,
+		CreatedAt:    now,
+		UpdatedAt:    now,
+		SenderName:   senderName,
+		ReplyMethod:  method,
+		Phone:        phone,
+		Email:        email,
+		SocialURL:    socialURL,
+		Interests:    interests,
+		DateChoice:   dateChoice,
+		CustomIdea:   customIdea,
+		Availability: availability,
+		PreferredDay: preferredDay,
+		Messages: []store.Note{
+			{Author: "visitor", Body: strings.Join(summaryLines, "\n"), SentAt: now},
+		},
+	}
+
+	if err := h.Store.Create(r.Context(), thread); err != nil {
+		patchErrorSSE(w, r, "date-form-error", "Could not save your date invitation right now. Please try again.")
+		return
+	}
+
+	if h.Notifier != nil {
+		h.Notifier.NotifyNewThread(thread)
+	}
+
+	scrollURL := ""
+	if method == store.ReplyScroll {
+		scrollURL = fmt.Sprintf("%s/scroll/%s", strings.TrimRight(h.BaseURL, "/"), thread.ID)
+	}
+
+	sse := datastar.NewSSE(w, r)
+	_ = sse.PatchElementTempl(components.SubmissionConfirmation("date-builder-card", string(thread.Type), string(method), scrollURL, false))
+}
+
+// HandleMessage handles POST /submit/message.
+func (h *SubmissionHandler) HandleMessage(w http.ResponseWriter, r *http.Request) {
+	if err := r.ParseForm(); err != nil {
+		patchErrorSSE(w, r, "message-form-error", "Could not read your form submission. Please try again.")
+		return
+	}
+	if err := h.verifyAntiAbuse(r); err != nil {
+		patchErrorSSE(w, r, "message-form-error", err.Error())
+		return
+	}
+
+	body, err := validateBody(r.FormValue("body"), "message")
+	if err != nil {
+		patchErrorSSE(w, r, "message-form-error", err.Error())
+		return
+	}
+
+	socialURL, err := ValidateSocialURL(r.FormValue("social_url"))
+	if err != nil {
+		patchErrorSSE(w, r, "message-form-error", err.Error())
+		return
+	}
+
+	method, phone, email, err := ParseReplyMethod(r.FormValue("reply_method"), r.FormValue("phone"), r.FormValue("email"))
+	if err != nil {
+		patchErrorSSE(w, r, "message-form-error", err.Error())
+		return
+	}
+
+	id, err := store.NewThreadID()
+	if err != nil {
+		patchErrorSSE(w, r, "message-form-error", "Temporary issue sending your note. Please try again.")
+		return
+	}
+
+	now := h.now().UTC()
+	thread := &store.Thread{
+		ID:          id,
+		Type:        store.ThreadMessage,
+		CreatedAt:   now,
+		UpdatedAt:   now,
+		SenderName:  truncateClean(r.FormValue("sender_name"), MaxNameLen),
+		ReplyMethod: method,
+		Phone:       phone,
+		Email:       email,
+		SocialURL:   socialURL,
+		Messages: []store.Note{
+			{Author: "visitor", Body: body, SentAt: now},
+		},
+	}
+
+	if err := h.Store.Create(r.Context(), thread); err != nil {
+		patchErrorSSE(w, r, "message-form-error", "Could not save your note right now. Please try again.")
+		return
+	}
+
+	if h.Notifier != nil {
+		h.Notifier.NotifyNewThread(thread)
+	}
+
+	scrollURL := ""
+	if method == store.ReplyScroll {
+		scrollURL = fmt.Sprintf("%s/scroll/%s", strings.TrimRight(h.BaseURL, "/"), thread.ID)
+	}
+
+	sse := datastar.NewSSE(w, r)
+	_ = sse.PatchElementTempl(components.SubmissionConfirmation("message-builder-card", string(thread.Type), string(method), scrollURL, false))
+}
+
+func cleanSlice(vals []string, maxItems, maxItemLen int) []string {
+	var out []string
+	seen := make(map[string]struct{})
+	for _, v := range vals {
+		cleaned := truncateClean(v, maxItemLen)
+		if cleaned == "" {
+			continue
+		}
+		if _, exists := seen[cleaned]; exists {
+			continue
+		}
+		seen[cleaned] = struct{}{}
+		out = append(out, cleaned)
+		if len(out) >= maxItems {
+			break
+		}
+	}
+	return out
+}

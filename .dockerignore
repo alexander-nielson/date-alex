@@ -1,0 +1,12 @@
+.git
+.cache
+.tools
+node_modules
+bin
+*.exe
+.env
+.env.*
+!.env.example
+ai_resources
+coverage.out
+ui/static/dist

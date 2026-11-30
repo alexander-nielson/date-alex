@@ -1,0 +1,76 @@
+package store
+
+import (
+	"context"
+	"fmt"
+	"sync"
+	"time"
+)
+
+// MemoryStore implements ThreadStore in memory for local dev and tests.
+type MemoryStore struct {
+	mu      sync.RWMutex
+	threads map[string]*Thread
+}
+
+// NewMemoryStore initializes an empty in-memory ThreadStore.
+func NewMemoryStore() *MemoryStore {
+	return &MemoryStore{
+		threads: make(map[string]*Thread),
+	}
+}
+
+func (m *MemoryStore) Create(_ context.Context, t *Thread) error {
+	if t == nil || t.ID == "" {
+		return fmt.Errorf("thread and thread ID are required")
+	}
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if _, exists := m.threads[t.ID]; exists {
+		return fmt.Errorf("thread %q already exists", t.ID)
+	}
+	m.threads[t.ID] = cloneThread(t)
+	return nil
+}
+
+func (m *MemoryStore) Get(_ context.Context, id string) (*Thread, error) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	t, ok := m.threads[id]
+	if !ok {
+		return nil, ErrNotFound
+	}
+	return cloneThread(t), nil
+}
+
+func (m *MemoryStore) AppendMessage(_ context.Context, id string, note Note) (*Thread, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	t, ok := m.threads[id]
+	if !ok {
+		return nil, ErrNotFound
+	}
+	if note.SentAt.IsZero() {
+		note.SentAt = time.Now().UTC()
+	}
+	t.Messages = append(t.Messages, note)
+	t.UpdatedAt = note.SentAt
+	return cloneThread(t), nil
+}
+
+func (m *MemoryStore) UpgradeToSMS(_ context.Context, id string, normalizedPhone string) (*Thread, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	t, ok := m.threads[id]
+	if !ok {
+		return nil, ErrNotFound
+	}
+	t.Phone = normalizedPhone
+	t.ReplyMethod = ReplySMS
+	t.UpdatedAt = time.Now().UTC()
+	return cloneThread(t), nil
+}
+
+func (m *MemoryStore) Close() error {
+	return nil
+}

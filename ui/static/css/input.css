@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@source "../../**/*.templ";
+
+/* Velvet Grimoire & Burnished Copper — sensory-friendly dark mystic theme */
+@theme {
+  --color-obsidian: #0d0b11;
+  --color-grimoire: #16131d;
+  --color-vellum: #1a161f;
+  --color-nightshade: #211c2b;
+  --color-moonbone: #eae2d3;
+  --color-ash: #a39b93;
+  --color-gold: #c9a256;
+  --color-copper: #b86b43;
+  --color-wax: #8c2332;
+  --color-wax-hover: #a62b3d;
+  --color-wax-dark: #5e1520;
+  --color-sage: #6e8b74;
+
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Atkinson Hyperlegible", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-obsidian);
+    color: var(--color-moonbone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .font-arcane {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smoked / charred vellum surface with subtle tarot-brass hairline framing */
+.parchment-surface {
+  position: relative;
+  background: radial-gradient(circle at 20% 15%, #221c2a 0%, #1a161f 58%, #131018 100%);
+  box-shadow:
+    0 22px 50px -22px rgba(0, 0, 0, 0.78),
+    inset 0 0 42px rgba(201, 162, 86, 0.08);
+}
+
+.parchment-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: soft-light;
+  filter: url(#parchment-grain);
+  border-radius: inherit;
+}
+
+.tarot-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(33, 28, 43, 0.72) 0%, rgba(22, 19, 29, 0.96) 100%);
+  border: 1px solid rgba(201, 162, 86, 0.24);
+  box-shadow:
+    0 14px 34px -18px rgba(0, 0, 0, 0.75),
+    inset 0 0 0 1px rgba(201, 162, 86, 0.06);
+}
+
+.tarot-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(201, 162, 86, 0.12);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.wax-seal-btn {
+  background: radial-gradient(circle at 35% 30%, #a62b3d 0%, #8c2332 58%, #5e1520 100%);
+  box-shadow:
+    0 10px 24px -8px rgba(140, 35, 50, 0.65),
+    inset 0 1px 3px rgba(234, 226, 211, 0.25),
+    inset 0 -3px 6px rgba(28, 7, 11, 0.65);
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.wax-seal-btn:hover {
+  background: radial-gradient(circle at 35% 30%, #b83447 0%, #a62b3d 58%, #6d1925 100%);
+  transform: translateY(-1px) scale(1.015);
+}
+
+.wax-seal-btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Ritual-paced Raven & folding smoked-vellum animation states */
+#raven-stage {
+  transition: opacity 450ms ease;
+}
+
+#raven-stage[data-poem-state="sealed"] .parchment-editor-wrap {
+  animation: fold-scroll 850ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+#raven-stage[data-poem-state="sealed"] .raven-flight-layer {
+  opacity: 1;
+  animation: raven-soar 1750ms cubic-bezier(0.22, 1, 0.36, 1) 400ms forwards;
+}
+
+.poem-reveal-pending {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 500ms ease;
+}
+
+@keyframes fold-scroll {
+  0% {
+    transform: scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(0.28) scaleX(0.76) rotateX(22deg);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(0.15) translateY(-24px);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes raven-soar {
+  0% {
+    transform: translate(-30px, 30px) scale(0.85) rotate(-6deg);
+    opacity: 0;
+  }
+  22% {
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(260px, -190px) scale(0.65) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  #raven-stage[data-poem-state="sealed"] .parchment-editor-wrap,
+  #raven-stage[data-poem-state="sealed"] .raven-flight-layer {
+    animation: none !important;
+  }
+}

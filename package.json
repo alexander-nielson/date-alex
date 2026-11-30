@@ -1,0 +1,18 @@
+{
+  "name": "datealex",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "copy:vendor": "node -e \"const fs=require('fs');fs.mkdirSync('ui/static/dist',{recursive:true});fs.copyFileSync('ui/static/vendor/datastar.js','ui/static/dist/datastar.js');\"",
+    "build:css": "tailwindcss -i ./ui/static/css/input.css -o ./ui/static/dist/styles.css --minify",
+    "build:js": "esbuild ./ui/static/ts/main.ts --bundle --minify --format=esm --target=es2022 --outfile=./ui/static/dist/main.js",
+    "build": "npm run copy:vendor && npm run build:css && npm run build:js"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
+}

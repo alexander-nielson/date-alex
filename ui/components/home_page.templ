@@ -1,0 +1,16 @@
+package components
+
+import (
+	"github.com/alexander-nielson/date-alex/content"
+	"github.com/alexander-nielson/date-alex/ui/layouts"
+)
+
+templ HomePage(profile *content.Profile, meta layouts.PageMeta, formTS string) {
+	@layouts.Base(meta) {
+		@Hero(profile.Hero)
+		@ProfileSections(profile)
+		@DateBuilder(profile, formTS, meta.TurnstileSiteKey)
+		@ParchmentPoem(formTS, meta.TurnstileSiteKey)
+		@QuickMessage(formTS, meta.TurnstileSiteKey)
+	}
+}

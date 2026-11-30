@@ -1,0 +1,86 @@
+package components
+
+templ QuickMessage(formTS string, turnstileSiteKey string) {
+	<section id="quick-message" class="mx-auto max-w-5xl px-6 py-12">
+		<div id="message-builder-card" class="tarot-card rounded-3xl p-6 sm:p-10">
+			<form
+				id="quick-message-form"
+				class="relative z-10 space-y-6"
+				data-on:submit__prevent="@post('/submit/message', {contentType: 'form'})"
+			>
+				<input type="hidden" name="form_ts" value={ formTS }/>
+				<div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+					<label>Website URL</label>
+					<input type="text" name="website_url" tabindex="-1" autocomplete="off"/>
+				</div>
+
+				<div class="max-w-2xl">
+					<p class="text-xs font-semibold tracking-widest text-sage uppercase">Direct Note</p>
+					<h2 class="mt-1 font-editorial text-3xl font-semibold text-moonbone">Just Want to Say Hi?</h2>
+					<p class="mt-1 text-sm text-ash">Not ready to pick a date yet? Send a quick message or ask me anything.</p>
+				</div>
+
+				<div class="grid gap-5 sm:grid-cols-2">
+					<div class="space-y-2">
+						<label for="msg-sender-name" class="block text-xs font-semibold tracking-widest text-gold uppercase">
+							Your Name (Optional for Scroll)
+						</label>
+						<input
+							id="msg-sender-name"
+							type="text"
+							name="sender_name"
+							maxlength="80"
+							placeholder="Your name"
+							class="w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+						/>
+					</div>
+					<div class="space-y-2">
+						<label for="msg-social-url" class="block text-xs font-semibold tracking-widest text-gold uppercase">
+							Optional: Public IG, LinkedIn, or photo link so I can put a face to the name
+						</label>
+						<input
+							id="msg-social-url"
+							type="url"
+							name="social_url"
+							maxlength="250"
+							placeholder="https://..."
+							class="w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+						/>
+					</div>
+				</div>
+
+				<div class="space-y-2">
+					<label for="msg-body" class="block text-xs font-semibold tracking-widest text-gold uppercase">
+						Message
+					</label>
+					<textarea
+						id="msg-body"
+						name="body"
+						rows="4"
+						maxlength="4000"
+						required
+						placeholder="Say whatever's on your mind..."
+						class="w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm leading-relaxed text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+					></textarea>
+				</div>
+
+				@ReplySelector("msgReplyMethod", "scroll")
+
+				if turnstileSiteKey != "" {
+					<div class="cf-turnstile" data-sitekey={ turnstileSiteKey } data-theme="dark"></div>
+				}
+
+				<div id="message-form-error" aria-live="polite"></div>
+
+				<div class="flex items-center justify-end">
+					<button
+						type="submit"
+						class="rounded-full border border-gold/35 bg-nightshade px-6 py-2.5 text-sm font-semibold text-moonbone hover:border-copper hover:bg-wax transition-colors cursor-pointer"
+					>
+						Send Note
+					</button>
+				</div>
+			</form>
+		</div>
+	</section>
+}

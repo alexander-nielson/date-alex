@@ -1,0 +1,94 @@
+package security
+
+import (
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"strconv"
+	"strings"
+	"time"
+)
+
+const (
+	MinFormFillDuration = 3 * time.Second
+	MaxFormAge          = 24 * time.Hour
+)
+
+var (
+	ErrHoneypotTripped = errors.New("automated submission rejected")
+	ErrInvalidFormTS   = errors.New("form token is invalid; please refresh and try again")
+	ErrTooFast         = errors.New("please take a moment before submitting")
+	ErrExpiredForm     = errors.New("this form expired; please refresh the page and try again")
+)
+
+// CheckHoneypot fails if the hidden decoy field contains any non-whitespace value.
+func CheckHoneypot(value string) error {
+	if strings.TrimSpace(value) != "" {
+		return ErrHoneypotTripped
+	}
+	return nil
+}
+
+// SignFormTimestamp creates an HMAC-SHA256 signed render timestamp ("unix.hexmac").
+func SignFormTimestamp(now time.Time, secret []byte) string {
+	tsStr := strconv.FormatInt(now.Unix(), 10)
+	mac := computeMAC("ts:"+tsStr, secret)
+	return tsStr + "." + mac
+}
+
+// VerifyFormTimestamp verifies the HMAC signature and enforces MinFormFillDuration <= age <= MaxFormAge.
+func VerifyFormTimestamp(token string, now time.Time, secret []byte) error {
+	parts := strings.Split(strings.TrimSpace(token), ".")
+	if len(parts) != 2 || parts[0] == "" || parts[1] == "" {
+		return ErrInvalidFormTS
+	}
+	tsSec, err := strconv.ParseInt(parts[0], 10, 64)
+	if err != nil {
+		return ErrInvalidFormTS
+	}
+	expected := computeMAC("ts:"+parts[0], secret)
+	if !constantTimeHexEqual(parts[1], expected) {
+		return ErrInvalidFormTS
+	}
+
+	renderedAt := time.Unix(tsSec, 0)
+	elapsed := now.Sub(renderedAt)
+	if elapsed < MinFormFillDuration {
+		return ErrTooFast
+	}
+	if elapsed > MaxFormAge {
+		return ErrExpiredForm
+	}
+	return nil
+}
+
+// SignAdminToken returns the HMAC-SHA256 authentication token for Alex's /scroll/{id}?admin=... link.
+func SignAdminToken(threadID string, secret []byte) string {
+	return computeMAC("admin:"+threadID, secret)
+}
+
+// VerifyAdminToken verifies an admin query token in constant time using hmac.Equal.
+func VerifyAdminToken(threadID, providedHex string, secret []byte) bool {
+	if threadID == "" || providedHex == "" || len(secret) == 0 {
+		return false
+	}
+	expected := computeMAC("admin:"+threadID, secret)
+	return constantTimeHexEqual(strings.TrimSpace(providedHex), expected)
+}
+
+func computeMAC(message string, secret []byte) string {
+	h := hmac.New(sha256.New, secret)
+	_, _ = fmt.Fprint(h, message)
+	return hex.EncodeToString(h.Sum(nil))
+}
+
+func constantTimeHexEqual(a, b string) bool {
+	ab, errA := hex.DecodeString(strings.ToLower(a))
+	bb, errB := hex.DecodeString(strings.ToLower(b))
+	if errA != nil || errB != nil || len(ab) == 0 || len(ab) != len(bb) {
+		return false
+	}
+	return hmac.Equal(ab, bb)
+}
