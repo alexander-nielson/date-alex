@@ -11,7 +11,7 @@ substitutions:
   _BASE_URL: ""
   _FIRESTORE_COLLECTION: ""
   _TURNSTILE_SITE_KEY: "0x4AAAAAAGZGtyjuXz-F1kcQ"
-  _DEFAULT_URL_FLAG: "--default-url"
+  _DEFAULT_URL_FLAG: "--no-default-url"
 
 steps:
   # 1. Multi-stage Docker build (runs Tailwind v4, esbuild, templ generate, and `go test -race ./...`)
