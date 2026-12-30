@@ -38,19 +38,21 @@ In the Cloudflare Dashboard for `datealex.love` -> **DNS -> Records**:
 
 ---
 
-## 3. Origin Secret Header Injection (`X-CF-Origin-Secret`)
+## 3. Origin Secret Header Injection (`X-Origin-Secret`)
 
-Both `datealex-app-main` (`ENV=production`) and `datealex-app-staging` (`ENV=staging`) reject requests missing the exact `X-CF-Origin-Secret` header with **`403 Forbidden`** (except `/healthz`).
+Both `datealex-app-main` (`ENV=production`) and `datealex-app-staging` (`ENV=staging`) reject requests missing the exact `X-Origin-Secret` header with **`403 Forbidden`** (except `/healthz`).
 
-1. Go to **Rules -> Transform Rules -> Modify Request Header -> Create rule**.
+*(Cloudflare reserves `cf-*` and `x-cf-*` prefixes in Transform Rules, so we use `X-Origin-Secret`.)*
+
+1. Go to **Rules -> Overview -> `+ Create rule` -> `Request Header Transform Rule`** *(make sure it says **Modify request header**, not Response header)*.
 2. **Rule name:** `Inject Origin Secret for datealex`
 3. **When incoming requests match (Custom filter expression):**
    ```text
    (http.host in {"datealex.love" "staging.datealex.love"})
    ```
 4. **Modify request header -> Set static:**
-   - **Header name:** `X-CF-Origin-Secret`
-   - **Value:** *exact 64-char secret stored in GCP Secret Manager `CF_ORIGIN_SECRET`*
+   - **Header name:** `X-Origin-Secret`
+   - **Value:** *exact raw 64-char secret stored in GCP Secret Manager `CF_ORIGIN_SECRET` (no leading `=`)*
 
 ---
 
