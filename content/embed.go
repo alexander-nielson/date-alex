@@ -234,7 +234,7 @@ func (p *Profile) DateSubOptions(slug string) []string {
 
 // DinnerSpotValue formats the submitted radio value for an individual dinner restaurant.
 func (p *Profile) DinnerSpotValue(genre, spot string) string {
-	if spot == "Pitch your own idea" || spot == "Dealer's choice (Alex picks)" || genre == "More SLC Favorites" {
+	if spot == "Pitch your own idea" || spot == "Let Fate Decide (Alex Picks)" || genre == "More SLC Favorites" {
 		return spot
 	}
 	return fmt.Sprintf("%s — %s", genre, spot)
