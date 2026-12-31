@@ -58,8 +58,11 @@ func TestHomeAndHealthz(t *testing.T) {
 	if !strings.Contains(body, "/static/styles.css?v=") || !strings.Contains(body, "/static/main.js?v=") {
 		t.Error("GET / should reference cache-busted asset URLs")
 	}
-	if !strings.Contains(raw, profile.Hero.PortraitURL) || !strings.Contains(raw, profile.Gallery[0].URL) {
-		t.Error("GET / should render hero portrait and gallery image URLs")
+	if profile.Gallery[0].Title != "A Quick Hello" {
+		t.Errorf("gallery[0] = %q, want A Quick Hello", profile.Gallery[0].Title)
+	}
+	if !strings.Contains(raw, profile.Hero.PortraitURL) || !strings.Contains(raw, "gallery/v2/gallery-pondering-orb.webp") {
+		t.Error("GET / should render hero portrait and updated v2 gallery image URLs")
 	}
 	if !strings.Contains(raw, profile.Hero.IntroVideoURL) || !strings.Contains(raw, "poster=") {
 		t.Error("GET / should render intro video URL and poster thumbnail")
