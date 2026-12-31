@@ -9,8 +9,8 @@ const cspHeader = "default-src 'self'; " +
 	"frame-src https://challenges.cloudflare.com; " +
 	"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
 	"font-src 'self' https://fonts.gstatic.com; " +
-	"img-src 'self' data: https://media.datealex.love; " +
-	"media-src 'self' https://media.datealex.love; " +
+	"img-src 'self' data: https://media.datealex.love https://storage.googleapis.com/alex-love-prod-datealex-media/; " +
+	"media-src 'self' https://media.datealex.love https://storage.googleapis.com/alex-love-prod-datealex-media/; " +
 	"connect-src 'self' https://challenges.cloudflare.com; " +
 	"object-src 'none'; " +
 	"base-uri 'self'; " +

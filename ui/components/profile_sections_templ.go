@@ -69,7 +69,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		if len(p.Gallery) > 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div id=\"gallery\" class=\"space-y-8\"><div class=\"flex flex-col sm:flex-row sm:items-end justify-between gap-4\"><div class=\"max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Snapshots &amp; Lore</p><h2 class=\"mt-2 font-editorial text-4xl font-semibold text-moonbone\">From the Study &amp; the Mountains</h2></div><p class=\"text-xs text-ash italic\">Fresh portraits &amp; short clips arriving soon.</p></div><div class=\"grid gap-5 sm:grid-cols-2 lg:grid-cols-3\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div id=\"gallery\" class=\"space-y-8\"><div class=\"flex flex-col sm:flex-row sm:items-end justify-between gap-4\"><div class=\"max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Snapshots &amp; Lore</p><h2 class=\"mt-2 font-editorial text-4xl font-semibold text-moonbone\">From the Study &amp; the Mountains</h2></div><p class=\"text-xs text-ash italic\">Intro clip arriving soon.</p></div><div class=\"grid gap-5 sm:grid-cols-2 lg:grid-cols-3\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

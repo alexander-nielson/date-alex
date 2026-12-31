@@ -58,6 +58,9 @@ func TestHomeAndHealthz(t *testing.T) {
 	if !strings.Contains(body, "/static/styles.css?v=") || !strings.Contains(body, "/static/main.js?v=") {
 		t.Error("GET / should reference cache-busted asset URLs")
 	}
+	if !strings.Contains(raw, profile.Hero.PortraitURL) || !strings.Contains(raw, profile.Gallery[0].URL) {
+		t.Error("GET / should render hero portrait and gallery image URLs")
+	}
 	if !strings.Contains(raw, `<meta name="robots" content="noindex, nofollow"`) || !strings.Contains(raw, `<meta name="robots" content="noai, noimageai"`) {
 		t.Error("GET / missing noindex/noai robots meta tags")
 	}
