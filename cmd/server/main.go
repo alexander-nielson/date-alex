@@ -109,13 +109,15 @@ func newServerHandler(
 		SigningSecret:    cfg.AdminSigningSecret,
 	}
 	sub := &handlers.SubmissionHandler{
-		Profile:       profile,
-		Store:         threadStore,
-		Turnstile:     turnstile,
-		Notifier:      notifier,
-		SigningSecret: cfg.AdminSigningSecret,
-		BaseURL:       cfg.BaseURL,
-		IsCloudEnv:    cfg.IsCloudEnv(),
+		Profile:          profile,
+		Store:            threadStore,
+		Turnstile:        turnstile,
+		Notifier:         notifier,
+		SigningSecret:    cfg.AdminSigningSecret,
+		BaseURL:          cfg.BaseURL,
+		IsCloudEnv:       cfg.IsCloudEnv(),
+		IPDailyLimit:     cfg.IPDailyLimit,
+		GlobalDailyLimit: cfg.GlobalDailyLimit,
 	}
 	scr := &handlers.ScrollHandler{
 		Store:            threadStore,
@@ -128,9 +130,13 @@ func newServerHandler(
 	}
 
 	rateLimiter := middleware.NewIPRateLimiter(cfg.IsCloudEnv())
+	chatRateLimiter := middleware.NewChatRateLimiter(cfg.IsCloudEnv())
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", handlers.Healthz)
+	mux.HandleFunc("GET /robots.txt", handlers.RobotsTxt)
+	mux.HandleFunc("GET /llms.txt", handlers.AIAgentsTxt)
+	mux.HandleFunc("GET /ai.txt", handlers.AIAgentsTxt)
 	mux.HandleFunc("GET /", home.ServeHome)
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.FS(staticassets.DistFS()))))
 
@@ -139,8 +145,9 @@ func newServerHandler(
 	mux.Handle("POST /submit/message", rateLimiter.Middleware(http.HandlerFunc(sub.HandleMessage)))
 
 	mux.HandleFunc("GET /scroll/{token}", scr.ViewScroll)
-	mux.Handle("POST /scroll/{token}/reply", rateLimiter.Middleware(http.HandlerFunc(scr.HandleReply)))
-	mux.Handle("POST /scroll/{token}/upgrade", rateLimiter.Middleware(http.HandlerFunc(scr.HandleUpgrade)))
+	mux.HandleFunc("GET /scroll/{token}/stream", scr.StreamScroll)
+	mux.Handle("POST /scroll/{token}/reply", chatRateLimiter.Middleware(http.HandlerFunc(scr.HandleReply)))
+	mux.Handle("POST /scroll/{token}/upgrade", chatRateLimiter.Middleware(http.HandlerFunc(scr.HandleUpgrade)))
 
 	return middleware.RequireCloudflareOrigin(cfg)(middleware.SecurityHeaders(mux))
 }

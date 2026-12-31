@@ -28,12 +28,12 @@ func Hero(h content.HeroSection, vitals []content.VitalPill) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section class=\"relative overflow-hidden border-b border-gold/20\"><div class=\"mx-auto max-w-5xl px-6 py-16 md:py-22 space-y-12\"><div class=\"grid gap-12 md:grid-cols-12 md:items-center\"><div class=\"md:col-span-7 space-y-6\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section class=\"relative overflow-hidden border-b border-gold/20\"><div class=\"mx-auto max-w-5xl px-4 sm:px-6 py-10 sm:py-16 md:py-22 space-y-10 sm:space-y-12\"><div class=\"grid gap-8 md:gap-12 md:grid-cols-12 md:items-center\"><div class=\"md:col-span-7 space-y-6\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if h.Badge != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"inline-flex items-center gap-2.5 rounded-full border border-gold/30 bg-grimoire px-4 py-1.5 text-xs font-semibold tracking-widest text-gold uppercase\"><span class=\"h-1.5 w-1.5 rounded-full bg-copper\"></span> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"inline-flex items-center gap-2 rounded-2xl sm:rounded-full border border-gold/30 bg-grimoire px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wider sm:tracking-widest text-gold uppercase\"><span class=\"h-1.5 w-1.5 shrink-0 rounded-full bg-copper\"></span> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -51,7 +51,7 @@ func Hero(h content.HeroSection, vitals []content.VitalPill) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<h1 class=\"font-editorial text-5xl sm:text-6xl font-semibold leading-[1.06] tracking-tight text-moonbone\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<h1 class=\"font-editorial text-4xl sm:text-6xl font-semibold leading-[1.06] tracking-tight text-moonbone\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -77,7 +77,7 @@ func Hero(h content.HeroSection, vitals []content.VitalPill) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</p><div class=\"flex flex-wrap items-center gap-4 pt-2\"><a href=\"#date-builder\" class=\"inline-flex items-center gap-2 rounded-full border border-gold/35 bg-wax px-6 py-3 text-sm font-semibold text-moonbone shadow-lg shadow-black/40 hover:bg-wax-hover transition-colors\">Plan Our First Date</a> <a href=\"#parchment-poem\" class=\"inline-flex items-center gap-2 rounded-full border border-gold/35 bg-nightshade px-6 py-3 text-sm font-semibold text-moonbone hover:border-copper/60 hover:bg-grimoire transition-colors\">Seal a Parchment Poem</a></div></div><div class=\"md:col-span-5\"><div class=\"parchment-surface tarot-card relative overflow-hidden rounded-3xl p-3\"><div class=\"relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-obsidian/90 flex items-center justify-center border border-gold/25\"><!-- Tarot Corner Filigree --><div class=\"pointer-events-none absolute top-3 left-3 h-5 w-5 border-t border-l border-gold/45\"></div><div class=\"pointer-events-none absolute top-3 right-3 h-5 w-5 border-t border-r border-gold/45\"></div><div class=\"pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-gold/45\"></div><div class=\"pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-gold/45\"></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</p><div class=\"flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2\"><a href=\"#date-builder\" class=\"inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-gold/35 bg-wax px-6 py-3 text-sm font-semibold text-moonbone shadow-lg shadow-black/40 hover:bg-wax-hover transition-colors\">Plan Our First Date</a> <a href=\"#parchment-poem\" class=\"inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-gold/35 bg-nightshade px-6 py-3 text-sm font-semibold text-moonbone hover:border-copper/60 hover:bg-grimoire transition-colors\">Send a Note or Poem</a></div></div><div class=\"md:col-span-5\"><div class=\"parchment-surface tarot-card relative overflow-hidden rounded-3xl p-3\"><div class=\"relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-obsidian/90 flex items-center justify-center border border-gold/25\"><!-- Tarot Corner Filigree --><div class=\"pointer-events-none absolute top-3 left-3 h-5 w-5 border-t border-l border-gold/45\"></div><div class=\"pointer-events-none absolute top-3 right-3 h-5 w-5 border-t border-r border-gold/45\"></div><div class=\"pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-gold/45\"></div><div class=\"pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-gold/45\"></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -121,81 +121,68 @@ func Hero(h content.HeroSection, vitals []content.VitalPill) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</div><div class=\"mt-3 flex items-center justify-between px-2 pb-1 text-xs text-ash\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</div><div class=\"mt-3 flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-ash\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if h.IntroVideoURL != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<span>A quick hello in person</span> <a href=\"")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var6 string
-			templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(templ.SafeURL(h.IntroVideoURL)).ResolveURL(ctx)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/hero.templ`, Line: 67, Col: 46}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-semibold text-copper hover:text-gold transition-colors\">Watch intro clip →</a>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<span>A quick hello in person</span> <a href=\"#intro-video\" class=\"font-semibold text-copper hover:text-gold transition-colors\">Watch intro clip →</a>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<span class=\"font-arcane tracking-widest uppercase text-[10px] text-gold/80\">0 · The Fool → I · The Wizard</span> <span class=\"text-ash/80 italic\">Intro video coming soon</span>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<span class=\"font-arcane tracking-widest uppercase text-[10px] text-gold/80\">0 · The Fool → I · The Wizard</span> <span class=\"text-ash/80 italic\">Intro video coming soon</span>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</div></div></div></div><!-- At a Glance Vitals Strip -->")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</div></div></div></div><!-- At a Glance Vitals Strip -->")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if len(vitals) > 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<div class=\"grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4 border-t border-gold/15\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<div class=\"grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4 border-t border-gold/15\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			for _, v := range vitals {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<div class=\"rounded-2xl border border-gold/20 bg-grimoire/75 px-4 py-3 text-center sm:text-left\"><p class=\"font-arcane text-[10px] tracking-[0.18em] text-gold/85 uppercase\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<div class=\"rounded-2xl border border-gold/20 bg-grimoire/75 px-3.5 py-2.5 sm:px-4 sm:py-3 text-left\"><p class=\"font-arcane text-[10px] tracking-[0.18em] text-gold/85 uppercase\">")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var6 string
+				templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(v.Label)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/hero.templ`, Line: 86, Col: 92}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</p><p class=\"mt-1 text-xs font-medium leading-snug text-moonbone\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var7 string
-				templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(v.Label)
+				templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(v.Value)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/hero.templ`, Line: 88, Col: 92}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/hero.templ`, Line: 87, Col: 79}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</p><p class=\"mt-1 text-xs font-medium leading-snug text-moonbone\">")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var8 string
-				templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(v.Value)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/hero.templ`, Line: 89, Col: 79}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</p></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</p></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</div></section>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</div></section>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -220,25 +207,25 @@ func heroPortraitPlaceholder(caption string) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<svg class=\"mb-5 text-gold/70\" width=\"72\" height=\"72\" viewBox=\"0 0 72 72\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><circle cx=\"36\" cy=\"36\" r=\"30\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"></circle> <path d=\"M40 16C31 18 24 26 24 36C24 46 31 54 40 56C31 57 20 49 20 36C20 23 31 15 40 16Z\" fill=\"currentColor\" fill-opacity=\"0.22\" stroke=\"currentColor\" stroke-width=\"1.3\"></path> <path d=\"M46 24L47.5 28.5L52 30L47.5 31.5L46 36L44.5 31.5L40 30L44.5 28.5L46 24Z\" fill=\"#B86B43\"></path> <circle cx=\"36\" cy=\"36\" r=\"2.2\" fill=\"#8C2332\"></circle></svg> <span class=\"font-arcane text-4xl tracking-widest text-gold/90\">A · N</span> <span class=\"mt-3 h-px w-16 bg-gold/35\"></span><p class=\"mt-3 text-[11px] font-semibold tracking-[0.2em] uppercase text-copper\">Portrait Coming Soon</p>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<svg class=\"mb-5 text-gold/70\" width=\"72\" height=\"72\" viewBox=\"0 0 72 72\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><circle cx=\"36\" cy=\"36\" r=\"30\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"></circle> <path d=\"M40 16C31 18 24 26 24 36C24 46 31 54 40 56C31 57 20 49 20 36C20 23 31 15 40 16Z\" fill=\"currentColor\" fill-opacity=\"0.22\" stroke=\"currentColor\" stroke-width=\"1.3\"></path> <path d=\"M46 24L47.5 28.5L52 30L47.5 31.5L46 36L44.5 31.5L40 30L44.5 28.5L46 24Z\" fill=\"#B86B43\"></path> <circle cx=\"36\" cy=\"36\" r=\"2.2\" fill=\"#8C2332\"></circle></svg> <span class=\"font-arcane text-4xl tracking-widest text-gold/90\">A · N</span> <span class=\"mt-3 h-px w-16 bg-gold/35\"></span><p class=\"mt-3 text-[11px] font-semibold tracking-[0.2em] uppercase text-copper\">Portrait Coming Soon</p>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if caption != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "<p class=\"mt-2 max-w-[210px] text-xs leading-relaxed text-ash\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<p class=\"mt-2 max-w-[210px] text-xs leading-relaxed text-ash\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var10 string
-			templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(caption)
+			var templ_7745c5c3_Var9 string
+			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(caption)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/hero.templ`, Line: 109, Col: 74}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/hero.templ`, Line: 107, Col: 74}
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

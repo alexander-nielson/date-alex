@@ -76,6 +76,20 @@ func TestFullStackCloudEnvironmentsAndEmbeddedAssets(t *testing.T) {
 					t.Errorf("styles.css missing Velvet Grimoire obsidian token #0d0b11")
 				}
 			}
+
+			// 5. Crawler & AI agent opt-out files served with X-Robots-Tag noindex
+			for _, botPath := range []string{"/robots.txt", "/llms.txt", "/ai.txt"} {
+				reqBot := httptest.NewRequest(http.MethodGet, botPath, nil)
+				reqBot.Header.Set(middleware.OriginSecretHeader, originSecret)
+				recBot := httptest.NewRecorder()
+				handler.ServeHTTP(recBot, reqBot)
+				if recBot.Code != http.StatusOK {
+					t.Fatalf("GET %s status = %d, want 200", botPath, recBot.Code)
+				}
+				if tag := recBot.Header().Get("X-Robots-Tag"); !strings.Contains(tag, "noindex") {
+					t.Errorf("GET %s X-Robots-Tag = %q, want noindex", botPath, tag)
+				}
+			}
 		})
 	}
 }

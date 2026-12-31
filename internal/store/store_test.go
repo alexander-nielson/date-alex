@@ -109,3 +109,93 @@ func TestMemoryStoreCRUDAndConcurrency(t *testing.T) {
 		t.Fatalf("unexpected upgraded thread: %+v", upgraded)
 	}
 }
+
+func TestMemoryStoreWatch(t *testing.T) {
+	s := NewMemoryStore()
+	defer s.Close()
+
+	id, err := NewThreadID()
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UTC()
+	if err := s.Create(context.Background(), &Thread{
+		ID:          id,
+		Type:        ThreadMessage,
+		CreatedAt:   now,
+		UpdatedAt:   now,
+		ReplyMethod: ReplyScroll,
+		Messages:    []Note{{Author: "visitor", Body: "Initial", SentAt: now}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := s.Watch(context.Background(), "missing-id"); !errors.Is(err, ErrNotFound) {
+		t.Fatalf("missing Watch() err = %v, want ErrNotFound", err)
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	ch, err := s.Watch(ctx, id)
+	if err != nil {
+		t.Fatalf("Watch() error: %v", err)
+	}
+
+	select {
+	case snap := <-ch:
+		if len(snap.Messages) != 1 || snap.Messages[0].Body != "Initial" {
+			t.Fatalf("unexpected initial snapshot: %+v", snap)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("timed out waiting for initial snapshot")
+	}
+
+	if _, err := s.AppendMessage(context.Background(), id, Note{Author: "alex", Body: "Live reply", SentAt: now.Add(time.Second)}); err != nil {
+		t.Fatalf("AppendMessage() error: %v", err)
+	}
+
+	select {
+	case snap := <-ch:
+		if len(snap.Messages) != 2 || snap.Messages[1].Body != "Live reply" {
+			t.Fatalf("unexpected updated snapshot: %+v", snap)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("timed out waiting for live update")
+	}
+
+	cancel()
+	select {
+	case _, ok := <-ch:
+		if ok {
+			t.Fatal("expected channel to close after context cancel")
+		}
+	case <-time.After(time.Second):
+		t.Fatal("timed out waiting for watcher channel to close")
+	}
+}
+
+func TestMemoryStoreDailyQuota(t *testing.T) {
+	ctx := context.Background()
+	s := NewMemoryStore()
+	defer s.Close()
+
+	// IP A allowed 2 times; 3rd rejected with ErrIPDailyQuotaExceeded without bumping global counter
+	if err := s.ConsumeDailyQuota(ctx, "ip_a", 2, "global_day", 3); err != nil {
+		t.Fatalf("first consume ip_a failed: %v", err)
+	}
+	if err := s.ConsumeDailyQuota(ctx, "ip_a", 2, "global_day", 3); err != nil {
+		t.Fatalf("second consume ip_a failed: %v", err)
+	}
+	if err := s.ConsumeDailyQuota(ctx, "ip_a", 2, "global_day", 3); !errors.Is(err, ErrIPDailyQuotaExceeded) {
+		t.Fatalf("third consume ip_a err = %v, want ErrIPDailyQuotaExceeded", err)
+	}
+
+	// IP B gets the 3rd global slot; next fails with ErrGlobalDailyQuotaExceeded
+	if err := s.ConsumeDailyQuota(ctx, "ip_b", 2, "global_day", 3); err != nil {
+		t.Fatalf("first consume ip_b failed: %v", err)
+	}
+	if err := s.ConsumeDailyQuota(ctx, "ip_b", 2, "global_day", 3); !errors.Is(err, ErrGlobalDailyQuotaExceeded) {
+		t.Fatalf("fourth global consume err = %v, want ErrGlobalDailyQuotaExceeded", err)
+	}
+}

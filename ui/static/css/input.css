@@ -22,12 +22,26 @@
 }
 
 @layer base {
+  html, body {
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+
   html {
     scroll-behavior: smooth;
     background-color: var(--color-obsidian);
     color: var(--color-moonbone);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 
   h1, h2, h3, .font-editorial {
@@ -95,64 +109,251 @@
   transform: translateY(1px) scale(0.985);
 }
 
-/* Ritual-paced Raven & folding smoked-vellum animation states */
-#raven-stage {
+/* Physical Smoked Vellum Scroll chrome (turned brass rods + curled parchment) */
+.scroll-shell {
+  position: relative;
+}
+
+.scroll-rod {
+  background: linear-gradient(
+    180deg,
+    #4c3f5a 0%,
+    #2b2236 24%,
+    #181320 56%,
+    #0e0b13 84%,
+    #07050a 100%
+  );
+  border-top: 1px solid rgba(201, 162, 86, 0.32);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.9);
+  box-shadow:
+    0 10px 22px -8px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(240, 213, 146, 0.25);
+}
+
+.scroll-roller-top {
+  margin-bottom: -6px;
+  transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-roller-bottom {
+  margin-top: -6px;
+  transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .parchment-grain::before {
+    filter: none;
+    opacity: 0.08;
+    background-image: radial-gradient(rgba(201, 162, 86, 0.22) 1px, transparent 0);
+    background-size: 18px 18px;
+  }
+}
+
+.cf-turnstile-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.scroll-vellum {
+  position: relative;
+  margin-left: 0.25rem;
+  margin-right: 0.25rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 162, 86, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(184, 107, 67, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 22% 18%, #251e2f 0%, #1b1622 52%, #120e17 100%);
+  border-left: 1px solid rgba(201, 162, 86, 0.34);
+  border-right: 1px solid rgba(201, 162, 86, 0.34);
+  box-shadow:
+    inset 0 26px 32px -14px rgba(0, 0, 0, 0.92),
+    inset 0 -26px 32px -14px rgba(0, 0, 0, 0.92),
+    inset 18px 0 32px -24px rgba(201, 162, 86, 0.2),
+    inset -18px 0 32px -24px rgba(201, 162, 86, 0.2),
+    0 24px 54px -22px rgba(0, 0, 0, 0.88);
+  transform-origin: center center;
+}
+
+@media (min-width: 640px) {
+  .scroll-vellum {
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+  }
+}
+
+/* Wax stamp overlay displayed as scroll rolls shut */
+.scroll-wax-stamp {
+  opacity: 0;
+  transform: scale(1.75) rotate(-14deg);
+}
+
+/* Ritual-paced Scroll roll-up, wax stamp & articulated Raven animation states */
+.seal-stage {
+  overflow-x: clip;
   transition: opacity 450ms ease;
 }
 
-#raven-stage[data-poem-state="sealed"] .parchment-editor-wrap {
-  animation: fold-scroll 850ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+.seal-stage[data-seal-state="sealed"] .parchment-editor-wrap .scroll-vellum,
+.seal-stage[data-seal-state="sealed"] .date-editor-card {
+  animation: scroll-roll-shut 950ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
 }
 
-#raven-stage[data-poem-state="sealed"] .raven-flight-layer {
-  opacity: 1;
-  animation: raven-soar 1750ms cubic-bezier(0.22, 1, 0.36, 1) 400ms forwards;
+.seal-stage[data-seal-state="sealed"] .parchment-editor-wrap .scroll-roller-top {
+  animation: roller-close-top 950ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
 }
+
+.seal-stage[data-seal-state="sealed"] .parchment-editor-wrap .scroll-roller-bottom {
+  animation: roller-close-bottom 950ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
+}
+
+.seal-stage[data-seal-state="sealed"] .scroll-wax-stamp {
+  animation: wax-stamp-in 650ms cubic-bezier(0.2, 0.9, 0.3, 1.15) 180ms forwards;
+}
+
+.seal-stage[data-seal-state="sealed"] .raven-flight-layer {
+  opacity: 1;
+  animation: raven-soar 1950ms cubic-bezier(0.22, 1, 0.36, 1) 350ms forwards;
+}
+
+.seal-stage[data-seal-state="sealed"] .raven-wing-near {
+  transform-box: view-box;
+  transform-origin: 162px 92px;
+  animation: wing-flap-near 520ms cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.seal-stage[data-seal-state="sealed"] .raven-wing-far {
+  transform-box: view-box;
+  transform-origin: 174px 88px;
+  animation: wing-flap-far 520ms cubic-bezier(0.45, 0.05, 0.55, 0.95) -75ms infinite;
+}
+
+.seal-stage[data-seal-state="sealed"] .raven-body {
+  animation: raven-body-bob 520ms ease-in-out infinite;
+}
+
+.seal-stage[data-seal-state="sealed"] .raven-feather {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: feather-drift 1500ms ease-out forwards;
+}
+
+.seal-stage[data-seal-state="sealed"] .feather-1 { animation-delay: 250ms; }
+.seal-stage[data-seal-state="sealed"] .feather-2 { animation-delay: 420ms; }
+.seal-stage[data-seal-state="sealed"] .feather-3 { animation-delay: 560ms; }
 
 .poem-reveal-pending {
   opacity: 0;
   max-height: 0;
   overflow: hidden;
-  transition: opacity 500ms ease;
+  transition: opacity 550ms ease;
 }
 
-@keyframes fold-scroll {
+.seal-stage[data-seal-revealed="true"] .poem-reveal-pending {
+  opacity: 1;
+  max-height: none;
+  overflow: visible;
+}
+
+@keyframes scroll-roll-shut {
   0% {
-    transform: scale(1) rotateX(0deg);
+    transform: scaleY(1);
     opacity: 1;
   }
-  55% {
-    transform: scaleY(0.28) scaleX(0.76) rotateX(22deg);
-    opacity: 0.92;
+  58% {
+    transform: scaleY(0.14);
+    opacity: 0.96;
   }
   100% {
-    transform: scale(0.15) translateY(-24px);
+    transform: scaleY(0.02) translateY(-10px);
     opacity: 0;
     pointer-events: none;
   }
 }
 
+@keyframes roller-close-top {
+  0% { transform: translateY(0); opacity: 1; }
+  65% { transform: translateY(115px); opacity: 1; }
+  100% { transform: translateY(115px) scale(0.5); opacity: 0; }
+}
+
+@keyframes roller-close-bottom {
+  0% { transform: translateY(0); opacity: 1; }
+  65% { transform: translateY(-115px); opacity: 1; }
+  100% { transform: translateY(-115px) scale(0.5); opacity: 0; }
+}
+
+@keyframes wax-stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.85) rotate(-18deg);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(0.92) rotate(2deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.75) translateY(-20px);
+  }
+}
+
 @keyframes raven-soar {
   0% {
-    transform: translate(-30px, 30px) scale(0.85) rotate(-6deg);
+    transform: translate(-135px, 68px) scale(0.76) rotate(-8deg);
     opacity: 0;
   }
-  22% {
-    transform: translate(0px, 0px) scale(1) rotate(0deg);
+  16% {
+    transform: translate(-42px, 18px) scale(1) rotate(-3deg);
+    opacity: 1;
+  }
+  48% {
+    transform: translate(18px, -12px) scale(1.06) rotate(2deg);
     opacity: 1;
   }
   100% {
-    transform: translate(260px, -190px) scale(0.65) rotate(14deg);
+    transform: translate(285px, -185px) scale(0.6) rotate(13deg);
     opacity: 0;
   }
+}
+
+@keyframes wing-flap-near {
+  0%, 100% { transform: rotate(-16deg) scaleY(1); }
+  52% { transform: rotate(24deg) scaleY(0.72); }
+}
+
+@keyframes wing-flap-far {
+  0%, 100% { transform: rotate(15deg) scaleY(0.9); }
+  52% { transform: rotate(-22deg) scaleY(0.74); }
+}
+
+@keyframes raven-body-bob {
+  0%, 100% { transform: translateY(1px); }
+  52% { transform: translateY(-4px); }
+}
+
+@keyframes feather-drift {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  22% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-34px, 28px) rotate(-38deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  #raven-stage[data-poem-state="sealed"] .parchment-editor-wrap,
-  #raven-stage[data-poem-state="sealed"] .raven-flight-layer {
+  .seal-stage[data-seal-state="sealed"] .parchment-editor-wrap .scroll-vellum,
+  .seal-stage[data-seal-state="sealed"] .date-editor-card,
+  .seal-stage[data-seal-state="sealed"] .parchment-editor-wrap .scroll-roller-top,
+  .seal-stage[data-seal-state="sealed"] .parchment-editor-wrap .scroll-roller-bottom,
+  .seal-stage[data-seal-state="sealed"] .scroll-wax-stamp,
+  .seal-stage[data-seal-state="sealed"] .raven-flight-layer,
+  .seal-stage[data-seal-state="sealed"] .raven-wing-near,
+  .seal-stage[data-seal-state="sealed"] .raven-wing-far,
+  .seal-stage[data-seal-state="sealed"] .raven-body,
+  .seal-stage[data-seal-state="sealed"] .raven-feather {
     animation: none !important;
   }
 }

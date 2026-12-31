@@ -9,6 +9,8 @@ package layouts
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
+import staticassets "github.com/alexander-nielson/date-alex/ui/static"
+
 // PageMeta configures head metadata, SEO flags, and Turnstile script inclusion.
 type PageMeta struct {
 	Title            string
@@ -36,14 +38,14 @@ func Base(meta PageMeta) templ.Component {
 		ctx = templ.InitializeContext(ctx)
 		templ_7745c5c3_Var1 := templ.GetChildren(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\"><meta name=\"theme-color\" content=\"#0d0b11\"><meta name=\"format-detection\" content=\"telephone=no\"><title>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(meta.Title)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 18, Col: 22}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 22, Col: 22}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
@@ -56,7 +58,7 @@ func Base(meta PageMeta) templ.Component {
 		var templ_7745c5c3_Var3 string
 		templ_7745c5c3_Var3, templ_7745c5c3_Err = templruntime.NewAttributeExpression(meta.Description).Resolve(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 19, Col: 54}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 23, Col: 54}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 		if templ_7745c5c3_Err != nil {
@@ -67,7 +69,7 @@ func Base(meta PageMeta) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		if meta.NoIndex {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<meta name=\"robots\" content=\"noindex, nofollow\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<meta name=\"robots\" content=\"noindex, nofollow\"><meta name=\"robots\" content=\"noai, noimageai\"><meta name=\"googlebot\" content=\"noindex, nofollow, noarchive\"><meta name=\"tdm-reservation\" content=\"1\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -79,7 +81,7 @@ func Base(meta PageMeta) templ.Component {
 		var templ_7745c5c3_Var4 string
 		templ_7745c5c3_Var4, templ_7745c5c3_Err = templruntime.NewAttributeExpression(meta.Title).Resolve(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 23, Col: 49}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 30, Col: 49}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
 		if templ_7745c5c3_Err != nil {
@@ -92,7 +94,7 @@ func Base(meta PageMeta) templ.Component {
 		var templ_7745c5c3_Var5 string
 		templ_7745c5c3_Var5, templ_7745c5c3_Err = templruntime.NewAttributeExpression(meta.Description).Resolve(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 24, Col: 61}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 31, Col: 61}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
 		if templ_7745c5c3_Err != nil {
@@ -110,7 +112,7 @@ func Base(meta PageMeta) templ.Component {
 			var templ_7745c5c3_Var6 string
 			templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(meta.BaseURL).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 27, Col: 50}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 34, Col: 50}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 			if templ_7745c5c3_Err != nil {
@@ -121,17 +123,56 @@ func Base(meta PageMeta) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap\" rel=\"stylesheet\"><link rel=\"stylesheet\" href=\"/static/styles.css\"><script type=\"module\" src=\"/static/datastar.js\"></script><script src=\"/static/main.js\" defer></script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap\" rel=\"stylesheet\"><link rel=\"stylesheet\" href=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var7 string
+		templ_7745c5c3_Var7, templ_7745c5c3_Err = templruntime.NewAttributeExpression(staticassets.StylesURL()).ResolveURL(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 42, Col: 57}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "\"><script type=\"module\" src=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var8 string
+		templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.NewAttributeExpression(staticassets.DatastarURL()).ResolveURL(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 43, Col: 57}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "\"></script><script src=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var9 string
+		templ_7745c5c3_Var9, templ_7745c5c3_Err = templruntime.NewAttributeExpression(staticassets.MainJSURL()).ResolveURL(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/layouts/base.templ`, Line: 44, Col: 41}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "\" defer></script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if meta.TurnstileSiteKey != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\" async defer></script>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\" async defer></script>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</head><body class=\"min-h-screen bg-obsidian text-moonbone selection:bg-copper/30 selection:text-moonbone\"><!-- SVG paper grain filter tuned for charred/smoked vellum --><svg class=\"hidden\" aria-hidden=\"true\" width=\"0\" height=\"0\"><filter id=\"parchment-grain\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.045\" numOctaves=\"4\" result=\"noise\"></feTurbulence> <feDiffuseLighting in=\"noise\" lighting-color=\"#c9a256\" surfaceScale=\"1.2\"><feDistantLight azimuth=\"45\" elevation=\"52\"></feDistantLight></feDiffuseLighting></filter></svg><header class=\"sticky top-0 z-30 border-b border-gold/20 bg-obsidian/90 backdrop-blur-md\"><div class=\"mx-auto flex max-w-5xl items-center justify-between px-6 py-4\"><a href=\"/\" class=\"font-arcane text-xl tracking-wider text-moonbone hover:text-gold transition-colors\">datealex<span class=\"text-copper\">.love</span></a><nav class=\"hidden sm:flex items-center gap-6 text-sm font-medium text-ash\"><a href=\"/#about\" class=\"hover:text-moonbone transition-colors\">About Alex</a> <a href=\"/#date-builder\" class=\"hover:text-moonbone transition-colors\">Plan a Date</a> <a href=\"/#parchment-poem\" class=\"hover:text-moonbone transition-colors\">Smoked Scroll</a></nav><a href=\"/#date-builder\" class=\"rounded-full border border-gold/35 bg-wax px-4 py-2 text-xs font-semibold tracking-wider text-moonbone uppercase hover:bg-wax-hover transition-colors\">Say Hello</a></div></header><main>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</head><body class=\"min-h-screen bg-obsidian text-moonbone selection:bg-copper/30 selection:text-moonbone\"><!-- SVG paper grain filter tuned for charred/smoked vellum --><svg class=\"sr-only\" aria-hidden=\"true\" width=\"0\" height=\"0\"><filter id=\"parchment-grain\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.045\" numOctaves=\"4\" result=\"noise\"></feTurbulence> <feDiffuseLighting in=\"noise\" lighting-color=\"#c9a256\" surfaceScale=\"1.2\"><feDistantLight azimuth=\"45\" elevation=\"52\"></feDistantLight></feDiffuseLighting></filter></svg><header class=\"sticky top-0 z-30 border-b border-gold/20 bg-obsidian/90 backdrop-blur-md pt-[env(safe-area-inset-top)]\"><div class=\"mx-auto flex max-w-5xl items-center justify-between px-4 sm:px-6 py-3 sm:py-4\"><a href=\"/\" class=\"font-arcane text-lg sm:text-xl tracking-wider text-moonbone hover:text-gold transition-colors\">datealex<span class=\"text-copper\">.love</span></a><nav class=\"hidden sm:flex items-center gap-6 text-sm font-medium text-ash\"><a href=\"/#about\" class=\"hover:text-moonbone transition-colors\">About Alex</a> <a href=\"/#date-builder\" class=\"hover:text-moonbone transition-colors\">Plan a Date</a> <a href=\"/#parchment-poem\" class=\"hover:text-moonbone transition-colors\">Note &amp; Poem</a></nav><a href=\"/#date-builder\" class=\"inline-flex min-h-[38px] items-center rounded-full border border-gold/35 bg-wax px-4 py-2 text-xs font-semibold tracking-wider text-moonbone uppercase hover:bg-wax-hover transition-colors\">Say Hello</a></div><nav class=\"sm:hidden grid grid-cols-4 border-t border-gold/15 bg-obsidian/95\" aria-label=\"Quick navigation\"><a href=\"/#about\" class=\"py-2.5 text-center text-xs font-medium text-ash active:text-gold\">About</a> <a href=\"/#gallery\" class=\"py-2.5 text-center text-xs font-medium text-ash active:text-gold\">Gallery</a> <a href=\"/#date-builder\" class=\"py-2.5 text-center text-xs font-medium text-ash active:text-gold\">Date</a> <a href=\"/#parchment-poem\" class=\"py-2.5 text-center text-xs font-medium text-ash active:text-gold\">Note</a></nav></header><main>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -139,7 +180,7 @@ func Base(meta PageMeta) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</main><footer class=\"mt-20 border-t border-gold/20 bg-grimoire/70 py-10\"><div class=\"mx-auto max-w-5xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ash\"><p class=\"font-editorial text-lg italic text-moonbone\">Crafted offline-first by Alex Nielson</p><p class=\"text-xs\">No tracking pixels, no algorithmic feeds — just real conversation.</p></div></footer></body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</main><footer class=\"mt-20 border-t border-gold/20 bg-grimoire/70 pt-10 pb-[calc(2.5rem+env(safe-area-inset-bottom))]\"><div class=\"mx-auto max-w-5xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-sm text-ash\"><p class=\"font-editorial text-lg italic text-moonbone\">Crafted offline-first by Alex Nielson</p><p class=\"text-xs\">No tracking pixels, no algorithmic feeds — just real conversation.</p></div></footer></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

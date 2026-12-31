@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"errors"
 	"fmt"
 	"net"
 	"net/http"
@@ -24,14 +25,37 @@ type ThreadNotifier interface {
 
 // SubmissionHandler handles Datastar SSE form submissions (/submit/*).
 type SubmissionHandler struct {
-	Profile       *content.Profile
-	Store         store.ThreadStore
-	Turnstile     security.TurnstileVerifier
-	Notifier      ThreadNotifier
-	SigningSecret []byte
-	BaseURL       string
-	IsCloudEnv    bool
-	NowFn         func() time.Time
+	Profile          *content.Profile
+	Store            store.ThreadStore
+	Turnstile        security.TurnstileVerifier
+	Notifier         ThreadNotifier
+	SigningSecret    []byte
+	BaseURL          string
+	IsCloudEnv       bool
+	IPDailyLimit     int
+	GlobalDailyLimit int
+	NowFn            func() time.Time
+}
+
+func (h *SubmissionHandler) consumeDailyQuota(r *http.Request) (string, bool) {
+	if h.IPDailyLimit <= 0 && h.GlobalDailyLimit <= 0 {
+		return "", true
+	}
+	day := h.now().UTC().Format("2006-01-02")
+	ipKey := security.HashDailyIPKey(day, h.remoteIP(r), h.SigningSecret)
+	globalKey := "global_" + day
+
+	err := h.Store.ConsumeDailyQuota(r.Context(), ipKey, h.IPDailyLimit, globalKey, h.GlobalDailyLimit)
+	if err == nil {
+		return "", true
+	}
+	if errors.Is(err, store.ErrIPDailyQuotaExceeded) {
+		return fmt.Sprintf("You've already sent %d notes or date invitations today—please come back tomorrow, or continue chatting on your Secret Scroll link!", h.IPDailyLimit), false
+	}
+	if errors.Is(err, store.ErrGlobalDailyQuotaExceeded) {
+		return "Alex's raven is resting after a busy day—please try again tomorrow!", false
+	}
+	return "Temporary issue checking submission limits. Please try again.", false
 }
 
 func (h *SubmissionHandler) now() time.Time {
@@ -98,8 +122,14 @@ func (h *SubmissionHandler) HandlePoem(w http.ResponseWriter, r *http.Request) {
 	}
 
 	senderName := ""
+	socialURL := ""
 	if strings.ToLower(strings.TrimSpace(r.FormValue("anonymous"))) != "true" {
 		senderName = truncateClean(r.FormValue("sender_name"), MaxNameLen)
+		socialURL, err = ValidateSocialURL(r.FormValue("social_url"))
+		if err != nil {
+			patchErrorSSE(w, r, "poem-form-error", err.Error())
+			return
+		}
 	}
 
 	id, err := store.NewThreadID()
@@ -118,9 +148,15 @@ func (h *SubmissionHandler) HandlePoem(w http.ResponseWriter, r *http.Request) {
 		ReplyMethod: method,
 		Phone:       phone,
 		Email:       email,
+		SocialURL:   socialURL,
 		Messages: []store.Note{
 			{Author: "visitor", Body: body, SentAt: now},
 		},
+	}
+
+	if msg, ok := h.consumeDailyQuota(r); !ok {
+		patchErrorSSE(w, r, "poem-form-error", msg)
+		return
 	}
 
 	if err := h.Store.Create(r.Context(), thread); err != nil {
@@ -139,8 +175,8 @@ func (h *SubmissionHandler) HandlePoem(w http.ResponseWriter, r *http.Request) {
 
 	sse := datastar.NewSSE(w, r)
 	_ = sse.PatchElementTempl(components.FormErrorBanner("poem-form-error", ""))
-	_ = sse.MarshalAndPatchSignals(map[string]any{"poemState": "sealed"})
 	_ = sse.PatchElementTempl(components.SubmissionConfirmation("poem-confirmation-slot", string(thread.Type), string(method), scrollURL, true))
+	_ = sse.MarshalAndPatchSignals(map[string]any{"poemState": "sealed"})
 }
 
 // HandleDate handles POST /submit/date.
@@ -164,6 +200,22 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 	if h.Profile.IsCozyDate(dateChoice) {
 		dateTier = "cozy_home"
 	}
+	dateSpot := ""
+	if subOpts := h.Profile.DateSubOptions(dateChoice); len(subOpts) > 0 {
+		dateSpot = truncateClean(r.FormValue("date_spot"), 120)
+		if dateSpot == "" {
+			patchErrorSSE(w, r, "date-form-error", "Please pick which trail or park you prefer (or pitch your own spot).")
+			return
+		}
+		if strings.EqualFold(dateSpot, "Pitch your own spot") {
+			customSpot := truncateClean(r.FormValue("custom_date_spot"), 120)
+			if customSpot == "" {
+				patchErrorSSE(w, r, "date-form-error", "Tell me which trail or park you have in mind!")
+				return
+			}
+			dateSpot = "Custom: " + customSpot
+		}
+	}
 	customIdea := truncateClean(r.FormValue("custom_idea"), MaxCustomIdeaLen)
 	if (dateChoice == "custom" || dateChoice == "cozy-custom") && customIdea == "" {
 		patchErrorSSE(w, r, "date-form-error", "Tell me a bit about your custom date idea!")
@@ -182,10 +234,43 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	foodChoice := truncateClean(r.FormValue("food_choice"), 120)
+	rawFood := truncateClean(r.FormValue("food_choice"), 120)
+	customFood := truncateClean(r.FormValue("custom_food"), 120)
+	switch dateChoice {
+	case "dinner-date":
+		if rawFood == "" {
+			patchErrorSSE(w, r, "date-form-error", "Please choose a specific Dinner / Lunch spot below (or pitch your own idea).")
+			return
+		}
+		if strings.EqualFold(rawFood, "Pitch your own idea") {
+			if customFood == "" {
+				patchErrorSSE(w, r, "date-form-error", "Please tell me which dinner spot you have in mind!")
+				return
+			}
+		} else if !h.Profile.HasDinnerSpot(rawFood) {
+			patchErrorSSE(w, r, "date-form-error", "Please select one of the Dinner / Lunch restaurants below (or pitch your own idea).")
+			return
+		}
+	case "brunch-date":
+		if rawFood == "" {
+			patchErrorSSE(w, r, "date-form-error", "Please choose a specific Breakfast / Brunch spot below (or pitch your own idea).")
+			return
+		}
+		if strings.EqualFold(rawFood, "Pitch your own idea") {
+			if customFood == "" {
+				patchErrorSSE(w, r, "date-form-error", "Please tell me which brunch spot you have in mind!")
+				return
+			}
+		} else if !h.Profile.HasBrunchSpot(rawFood) {
+			patchErrorSSE(w, r, "date-form-error", "Please select one of the Breakfast / Brunch spots below (or pitch your own idea).")
+			return
+		}
+	}
+
+	foodChoice := rawFood
 	if strings.EqualFold(foodChoice, "Pitch your own idea") {
-		if cf := truncateClean(r.FormValue("custom_food"), 120); cf != "" {
-			foodChoice = "Custom: " + cf
+		if customFood != "" {
+			foodChoice = "Custom: " + customFood
 		}
 	}
 	dessertChoice := truncateClean(r.FormValue("dessert_choice"), 120)
@@ -214,6 +299,9 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 	summaryLines := []string{
 		"Tier: " + tierLabel,
 		"Date idea: " + h.Profile.CuratedDateTitle(dateChoice),
+	}
+	if dateSpot != "" {
+		summaryLines = append(summaryLines, "Spot: "+dateSpot)
 	}
 	if customIdea != "" {
 		summaryLines = append(summaryLines, "Pitch: "+customIdea)
@@ -254,6 +342,7 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 		Interests:     interests,
 		DateTier:      dateTier,
 		DateChoice:    dateChoice,
+		DateSpot:      dateSpot,
 		CustomIdea:    customIdea,
 		FoodChoice:    foodChoice,
 		DessertChoice: dessertChoice,
@@ -262,6 +351,11 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 		Messages: []store.Note{
 			{Author: "visitor", Body: strings.Join(summaryLines, "\n"), SentAt: now},
 		},
+	}
+
+	if msg, ok := h.consumeDailyQuota(r); !ok {
+		patchErrorSSE(w, r, "date-form-error", msg)
+		return
 	}
 
 	if err := h.Store.Create(r.Context(), thread); err != nil {
@@ -279,7 +373,9 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 	}
 
 	sse := datastar.NewSSE(w, r)
-	_ = sse.PatchElementTempl(components.SubmissionConfirmation("date-builder-card", string(thread.Type), string(method), scrollURL, false))
+	_ = sse.PatchElementTempl(components.FormErrorBanner("date-form-error", ""))
+	_ = sse.PatchElementTempl(components.SubmissionConfirmation("date-confirmation-slot", string(thread.Type), string(method), scrollURL, true))
+	_ = sse.MarshalAndPatchSignals(map[string]any{"dateState": "sealed"})
 }
 
 // HandleMessage handles POST /submit/message.
@@ -331,6 +427,11 @@ func (h *SubmissionHandler) HandleMessage(w http.ResponseWriter, r *http.Request
 		Messages: []store.Note{
 			{Author: "visitor", Body: body, SentAt: now},
 		},
+	}
+
+	if msg, ok := h.consumeDailyQuota(r); !ok {
+		patchErrorSSE(w, r, "message-form-error", msg)
+		return
 	}
 
 	if err := h.Store.Create(r.Context(), thread); err != nil {

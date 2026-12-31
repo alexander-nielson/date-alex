@@ -3,16 +3,36 @@ package components
 import "github.com/alexander-nielson/date-alex/content"
 
 templ ProfileSections(p *content.Profile) {
-	<section id="about" class="mx-auto max-w-5xl px-6 py-16 space-y-20">
+	<section id="about" class="mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-16 space-y-14 sm:space-y-20 scroll-mt-28">
+		<!-- Epigraph Pull-Quote Divider -->
+		if p.Epigraph.Quote != "" {
+			<figure class="mx-auto max-w-3xl text-center py-4 sm:py-6 space-y-4">
+				<div class="mx-auto flex items-center justify-center gap-4 text-gold/50">
+					<span class="h-px w-16 bg-gold/30"></span>
+					<span class="text-xs tracking-widest">✦</span>
+					<span class="h-px w-16 bg-gold/30"></span>
+				</div>
+				<blockquote class="px-2 font-editorial text-xl sm:text-3xl italic leading-relaxed text-moonbone">
+					“{ p.Epigraph.Quote }”
+				</blockquote>
+				<figcaption class="font-arcane text-xs tracking-[0.18em] text-gold uppercase">
+					{ p.Epigraph.Author }
+					if p.Epigraph.Source != "" {
+						<span class="text-ash"> · { p.Epigraph.Source }</span>
+					}
+				</figcaption>
+			</figure>
+		}
+
 		<!-- Positive Qualities (4 Cards) -->
 		<div class="space-y-8">
 			<div class="max-w-2xl">
 				<p class="text-xs font-semibold tracking-widest text-copper uppercase">Who You're Meeting</p>
-				<h2 class="mt-2 font-editorial text-4xl font-semibold text-moonbone">A Few Things You Should Know</h2>
+				<h2 class="mt-2 font-editorial text-3xl sm:text-4xl font-semibold text-moonbone">A Few Things You Should Know</h2>
 			</div>
 			<div class="grid gap-6 sm:grid-cols-2">
 				for _, q := range p.PositiveQualities {
-					<article class="tarot-card rounded-2xl p-6 transition-colors hover:border-gold/45">
+					<article class="tarot-card rounded-2xl p-5 sm:p-6 transition-colors hover:border-gold/45">
 						<h3 class="font-editorial text-2xl font-semibold text-moonbone">{ q.Title }</h3>
 						<p class="mt-2.5 text-sm leading-relaxed text-ash">{ q.Description }</p>
 					</article>
@@ -22,17 +42,23 @@ templ ProfileSections(p *content.Profile) {
 
 		<!-- Tarot-Framed Photo & Video Gallery -->
 		if len(p.Gallery) > 0 {
-			<div id="gallery" class="space-y-8">
+			<div id="gallery" class="space-y-8 scroll-mt-28">
 				<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
 					<div class="max-w-2xl">
 						<p class="text-xs font-semibold tracking-widest text-gold uppercase">Snapshots &amp; Lore</p>
-						<h2 class="mt-2 font-editorial text-4xl font-semibold text-moonbone">From the Study &amp; the Mountains</h2>
+						<h2 class="mt-2 font-editorial text-3xl sm:text-4xl font-semibold text-moonbone">From the Study &amp; the Mountains</h2>
 					</div>
-					<p class="text-xs text-ash italic">Fresh portraits &amp; short clips arriving soon.</p>
 				</div>
 				<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 					for _, item := range p.Gallery {
-						<figure class="tarot-card group rounded-2xl p-2.5 transition-colors hover:border-gold/45">
+						<figure
+							if item.Kind == "video" {
+								id="intro-video"
+								class="tarot-card group rounded-2xl p-2.5 transition-colors hover:border-gold/45 scroll-mt-28"
+							} else {
+								class="tarot-card group rounded-2xl p-2.5 transition-colors hover:border-gold/45"
+							}
+						>
 							<div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-gold/20 bg-obsidian/90 flex flex-col items-center justify-center">
 								<div class="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t border-l border-gold/40"></div>
 								<div class="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t border-r border-gold/40"></div>
@@ -40,13 +66,26 @@ templ ProfileSections(p *content.Profile) {
 								<div class="pointer-events-none absolute bottom-2.5 right-2.5 h-3.5 w-3.5 border-b border-r border-gold/40"></div>
 
 								if item.URL != "" && item.Kind == "video" {
-									<video
-										src={ item.URL }
-										controls
-										preload="none"
-										playsinline
-										class="h-full w-full object-cover"
-									></video>
+									if item.PosterURL != "" {
+										<video
+											src={ item.URL }
+											poster={ item.PosterURL }
+											controls
+											controlslist="nodownload"
+											preload="metadata"
+											playsinline
+											class="h-full w-full object-cover"
+										></video>
+									} else {
+										<video
+											src={ item.URL }
+											controls
+											controlslist="nodownload"
+											preload="metadata"
+											playsinline
+											class="h-full w-full object-cover"
+										></video>
+									}
 								} else if item.URL != "" {
 									<img
 										src={ item.URL }
@@ -85,32 +124,12 @@ templ ProfileSections(p *content.Profile) {
 			</div>
 		}
 
-		<!-- Epigraph Pull-Quote Divider -->
-		if p.Epigraph.Quote != "" {
-			<figure class="mx-auto max-w-3xl text-center py-6 space-y-4">
-				<div class="mx-auto flex items-center justify-center gap-4 text-gold/50">
-					<span class="h-px w-16 bg-gold/30"></span>
-					<span class="text-xs tracking-widest">✦</span>
-					<span class="h-px w-16 bg-gold/30"></span>
-				</div>
-				<blockquote class="font-editorial text-2xl sm:text-3xl italic leading-relaxed text-moonbone">
-					“{ p.Epigraph.Quote }”
-				</blockquote>
-				<figcaption class="font-arcane text-xs tracking-[0.18em] text-gold uppercase">
-					{ p.Epigraph.Author }
-					if p.Epigraph.Source != "" {
-						<span class="text-ash"> · { p.Epigraph.Source }</span>
-					}
-				</figcaption>
-			</figure>
-		}
-
 		<!-- Life Philosophy & Pillars (Charred Grimoire Card) -->
-		<div class="parchment-surface parchment-grain rounded-3xl border border-gold/30 p-8 sm:p-12">
+		<div class="parchment-surface parchment-grain rounded-3xl border border-gold/30 p-5 sm:p-8 md:p-12">
 			<div class="relative z-10 grid gap-8 md:grid-cols-12 md:items-start">
 				<div class="md:col-span-6 space-y-3">
 					<p class="text-xs font-semibold tracking-widest text-gold uppercase">Life Philosophy</p>
-					<h2 class="font-editorial text-3xl sm:text-4xl font-semibold leading-snug text-moonbone">
+					<h2 class="font-editorial text-2xl sm:text-3xl md:text-4xl font-semibold leading-snug text-moonbone">
 						{ p.LifePhilosophy.Summary }
 					</h2>
 				</div>
@@ -130,7 +149,7 @@ templ ProfileSections(p *content.Profile) {
 		<!-- Cosmic Specs, Nighttime Ritual & Home Life -->
 		<div class="grid gap-6 lg:grid-cols-3">
 			if len(p.PersonalityNotes) > 0 {
-				<article class="tarot-card rounded-2xl p-6 space-y-4">
+				<article class="tarot-card rounded-2xl p-5 sm:p-6 space-y-4">
 					<div>
 						<p class="text-xs font-semibold tracking-widest text-gold uppercase">The Field Guide</p>
 						<h3 class="mt-1 font-editorial text-2xl font-semibold text-moonbone">Charts &amp; Specs</h3>
@@ -146,7 +165,7 @@ templ ProfileSections(p *content.Profile) {
 				</article>
 			}
 
-			<article class="tarot-card rounded-2xl p-6 space-y-4">
+			<article class="tarot-card rounded-2xl p-5 sm:p-6 space-y-4">
 				<div>
 					<p class="text-xs font-semibold tracking-widest text-sage uppercase">Routines &amp; Rhythm</p>
 					<h3 class="mt-1 font-editorial text-2xl font-semibold text-moonbone">Ideal Sunday &amp; Sleep</h3>
@@ -163,7 +182,7 @@ templ ProfileSections(p *content.Profile) {
 				</div>
 			</article>
 
-			<article class="tarot-card rounded-2xl p-6 space-y-4">
+			<article class="tarot-card rounded-2xl p-5 sm:p-6 space-y-4">
 				<div>
 					<p class="text-xs font-semibold tracking-widest text-copper uppercase">Home &amp; Heart</p>
 					<h3 class="mt-1 font-editorial text-2xl font-semibold text-moonbone">Cats, Kids &amp; Future</h3>
@@ -178,10 +197,10 @@ templ ProfileSections(p *content.Profile) {
 
 		<!-- Match Traits + Currently Into Mini-Shelf -->
 		<div class="grid gap-8 md:grid-cols-12">
-			<div class="md:col-span-7 tarot-card rounded-2xl p-7 space-y-5">
+			<div class="md:col-span-7 tarot-card rounded-2xl p-5 sm:p-7 space-y-5">
 				<div>
 					<p class="text-xs font-semibold tracking-widest text-copper uppercase">Who I'm Hoping to Meet</p>
-					<h2 class="mt-1 font-editorial text-3xl font-semibold text-moonbone">You Might Be My Match If...</h2>
+					<h2 class="mt-1 font-editorial text-2xl sm:text-3xl font-semibold text-moonbone">You Might Be My Match If...</h2>
 				</div>
 				<ul class="space-y-3">
 					for _, trait := range p.DesiredPartnerTraits {
@@ -193,10 +212,10 @@ templ ProfileSections(p *content.Profile) {
 				</ul>
 			</div>
 
-			<div class="md:col-span-5 tarot-card rounded-2xl p-7 space-y-6">
+			<div class="md:col-span-5 tarot-card rounded-2xl p-5 sm:p-7 space-y-6">
 				<div>
 					<p class="text-xs font-semibold tracking-widest text-gold uppercase">On the Nightstand</p>
-					<h2 class="mt-1 font-editorial text-3xl font-semibold text-moonbone">Currently Into</h2>
+					<h2 class="mt-1 font-editorial text-2xl sm:text-3xl font-semibold text-moonbone">Currently Into</h2>
 				</div>
 				<div class="space-y-2">
 					<p class="text-[11px] font-semibold tracking-widest text-copper uppercase">Books I Keep Recommending</p>

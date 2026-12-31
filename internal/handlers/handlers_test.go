@@ -65,6 +65,7 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 			"form_ts":      {validTS},
 			"anonymous":    {"true"},
 			"sender_name":  {"ShouldBeCleared"},
+			"social_url":   {"https://instagram.com/should-be-cleared"},
 			"body":         {"Midnight candles on obsidian stone."},
 			"reply_method": {"scroll"},
 		}
@@ -86,8 +87,44 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 		if strings.Contains(sseBody, "+15550199999") {
 			t.Fatal("leaked ALEX_PHONE_NUMBER in SSE response")
 		}
-		if len(spy.created) != 1 || spy.created[0].SenderName != "" {
-			t.Fatalf("expected anonymous poem thread without sender_name, got %+v", spy.created)
+		if len(spy.created) != 1 || spy.created[0].SenderName != "" || spy.created[0].SocialURL != "" {
+			t.Fatalf("expected anonymous poem thread without sender_name or social_url, got %+v", spy.created)
+		}
+
+		// Signed poem/note rejects invalid social_url and saves valid https:// social_url
+		badPoemForm := url.Values{
+			"form_ts":      {validTS},
+			"anonymous":    {"false"},
+			"sender_name":  {"Sora"},
+			"social_url":   {"http://insecure.example.com"},
+			"body":         {"A quick note with an insecure link."},
+			"reply_method": {"scroll"},
+		}
+		reqBadPoem := httptest.NewRequest(http.MethodPost, "/submit/poem", strings.NewReader(badPoemForm.Encode()))
+		reqBadPoem.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recBadPoem := httptest.NewRecorder()
+		sub.HandlePoem(recBadPoem, reqBadPoem)
+		if !strings.Contains(recBadPoem.Body.String(), "https://") {
+			t.Fatalf("expected https:// validation error for poem social_url, got:\n%s", recBadPoem.Body.String())
+		}
+
+		signedPoemForm := url.Values{
+			"form_ts":      {validTS},
+			"anonymous":    {"false"},
+			"sender_name":  {"Sora"},
+			"social_url":   {"https://instagram.com/sora"},
+			"body":         {"A quick note and a little poem."},
+			"reply_method": {"scroll"},
+		}
+		reqSignedPoem := httptest.NewRequest(http.MethodPost, "/submit/poem", strings.NewReader(signedPoemForm.Encode()))
+		reqSignedPoem.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recSignedPoem := httptest.NewRecorder()
+		sub.HandlePoem(recSignedPoem, reqSignedPoem)
+		if recSignedPoem.Code != http.StatusOK || !strings.Contains(recSignedPoem.Body.String(), `"poemState":"sealed"`) {
+			t.Fatalf("expected signed poem scroll submission to seal, got status=%d body=%s", recSignedPoem.Code, recSignedPoem.Body.String())
+		}
+		if got := spy.created[len(spy.created)-1].SocialURL; got != "https://instagram.com/sora" {
+			t.Fatalf("signed poem SocialURL = %q, want https://instagram.com/sora", got)
 		}
 
 		// Extract token and verify GET /scroll/{token}
@@ -162,6 +199,9 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 		if !strings.Contains(sse, "Your date invitation is on its way to Alex") {
 			t.Fatalf("expected date confirmation, got:\n%s", sse)
 		}
+		if !strings.Contains(sse, `id="date-confirmation-slot"`) || !strings.Contains(sse, `"dateState":"sealed"`) {
+			t.Fatalf("expected date confirmation slot and dateState sealed signal, got:\n%s", sse)
+		}
 		if strings.Contains(sse, "+14155550133") || strings.Contains(sse, "+15550199999") {
 			t.Fatal("phone number leaked in visitor SSE response")
 		}
@@ -185,6 +225,152 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 		}
 		if len([]rune(stored.Interests[3])) != 60 {
 			t.Fatalf("other_interest_2 len = %d, want 60 char cap", len([]rune(stored.Interests[3])))
+		}
+	})
+
+	t.Run("multi-option trail walk and required brunch/dinner restaurants", func(t *testing.T) {
+		// Trail walk requires date_spot
+		missingSpot := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"trail-park-walk"},
+			"reply_method": {"scroll"},
+		}
+		reqMissing := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(missingSpot.Encode()))
+		reqMissing.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recMissing := httptest.NewRecorder()
+		sub.HandleDate(recMissing, reqMissing)
+		if !strings.Contains(recMissing.Body.String(), "trail or park") {
+			t.Fatalf("expected missing date_spot error, got:\n%s", recMissing.Body.String())
+		}
+
+		// Trail walk with named spot succeeds and stores DateSpot
+		namedSpot := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"trail-park-walk"},
+			"date_spot":    {"Liberty Park"},
+			"reply_method": {"scroll"},
+		}
+		reqNamed := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(namedSpot.Encode()))
+		reqNamed.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recNamed := httptest.NewRecorder()
+		sub.HandleDate(recNamed, reqNamed)
+		if !strings.Contains(recNamed.Body.String(), "Your date invitation is on its way to Alex") {
+			t.Fatalf("expected trail walk confirmation, got:\n%s", recNamed.Body.String())
+		}
+		if got := spy.created[len(spy.created)-1].DateSpot; got != "Liberty Park" {
+			t.Fatalf("DateSpot = %q, want Liberty Park", got)
+		}
+
+		// Trail walk with Pitch your own spot saves custom spot
+		customSpot := url.Values{
+			"form_ts":          {validTS},
+			"sender_name":      {"Nova"},
+			"date_choice":      {"trail-park-walk"},
+			"date_spot":        {"Pitch your own spot"},
+			"custom_date_spot": {"Sugar House Park loop"},
+			"reply_method":     {"scroll"},
+		}
+		reqCustom := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(customSpot.Encode()))
+		reqCustom.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recCustom := httptest.NewRecorder()
+		sub.HandleDate(recCustom, reqCustom)
+		if got := spy.created[len(spy.created)-1].DateSpot; got != "Custom: Sugar House Park loop" {
+			t.Fatalf("DateSpot = %q, want Custom: Sugar House Park loop", got)
+		}
+
+		// Dinner date requires specific dinner restaurant (rejects missing & brunch spot)
+		missingDinner := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"dinner-date"},
+			"reply_method": {"scroll"},
+		}
+		reqNoDinner := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(missingDinner.Encode()))
+		reqNoDinner.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recNoDinner := httptest.NewRecorder()
+		sub.HandleDate(recNoDinner, reqNoDinner)
+		if !strings.Contains(recNoDinner.Body.String(), "Dinner / Lunch spot") {
+			t.Fatalf("expected missing dinner spot error, got:\n%s", recNoDinner.Body.String())
+		}
+
+		wrongDinner := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"dinner-date"},
+			"food_choice":  {"Old Cuss Cafe"},
+			"reply_method": {"scroll"},
+		}
+		reqWrongDinner := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(wrongDinner.Encode()))
+		reqWrongDinner.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recWrongDinner := httptest.NewRecorder()
+		sub.HandleDate(recWrongDinner, reqWrongDinner)
+		if !strings.Contains(recWrongDinner.Body.String(), "Dinner / Lunch restaurants") {
+			t.Fatalf("expected invalid dinner spot error for brunch venue, got:\n%s", recWrongDinner.Body.String())
+		}
+
+		// Dinner date accepts specific restaurant under genre
+		goodDinner := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"dinner-date"},
+			"food_choice":  {"Thai — Chanon Thai"},
+			"reply_method": {"scroll"},
+		}
+		reqGoodDinner := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(goodDinner.Encode()))
+		reqGoodDinner.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recGoodDinner := httptest.NewRecorder()
+		sub.HandleDate(recGoodDinner, reqGoodDinner)
+		if got := spy.created[len(spy.created)-1].FoodChoice; got != "Thai — Chanon Thai" {
+			t.Fatalf("FoodChoice = %q, want Thai — Chanon Thai", got)
+		}
+
+		// Dinner date accepts Pitch your own idea + custom_food
+		customDinner := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"dinner-date"},
+			"food_choice":  {"Pitch your own idea"},
+			"custom_food":  {"Takashi Sushi"},
+			"reply_method": {"scroll"},
+		}
+		reqCustomDinner := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(customDinner.Encode()))
+		reqCustomDinner.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recCustomDinner := httptest.NewRecorder()
+		sub.HandleDate(recCustomDinner, reqCustomDinner)
+		if got := spy.created[len(spy.created)-1].FoodChoice; got != "Custom: Takashi Sushi" {
+			t.Fatalf("FoodChoice = %q, want Custom: Takashi Sushi", got)
+		}
+
+		// Brunch date requires specific brunch restaurant
+		missingBrunch := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"brunch-date"},
+			"reply_method": {"scroll"},
+		}
+		reqNoBrunch := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(missingBrunch.Encode()))
+		reqNoBrunch.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recNoBrunch := httptest.NewRecorder()
+		sub.HandleDate(recNoBrunch, reqNoBrunch)
+		if !strings.Contains(recNoBrunch.Body.String(), "Breakfast / Brunch spot") {
+			t.Fatalf("expected missing brunch spot error, got:\n%s", recNoBrunch.Body.String())
+		}
+
+		goodBrunch := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"brunch-date"},
+			"food_choice":  {"Old Cuss Cafe"},
+			"reply_method": {"scroll"},
+		}
+		reqGoodBrunch := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(goodBrunch.Encode()))
+		reqGoodBrunch.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recGoodBrunch := httptest.NewRecorder()
+		sub.HandleDate(recGoodBrunch, reqGoodBrunch)
+		if got := spy.created[len(spy.created)-1].FoodChoice; got != "Old Cuss Cafe" {
+			t.Fatalf("FoodChoice = %q, want Old Cuss Cafe", got)
 		}
 	})
 
@@ -234,6 +420,56 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 		sub.HandleMessage(recOK, reqOK)
 		if !strings.Contains(recOK.Body.String(), "digital raven just dispatched a warm receipt") {
 			t.Fatalf("expected email confirmation, got:\n%s", recOK.Body.String())
+		}
+	})
+
+	t.Run("direct note scroll returns openable private link without PII", func(t *testing.T) {
+		msgBody := "Roses are dark, candles burn bright, bonus hair lock arrives tonight."
+		form := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Anon Bard"},
+			"body":         {msgBody},
+			"reply_method": {"scroll"},
+		}
+		req := httptest.NewRequest(http.MethodPost, "/submit/message", strings.NewReader(form.Encode()))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		rec := httptest.NewRecorder()
+
+		sub.HandleMessage(rec, req)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("status = %d, want 200", rec.Code)
+		}
+		sseBody := rec.Body.String()
+		if !strings.Contains(sseBody, `id="message-builder-card"`) {
+			t.Fatalf("expected #message-builder-card patch, got:\n%s", sseBody)
+		}
+		if !strings.Contains(sseBody, "Open Scroll") {
+			t.Fatalf("expected Open Scroll action in confirmation, got:\n%s", sseBody)
+		}
+		if strings.Contains(sseBody, "+15550199999") {
+			t.Fatal("leaked ALEX_PHONE_NUMBER in SSE response")
+		}
+
+		re := regexp.MustCompile(`https://datealex\.love/scroll/([A-Za-z0-9_-]{22})`)
+		m := re.FindStringSubmatch(sseBody)
+		if len(m) != 2 {
+			t.Fatalf("could not extract scroll token from SSE body:\n%s", sseBody)
+		}
+		token := m[1]
+
+		getReq := httptest.NewRequest(http.MethodGet, "/scroll/"+token, nil)
+		getReq.SetPathValue("token", token)
+		getRec := httptest.NewRecorder()
+		scr.ViewScroll(getRec, getReq)
+		if getRec.Code != http.StatusOK {
+			t.Fatalf("GET /scroll status = %d, want 200", getRec.Code)
+		}
+		page := getRec.Body.String()
+		if !strings.Contains(page, msgBody) {
+			t.Fatalf("expected submitted message body on scroll page, got:\n%s", page)
+		}
+		if strings.Contains(page, "+15550199999") {
+			t.Fatal("leaked ALEX_PHONE_NUMBER in /scroll view")
 		}
 	})
 }
@@ -293,6 +529,9 @@ func TestScrollTwoWayReplyAndUpgrade(t *testing.T) {
 	if !strings.Contains(recAdminPost.Body.String(), "Thank you for writing") {
 		t.Fatalf("expected admin reply in SSE patch, got:\n%s", recAdminPost.Body.String())
 	}
+	if !strings.Contains(recAdminPost.Body.String(), `"scrollReplyBody":""`) {
+		t.Fatalf("expected scrollReplyBody signal reset in SSE patch, got:\n%s", recAdminPost.Body.String())
+	}
 
 	// Visitor posts follow-up reply (triggers NotifyScrollReply)
 	visitorReplyForm := url.Values{
@@ -326,5 +565,144 @@ func TestScrollTwoWayReplyAndUpgrade(t *testing.T) {
 	}
 	if len(spy.upgrades) != 1 || spy.upgrades[0].Phone != "+12065550188" {
 		t.Fatalf("expected upgrade notification with normalized phone, got %+v", spy.upgrades)
+	}
+}
+
+func TestScrollRealtimeStream(t *testing.T) {
+	_, scr, mem, _, _, baseNow := newTestRig(t)
+	scr.StreamMaxDuration = 250 * time.Millisecond
+
+	id, err := store.NewThreadID()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := mem.Create(t.Context(), &store.Thread{
+		ID:          id,
+		Type:        store.ThreadMessage,
+		CreatedAt:   baseNow,
+		UpdatedAt:   baseNow,
+		ReplyMethod: store.ReplyScroll,
+		Phone:       "+15550101111",
+		Email:       "hidden-stream@example.com",
+		Messages:    []store.Note{{Author: "visitor", Body: "Opening note", SentAt: baseNow}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	req := httptest.NewRequest(http.MethodGet, "/scroll/"+id+"/stream?count=1", nil)
+	req.SetPathValue("token", id)
+	rec := httptest.NewRecorder()
+
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		scr.StreamScroll(rec, req)
+	}()
+
+	time.Sleep(40 * time.Millisecond)
+	if _, err := mem.AppendMessage(t.Context(), id, store.Note{
+		Author: "alex",
+		Body:   "Realtime hello from Alex",
+		SentAt: baseNow.Add(2 * time.Second),
+	}); err != nil {
+		t.Fatalf("AppendMessage() error: %v", err)
+	}
+
+	select {
+	case <-done:
+	case <-time.After(2 * time.Second):
+		t.Fatal("StreamScroll did not exit after StreamMaxDuration")
+	}
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200", rec.Code)
+	}
+	if ct := rec.Header().Get("Content-Type"); !strings.Contains(ct, "text/event-stream") {
+		t.Errorf("Content-Type = %q, want text/event-stream", ct)
+	}
+	if cc := rec.Header().Get("Cache-Control"); !strings.Contains(cc, "no-cache") {
+		t.Errorf("Cache-Control = %q, want no-cache", cc)
+	}
+	if robots := rec.Header().Get("X-Robots-Tag"); robots != "noindex, nofollow" {
+		t.Errorf("X-Robots-Tag = %q, want noindex, nofollow", robots)
+	}
+
+	streamBody := rec.Body.String()
+	if !strings.Contains(streamBody, "id: 2") {
+		t.Errorf("expected SSE event id 2, got:\n%s", streamBody)
+	}
+	if !strings.Contains(streamBody, `id="scroll-messages"`) || !strings.Contains(streamBody, "Realtime hello from Alex") {
+		t.Errorf("expected live message patch in SSE stream, got:\n%s", streamBody)
+	}
+	for _, secretVal := range []string{"+15550101111", "hidden-stream@example.com", "+15550199999"} {
+		if strings.Contains(streamBody, secretVal) {
+			t.Fatalf("SSE stream leaked PII %q", secretVal)
+		}
+	}
+}
+
+func TestDailySubmissionQuotas(t *testing.T) {
+	sub, _, _, spy, secret, baseNow := newTestRig(t)
+	sub.IPDailyLimit = 2
+	sub.GlobalDailyLimit = 3
+	validTS := security.SignFormTimestamp(baseNow, secret)
+
+	postForm := func(ip string, handler http.HandlerFunc, vals url.Values) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodPost, "/submit", strings.NewReader(vals.Encode()))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		req.RemoteAddr = ip + ":12345"
+		rec := httptest.NewRecorder()
+		handler(rec, req)
+		return rec
+	}
+
+	// 1. Validation error must NOT consume a daily quota slot
+	badDate := url.Values{
+		"form_ts":      {validTS},
+		"date_choice":  {"dinner-date"},
+		"reply_method": {"scroll"},
+	}
+	recBad := postForm("203.0.113.10", sub.HandleDate, badDate)
+	if !strings.Contains(recBad.Body.String(), "Dinner / Lunch spot") {
+		t.Fatalf("expected validation error, got:\n%s", recBad.Body.String())
+	}
+
+	// 2. IP A sends 1 valid date + 1 valid poem -> both succeed
+	goodDate := url.Values{
+		"form_ts":      {validTS},
+		"date_choice":  {"tea-grotto-tarot"},
+		"reply_method": {"scroll"},
+	}
+	if rec := postForm("203.0.113.10", sub.HandleDate, goodDate); !strings.Contains(rec.Body.String(), `"dateState":"sealed"`) {
+		t.Fatalf("expected first IP A submission to succeed, got:\n%s", rec.Body.String())
+	}
+	goodPoem := url.Values{
+		"form_ts":      {validTS},
+		"body":         {"A quiet poem."},
+		"reply_method": {"scroll"},
+	}
+	if rec := postForm("203.0.113.10", sub.HandlePoem, goodPoem); !strings.Contains(rec.Body.String(), `"poemState":"sealed"`) {
+		t.Fatalf("expected second IP A submission to succeed, got:\n%s", rec.Body.String())
+	}
+
+	// 3. 3rd valid submission from IP A is rejected with friendly banner and zero side effects
+	recBlockedIP := postForm("203.0.113.10", sub.HandlePoem, goodPoem)
+	if !strings.Contains(recBlockedIP.Body.String(), "already sent 2 notes or date invitations today") {
+		t.Fatalf("expected IP daily quota message, got:\n%s", recBlockedIP.Body.String())
+	}
+	if len(spy.created) != 2 {
+		t.Fatalf("expected 2 created threads after IP block, got %d", len(spy.created))
+	}
+
+	// 4. IP B gets the 3rd global slot; next from IP C hits global cap
+	if rec := postForm("203.0.113.20", sub.HandlePoem, goodPoem); !strings.Contains(rec.Body.String(), `"poemState":"sealed"`) {
+		t.Fatalf("expected IP B submission to succeed, got:\n%s", rec.Body.String())
+	}
+	recBlockedGlobal := postForm("203.0.113.30", sub.HandlePoem, goodPoem)
+	if !strings.Contains(recBlockedGlobal.Body.String(), "raven is resting after a busy day") {
+		t.Fatalf("expected global daily quota message, got:\n%s", recBlockedGlobal.Body.String())
+	}
+	if len(spy.created) != 3 {
+		t.Fatalf("expected 3 created threads after global block, got %d", len(spy.created))
 	}
 }

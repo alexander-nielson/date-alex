@@ -78,6 +78,16 @@ func VerifyAdminToken(threadID, providedHex string, secret []byte) bool {
 	return constantTimeHexEqual(strings.TrimSpace(providedHex), expected)
 }
 
+// HashDailyIPKey returns a privacy-preserving Firestore document key for a visitor IP and UTC day
+// without ever persisting raw IP addresses.
+func HashDailyIPKey(day, clientIP string, secret []byte) string {
+	digest := computeMAC("quota:"+day+":"+strings.TrimSpace(clientIP), secret)
+	if len(digest) > 32 {
+		digest = digest[:32]
+	}
+	return "ip_" + day + "_" + digest
+}
+
 func computeMAC(message string, secret []byte) string {
 	h := hmac.New(sha256.New, secret)
 	_, _ = fmt.Fprint(h, message)

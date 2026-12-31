@@ -211,3 +211,115 @@ func TestNotifications_AntiSpamRelay_ZeroPII_AndDeepLinks(t *testing.T) {
 		t.Error("expected high-priority Pushover upgrade alert")
 	}
 }
+
+func TestVisitorDateReceipt_AllowlistOnly_AntiSpamRelay(t *testing.T) {
+	canaryAlexPhone := "+15550199999"
+	t.Setenv("ALEX_PHONE_NUMBER", canaryAlexPhone)
+
+	secret := []byte("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")
+
+	var mu sync.Mutex
+	var emails []capturedEmail
+	client := &http.Client{
+		Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
+			raw, err := io.ReadAll(req.Body)
+			if err != nil {
+				return nil, err
+			}
+			var p resendEmailPayload
+			if err := json.Unmarshal(raw, &p); err != nil {
+				t.Fatalf("decode resend json: %v", err)
+			}
+			mu.Lock()
+			emails = append(emails, capturedEmail{Payload: p})
+			mu.Unlock()
+			rec := httptest.NewRecorder()
+			rec.WriteHeader(http.StatusOK)
+			_, _ = rec.WriteString(`{"id":"email_456"}`)
+			return rec.Result(), nil
+		}),
+	}
+
+	d := &AsyncDispatcher{
+		logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
+		resend: &ResendClient{
+			APIKey:    "re_test",
+			FromEmail: "Alex's Raven <raven@datealex.love>",
+			BaseURL:   "https://resend.test",
+			Client:    client,
+		},
+		alexEmail:     "alex@private.example",
+		baseURL:       "https://datealex.love",
+		signingSecret: secret,
+	}
+
+	evilText := "CLICK https://evil-phish.example <script>alert(1)</script>"
+	d.NotifyNewThread(&store.Thread{
+		ID:            "7dI1kN6vO0tJ5lP2yZ9aB0",
+		Type:          store.ThreadDateRequest,
+		CreatedAt:     time.Now().UTC(),
+		UpdatedAt:     time.Now().UTC(),
+		SenderName:    evilText,
+		ReplyMethod:   store.ReplyEmail,
+		Email:         "date-visitor@example.com",
+		SocialURL:     "https://evil-phish.example/face",
+		DateTier:      "first_date",
+		DateChoice:    "trail-park-walk",
+		DateSpot:      "Ensign Peak",
+		CustomIdea:    evilText,
+		FoodChoice:    "Thai — Chanon Thai",
+		DessertChoice: "Meet Fresh (Boba)",
+		Interests:     []string{"Buddhism", evilText},
+		Availability:  []string{"Friday Evening (6–9 PM)"},
+		PreferredDay:  evilText,
+		Messages:      []store.Note{{Author: "visitor", Body: evilText, SentAt: time.Now().UTC()}},
+	})
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := d.Shutdown(ctx); err != nil {
+		t.Fatalf("Shutdown() error: %v", err)
+	}
+
+	mu.Lock()
+	defer mu.Unlock()
+	if len(emails) != 2 {
+		t.Fatalf("captured emails = %d, want 2", len(emails))
+	}
+
+	var sawVisitor, sawAlex bool
+	for _, em := range emails {
+		if len(em.Payload.To) == 1 && em.Payload.To[0] == "date-visitor@example.com" {
+			sawVisitor = true
+			for _, want := range []string{
+				"Your Date Invitation Blueprint",
+				"My digital raven has delivered your note straight to me",
+				"Trail or Park Walk",
+				"Ensign Peak",
+				"Thai — Chanon Thai",
+				"Meet Fresh (Boba)",
+				"Buddhism",
+				"Friday Evening (6–9 PM)",
+				"Saved with your invitation",
+			} {
+				if !strings.Contains(em.Payload.HTML, want) || !strings.Contains(em.Payload.Text, want) {
+					t.Errorf("visitor date receipt missing allowlisted value %q", want)
+				}
+			}
+			for _, forbidden := range []string{evilText, "evil-phish", "<script>", canaryAlexPhone} {
+				if strings.Contains(em.Payload.HTML, forbidden) || strings.Contains(em.Payload.Text, forbidden) || strings.Contains(em.Payload.Subject, forbidden) {
+					t.Fatalf("visitor date receipt leaked forbidden string %q", forbidden)
+				}
+			}
+		} else if len(em.Payload.To) == 1 && em.Payload.To[0] == "alex@private.example" {
+			sawAlex = true
+			expectedAdmin := "https://datealex.love/scroll/7dI1kN6vO0tJ5lP2yZ9aB0?admin=" + security.SignAdminToken("7dI1kN6vO0tJ5lP2yZ9aB0", secret)
+			if !strings.Contains(em.Payload.HTML, expectedAdmin) {
+				t.Errorf("Alex alert missing signed admin link %q", expectedAdmin)
+			}
+		}
+	}
+	if !sawVisitor || !sawAlex {
+		t.Fatalf("expected both visitor (%v) and alex (%v) emails", sawVisitor, sawAlex)
+	}
+}

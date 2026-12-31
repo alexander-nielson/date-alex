@@ -27,6 +27,9 @@ func TestLoadFromEnvDefaults(t *testing.T) {
 	if cfg.FirestoreCollection != "threads" {
 		t.Errorf("FirestoreCollection = %q, want threads", cfg.FirestoreCollection)
 	}
+	if cfg.IPDailyLimit != 2 || cfg.GlobalDailyLimit != 25 {
+		t.Errorf("daily limits = (%d, %d), want (2, 25)", cfg.IPDailyLimit, cfg.GlobalDailyLimit)
+	}
 	if len(cfg.AdminSigningSecret) < 32 {
 		t.Errorf("expected ephemeral AdminSigningSecret >= 32 bytes, got %d", len(cfg.AdminSigningSecret))
 	}

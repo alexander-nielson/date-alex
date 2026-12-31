@@ -8,6 +8,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/alexander-nielson/date-alex/content"
 	"github.com/alexander-nielson/date-alex/internal/config"
 	"github.com/alexander-nielson/date-alex/internal/store"
 )
@@ -17,6 +18,7 @@ const dispatchTimeout = 10 * time.Second
 // AsyncDispatcher fans out non-blocking notifications to Resend and Pushover.
 type AsyncDispatcher struct {
 	logger        *slog.Logger
+	profile       *content.Profile
 	resend        *ResendClient
 	pushover      *PushoverClient
 	alexEmail     string
@@ -55,6 +57,7 @@ func NewAsyncDispatcher(cfg *config.Config, logger *slog.Logger) *AsyncDispatche
 
 	return &AsyncDispatcher{
 		logger:        logger,
+		profile:       content.MustLoad(),
 		resend:        resend,
 		pushover:      pushover,
 		alexEmail:     cfg.AlexAlertEmail,
@@ -93,7 +96,14 @@ func (d *AsyncDispatcher) NotifyNewThread(t *store.Thread) {
 				}
 			}
 			if t.ReplyMethod == store.ReplyEmail && t.Email != "" {
-				if err := d.resend.SendVisitorReceipt(ctx, t.Email); err != nil {
+				var err error
+				if t.Type == store.ThreadDateRequest {
+					summary := BuildSafeDateSummary(d.profile, t)
+					err = d.resend.SendVisitorDateReceipt(ctx, t.Email, summary)
+				} else {
+					err = d.resend.SendVisitorReceipt(ctx, t.Email)
+				}
+				if err != nil {
 					d.logger.Error("resend visitor receipt failed", "thread_id", t.ID, "err", err)
 				}
 			}

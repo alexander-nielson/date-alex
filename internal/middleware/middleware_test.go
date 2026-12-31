@@ -158,4 +158,7 @@ func TestSecurityHeadersAndBodyLimit(t *testing.T) {
 	if !strings.Contains(rec.Header().Get("Content-Security-Policy"), "'unsafe-eval'") {
 		t.Errorf("CSP missing 'unsafe-eval' needed by Datastar")
 	}
+	if !strings.Contains(rec.Header().Get("Content-Security-Policy"), "https://storage.googleapis.com/alex-love-prod-datealex-media/") {
+		t.Errorf("CSP missing GCS media bucket origin")
+	}
 }
