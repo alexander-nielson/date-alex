@@ -1,6 +1,6 @@
 # datealex.love
 
-Personal, offline-first dating profile and interactive invitation web app built for **Alex Nielson** (`https://datealex.love`). No tracking pixels, no algorithmic feeds, no social logins, and no search-engine/AI indexing - just a fast, mobile-first hypermedia site with a *Velvet Grimoire & Burnished Copper* theme, a curated Salt Lake City date builder, wax-sealed love poems/notes, and private real-time two-way **Secret Scroll** threads.
+Personal dating profile and interactive invitation web app built for **Alex Nielson** (`https://datealex.love`). No tracking pixels, no algorithmic feeds, no social logins, and no search-engine/AI indexing - just a fast, mobile-first hypermedia site with a *Velvet Grimoire & Burnished Copper* theme, a curated Salt Lake City date builder, wax-sealed love poems/notes, and private real-time two-way **Secret Scroll** threads.
 
 ---
 
