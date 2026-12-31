@@ -655,13 +655,25 @@ func TestDailySubmissionQuotas(t *testing.T) {
 	sub.GlobalDailyLimit = 3
 	validTS := security.SignFormTimestamp(baseNow, secret)
 
-	postForm := func(ip string, handler http.HandlerFunc, vals url.Values) *httptest.ResponseRecorder {
+	postForm := func(ip string, handler http.HandlerFunc, vals url.Values, cookies ...*http.Cookie) *httptest.ResponseRecorder {
 		req := httptest.NewRequest(http.MethodPost, "/submit", strings.NewReader(vals.Encode()))
 		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 		req.RemoteAddr = ip + ":12345"
+		for _, c := range cookies {
+			req.AddCookie(c)
+		}
 		rec := httptest.NewRecorder()
 		handler(rec, req)
 		return rec
+	}
+
+	findScrollCookie := func(rec *httptest.ResponseRecorder) *http.Cookie {
+		for _, c := range rec.Result().Cookies() {
+			if c.Name == scrollCookieName {
+				return c
+			}
+		}
+		return nil
 	}
 
 	// 1. Validation error must NOT consume a daily quota slot
@@ -675,28 +687,59 @@ func TestDailySubmissionQuotas(t *testing.T) {
 		t.Fatalf("expected validation error, got:\n%s", recBad.Body.String())
 	}
 
-	// 2. IP A sends 1 valid date + 1 valid poem -> both succeed
+	// 2. IP A sends 1 valid date + 1 valid poem -> both succeed and set HttpOnly da_scrolls cookie
 	goodDate := url.Values{
 		"form_ts":      {validTS},
 		"date_choice":  {"tea-grotto-tarot"},
 		"reply_method": {"scroll"},
 	}
-	if rec := postForm("203.0.113.10", sub.HandleDate, goodDate); !strings.Contains(rec.Body.String(), `"dateState":"sealed"`) {
-		t.Fatalf("expected first IP A submission to succeed, got:\n%s", rec.Body.String())
+	recDate := postForm("203.0.113.10", sub.HandleDate, goodDate)
+	if !strings.Contains(recDate.Body.String(), `"dateState":"sealed"`) {
+		t.Fatalf("expected first IP A submission to succeed, got:\n%s", recDate.Body.String())
 	}
+	cookie1 := findScrollCookie(recDate)
+	if cookie1 == nil || !cookie1.HttpOnly {
+		t.Fatalf("expected HttpOnly %s cookie after scroll date submission, got %+v", scrollCookieName, cookie1)
+	}
+	dateThreadID := spy.created[0].ID
+
 	goodPoem := url.Values{
 		"form_ts":      {validTS},
 		"body":         {"A quiet poem."},
 		"reply_method": {"scroll"},
 	}
-	if rec := postForm("203.0.113.10", sub.HandlePoem, goodPoem); !strings.Contains(rec.Body.String(), `"poemState":"sealed"`) {
-		t.Fatalf("expected second IP A submission to succeed, got:\n%s", rec.Body.String())
+	recPoem := postForm("203.0.113.10", sub.HandlePoem, goodPoem, cookie1)
+	if !strings.Contains(recPoem.Body.String(), `"poemState":"sealed"`) {
+		t.Fatalf("expected second IP A submission to succeed, got:\n%s", recPoem.Body.String())
+	}
+	cookie2 := findScrollCookie(recPoem)
+	if cookie2 == nil || !cookie2.HttpOnly {
+		t.Fatalf("expected updated HttpOnly %s cookie after scroll poem submission, got %+v", scrollCookieName, cookie2)
+	}
+	poemThreadID := spy.created[1].ID
+
+	// 3a. 3rd valid submission from IP A WITH cookie reshows her own scroll links
+	recBlockedWithCookie := postForm("203.0.113.10", sub.HandlePoem, goodPoem, cookie2)
+	blockedBody := recBlockedWithCookie.Body.String()
+	for _, want := range []string{
+		"already sent 2 notes or date invitations today",
+		"Open Scroll",
+		"/scroll/" + dateThreadID,
+		"/scroll/" + poemThreadID,
+	} {
+		if !strings.Contains(blockedBody, want) {
+			t.Fatalf("expected IP quota banner to contain %q, got:\n%s", want, blockedBody)
+		}
 	}
 
-	// 3. 3rd valid submission from IP A is rejected with friendly banner and zero side effects
-	recBlockedIP := postForm("203.0.113.10", sub.HandlePoem, goodPoem)
-	if !strings.Contains(recBlockedIP.Body.String(), "already sent 2 notes or date invitations today") {
-		t.Fatalf("expected IP daily quota message, got:\n%s", recBlockedIP.Body.String())
+	// 3b. 3rd valid submission from same IP WITHOUT cookie (e.g. shared Wi-Fi/CGNAT) must NOT leak scroll URLs
+	recBlockedNoCookie := postForm("203.0.113.10", sub.HandlePoem, goodPoem)
+	noCookieBody := recBlockedNoCookie.Body.String()
+	if !strings.Contains(noCookieBody, "already sent 2 notes or date invitations today") {
+		t.Fatalf("expected IP daily quota message, got:\n%s", noCookieBody)
+	}
+	if strings.Contains(noCookieBody, dateThreadID) || strings.Contains(noCookieBody, poemThreadID) {
+		t.Fatalf("shared IP without cookie leaked another visitor's scroll URL:\n%s", noCookieBody)
 	}
 	if len(spy.created) != 2 {
 		t.Fatalf("expected 2 created threads after IP block, got %d", len(spy.created))

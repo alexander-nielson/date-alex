@@ -50,7 +50,7 @@ func (h *SubmissionHandler) consumeDailyQuota(r *http.Request) (string, bool) {
 		return "", true
 	}
 	if errors.Is(err, store.ErrIPDailyQuotaExceeded) {
-		return fmt.Sprintf("You've already sent %d notes or date invitations today - please come back tomorrow, or continue chatting on your Secret Scroll link!", h.IPDailyLimit), false
+		return fmt.Sprintf("You've already sent %d notes or date invitations today - please come back tomorrow, or continue chatting on your Secret Scroll link! Text me at 801-556-2452 if you are experiencing technical issues. ", h.IPDailyLimit), false
 	}
 	if errors.Is(err, store.ErrGlobalDailyQuotaExceeded) {
 		return "Alex's raven is resting after a busy day - please try again tomorrow!", false
@@ -93,9 +93,60 @@ func (h *SubmissionHandler) verifyAntiAbuse(r *http.Request) error {
 	return nil
 }
 
+const scrollCookieName = "da_scrolls"
+
+func (h *SubmissionHandler) recentScrollURLs(r *http.Request) []string {
+	c, err := r.Cookie(scrollCookieName)
+	if err != nil || c == nil {
+		return nil
+	}
+	ids := security.VerifyScrollCookie(c.Value, h.SigningSecret)
+	if len(ids) == 0 {
+		return nil
+	}
+	base := strings.TrimRight(h.BaseURL, "/")
+	var urls []string
+	// Return newest first so the most recent scroll sits at the top.
+	for i := len(ids) - 1; i >= 0; i-- {
+		if store.IsValidThreadID(ids[i]) {
+			urls = append(urls, fmt.Sprintf("%s/scroll/%s", base, ids[i]))
+		}
+	}
+	return urls
+}
+
+func (h *SubmissionHandler) rememberScrollCookie(w http.ResponseWriter, r *http.Request, threadID string) {
+	if !store.IsValidThreadID(threadID) {
+		return
+	}
+	var ids []string
+	if c, err := r.Cookie(scrollCookieName); err == nil && c != nil {
+		ids = security.VerifyScrollCookie(c.Value, h.SigningSecret)
+	}
+	ids = append(ids, threadID)
+	signed := security.SignScrollCookie(ids, h.SigningSecret)
+	if signed == "" {
+		return
+	}
+	http.SetCookie(w, &http.Cookie{
+		Name:     scrollCookieName,
+		Value:    signed,
+		Path:     "/",
+		MaxAge:   30 * 24 * 3600,
+		HttpOnly: true,
+		Secure:   h.IsCloudEnv,
+		SameSite: http.SameSiteLaxMode,
+	})
+}
+
 func patchErrorSSE(w http.ResponseWriter, r *http.Request, errSlotID, msg string) {
 	sse := datastar.NewSSE(w, r)
 	_ = sse.PatchElementTempl(components.FormErrorBanner(errSlotID, msg))
+}
+
+func patchErrorWithScrollsSSE(w http.ResponseWriter, r *http.Request, errSlotID, msg string, scrollURLs []string) {
+	sse := datastar.NewSSE(w, r)
+	_ = sse.PatchElementTempl(components.FormErrorBannerWithScrolls(errSlotID, msg, scrollURLs))
 }
 
 // HandlePoem handles POST /submit/poem.
@@ -155,7 +206,7 @@ func (h *SubmissionHandler) HandlePoem(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if msg, ok := h.consumeDailyQuota(r); !ok {
-		patchErrorSSE(w, r, "poem-form-error", msg)
+		patchErrorWithScrollsSSE(w, r, "poem-form-error", msg, h.recentScrollURLs(r))
 		return
 	}
 
@@ -171,6 +222,7 @@ func (h *SubmissionHandler) HandlePoem(w http.ResponseWriter, r *http.Request) {
 	scrollURL := ""
 	if method == store.ReplyScroll {
 		scrollURL = fmt.Sprintf("%s/scroll/%s", strings.TrimRight(h.BaseURL, "/"), thread.ID)
+		h.rememberScrollCookie(w, r, thread.ID)
 	}
 
 	sse := datastar.NewSSE(w, r)
@@ -359,7 +411,7 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if msg, ok := h.consumeDailyQuota(r); !ok {
-		patchErrorSSE(w, r, "date-form-error", msg)
+		patchErrorWithScrollsSSE(w, r, "date-form-error", msg, h.recentScrollURLs(r))
 		return
 	}
 
@@ -375,6 +427,7 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 	scrollURL := ""
 	if method == store.ReplyScroll {
 		scrollURL = fmt.Sprintf("%s/scroll/%s", strings.TrimRight(h.BaseURL, "/"), thread.ID)
+		h.rememberScrollCookie(w, r, thread.ID)
 	}
 
 	sse := datastar.NewSSE(w, r)
@@ -435,7 +488,7 @@ func (h *SubmissionHandler) HandleMessage(w http.ResponseWriter, r *http.Request
 	}
 
 	if msg, ok := h.consumeDailyQuota(r); !ok {
-		patchErrorSSE(w, r, "message-form-error", msg)
+		patchErrorWithScrollsSSE(w, r, "message-form-error", msg, h.recentScrollURLs(r))
 		return
 	}
 
@@ -451,6 +504,7 @@ func (h *SubmissionHandler) HandleMessage(w http.ResponseWriter, r *http.Request
 	scrollURL := ""
 	if method == store.ReplyScroll {
 		scrollURL = fmt.Sprintf("%s/scroll/%s", strings.TrimRight(h.BaseURL, "/"), thread.ID)
+		h.rememberScrollCookie(w, r, thread.ID)
 	}
 
 	sse := datastar.NewSSE(w, r)

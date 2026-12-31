@@ -88,6 +88,63 @@ func HashDailyIPKey(day, clientIP string, secret []byte) string {
 	return "ip_" + day + "_" + digest
 }
 
+const maxRememberedScrolls = 4
+
+// SignScrollCookie builds an HMAC-SHA256 signed cookie value ("id1,id2.hexmac")
+// containing up to the 4 most recent unique scroll IDs created by this browser.
+func SignScrollCookie(ids []string, secret []byte) string {
+	if len(secret) == 0 {
+		return ""
+	}
+	var cleaned []string
+	seen := make(map[string]struct{}, len(ids))
+	for _, id := range ids {
+		id = strings.TrimSpace(id)
+		if id == "" || strings.ContainsAny(id, ",.") {
+			continue
+		}
+		if _, dup := seen[id]; dup {
+			continue
+		}
+		seen[id] = struct{}{}
+		cleaned = append(cleaned, id)
+	}
+	if len(cleaned) > maxRememberedScrolls {
+		cleaned = cleaned[len(cleaned)-maxRememberedScrolls:]
+	}
+	if len(cleaned) == 0 {
+		return ""
+	}
+	joined := strings.Join(cleaned, ",")
+	return joined + "." + computeMAC("scrolls:"+joined, secret)
+}
+
+// VerifyScrollCookie verifies an HMAC-signed scroll cookie value and returns its IDs.
+func VerifyScrollCookie(raw string, secret []byte) []string {
+	if len(secret) == 0 {
+		return nil
+	}
+	parts := strings.Split(strings.TrimSpace(raw), ".")
+	if len(parts) != 2 || parts[0] == "" || parts[1] == "" {
+		return nil
+	}
+	expected := computeMAC("scrolls:"+parts[0], secret)
+	if !constantTimeHexEqual(parts[1], expected) {
+		return nil
+	}
+	var out []string
+	for _, id := range strings.Split(parts[0], ",") {
+		id = strings.TrimSpace(id)
+		if id != "" {
+			out = append(out, id)
+		}
+	}
+	if len(out) > maxRememberedScrolls {
+		out = out[len(out)-maxRememberedScrolls:]
+	}
+	return out
+}
+
 func computeMAC(message string, secret []byte) string {
 	h := hmac.New(sha256.New, secret)
 	_, _ = fmt.Fprint(h, message)
