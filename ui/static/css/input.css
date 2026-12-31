@@ -186,28 +186,29 @@
 
 #raven-stage[data-poem-state="sealed"] .raven-wing-near {
   transform-box: view-box;
-  transform-origin: 122px 78px;
-  animation: wing-flap-near 420ms ease-in-out infinite;
+  transform-origin: 162px 92px;
+  animation: wing-flap-near 520ms cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
 #raven-stage[data-poem-state="sealed"] .raven-wing-far {
   transform-box: view-box;
-  transform-origin: 126px 76px;
-  animation: wing-flap-far 420ms ease-in-out -60ms infinite;
+  transform-origin: 174px 88px;
+  animation: wing-flap-far 520ms cubic-bezier(0.45, 0.05, 0.55, 0.95) -75ms infinite;
 }
 
 #raven-stage[data-poem-state="sealed"] .raven-body {
-  animation: raven-body-bob 420ms ease-in-out infinite;
+  animation: raven-body-bob 520ms ease-in-out infinite;
 }
 
-#raven-stage[data-poem-state="sealed"] .raven-ember {
-  animation: ember-twinkle 700ms ease-in-out infinite alternate;
+#raven-stage[data-poem-state="sealed"] .raven-feather {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: feather-drift 1500ms ease-out forwards;
 }
 
-#raven-stage[data-poem-state="sealed"] .ember-2 { animation-delay: 140ms; }
-#raven-stage[data-poem-state="sealed"] .ember-3 { animation-delay: 260ms; }
-#raven-stage[data-poem-state="sealed"] .ember-4 { animation-delay: 380ms; }
-#raven-stage[data-poem-state="sealed"] .ember-5 { animation-delay: 480ms; }
+#raven-stage[data-poem-state="sealed"] .feather-1 { animation-delay: 250ms; }
+#raven-stage[data-poem-state="sealed"] .feather-2 { animation-delay: 420ms; }
+#raven-stage[data-poem-state="sealed"] .feather-3 { animation-delay: 560ms; }
 
 .poem-reveal-pending {
   opacity: 0;
@@ -271,41 +272,42 @@
 
 @keyframes raven-soar {
   0% {
-    transform: translate(-120px, 72px) scale(0.72) rotate(-10deg);
+    transform: translate(-135px, 68px) scale(0.76) rotate(-8deg);
     opacity: 0;
   }
-  18% {
-    transform: translate(-36px, 20px) scale(0.98) rotate(-4deg);
+  16% {
+    transform: translate(-42px, 18px) scale(1) rotate(-3deg);
     opacity: 1;
   }
   48% {
-    transform: translate(12px, -8px) scale(1.05) rotate(2deg);
+    transform: translate(18px, -12px) scale(1.06) rotate(2deg);
     opacity: 1;
   }
   100% {
-    transform: translate(270px, -195px) scale(0.58) rotate(16deg);
+    transform: translate(285px, -185px) scale(0.6) rotate(13deg);
     opacity: 0;
   }
 }
 
 @keyframes wing-flap-near {
-  0%, 100% { transform: rotate(-22deg) scaleY(1); }
-  50% { transform: rotate(28deg) scaleY(0.78); }
+  0%, 100% { transform: rotate(-16deg) scaleY(1); }
+  52% { transform: rotate(24deg) scaleY(0.72); }
 }
 
 @keyframes wing-flap-far {
-  0%, 100% { transform: rotate(20deg) scaleY(0.92); }
-  50% { transform: rotate(-26deg) scaleY(0.8); }
+  0%, 100% { transform: rotate(15deg) scaleY(0.9); }
+  52% { transform: rotate(-22deg) scaleY(0.74); }
 }
 
 @keyframes raven-body-bob {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
+  0%, 100% { transform: translateY(1px); }
+  52% { transform: translateY(-4px); }
 }
 
-@keyframes ember-twinkle {
-  0% { opacity: 0.25; transform: scale(0.75); }
-  100% { opacity: 1; transform: scale(1.2); }
+@keyframes feather-drift {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  22% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-34px, 28px) rotate(-38deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -320,7 +322,7 @@
   #raven-stage[data-poem-state="sealed"] .raven-wing-near,
   #raven-stage[data-poem-state="sealed"] .raven-wing-far,
   #raven-stage[data-poem-state="sealed"] .raven-body,
-  #raven-stage[data-poem-state="sealed"] .raven-ember {
+  #raven-stage[data-poem-state="sealed"] .raven-feather {
     animation: none !important;
   }
 }
