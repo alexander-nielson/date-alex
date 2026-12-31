@@ -238,7 +238,7 @@ func (p *Profile) DinnerSpotValue(genre, spot string) string {
 	if spot == "Pitch your own idea" || spot == "Let Fate Decide (Alex Picks)" || genre == "More SLC Favorites" {
 		return spot
 	}
-	return fmt.Sprintf("%s — %s", genre, spot)
+	return fmt.Sprintf("%s - %s", genre, spot)
 }
 
 // HasDinnerSpot reports whether val matches any selectable dinner spot across all genre groups.

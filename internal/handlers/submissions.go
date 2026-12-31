@@ -50,10 +50,10 @@ func (h *SubmissionHandler) consumeDailyQuota(r *http.Request) (string, bool) {
 		return "", true
 	}
 	if errors.Is(err, store.ErrIPDailyQuotaExceeded) {
-		return fmt.Sprintf("You've already sent %d notes or date invitations today—please come back tomorrow, or continue chatting on your Secret Scroll link!", h.IPDailyLimit), false
+		return fmt.Sprintf("You've already sent %d notes or date invitations today - please come back tomorrow, or continue chatting on your Secret Scroll link!", h.IPDailyLimit), false
 	}
 	if errors.Is(err, store.ErrGlobalDailyQuotaExceeded) {
-		return "Alex's raven is resting after a busy day—please try again tomorrow!", false
+		return "Alex's raven is resting after a busy day - please try again tomorrow!", false
 	}
 	return "Temporary issue checking submission limits. Please try again.", false
 }

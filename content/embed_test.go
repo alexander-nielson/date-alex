@@ -59,7 +59,7 @@ func TestLoadEmbeddedProfile(t *testing.T) {
 	if len(p.FoodMenus.DinnerGroups) < 5 || len(p.FoodMenus.Brunch) < 5 || len(p.FoodMenus.Dessert) < 3 {
 		t.Fatal("expected dinner_groups, brunch, and dessert food menus")
 	}
-	if !p.HasDinnerSpot("Thai — Skewered Thai") || !p.HasDinnerSpot("Thai — Chanon Thai") {
+	if !p.HasDinnerSpot("Thai - Skewered Thai") || !p.HasDinnerSpot("Thai - Chanon Thai") {
 		t.Fatal("expected individual Thai restaurant selections")
 	}
 	if p.HasDinnerSpot("Thai") {

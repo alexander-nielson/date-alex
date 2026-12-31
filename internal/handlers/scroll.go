@@ -89,7 +89,7 @@ func (h *ScrollHandler) ViewScroll(w http.ResponseWriter, r *http.Request) {
 	scrollURL := fmt.Sprintf("%s/scroll/%s", strings.TrimRight(h.BaseURL, "/"), thread.ID)
 	formTS := security.SignFormTimestamp(h.now(), h.SigningSecret)
 	meta := layouts.PageMeta{
-		Title:            "Private Secret Scroll — datealex.love",
+		Title:            "Private Secret Scroll - datealex.love",
 		Description:      "Private two-way correspondence on datealex.love.",
 		BaseURL:          h.BaseURL,
 		NoIndex:          true,

@@ -33,7 +33,7 @@ func (h *HomeHandler) ServeHome(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	meta := layouts.PageMeta{
-		Title:            "Alex Nielson — datealex.love",
+		Title:            "Alex Nielson - datealex.love",
 		Description:      h.Profile.Hero.Subheadline,
 		BaseURL:          h.BaseURL,
 		NoIndex:          true,
@@ -51,7 +51,7 @@ func Healthz(w http.ResponseWriter, _ *http.Request) {
 	_, _ = w.Write([]byte(`{"status":"ok"}`))
 }
 
-const robotsTxtBody = `# Private personal website — crawling, indexing, and AI training are disallowed.
+const robotsTxtBody = `# Private personal website - crawling, indexing, and AI training are disallowed.
 Content-Signal: ai-train=no, search=no, ai-input=no
 
 User-agent: *
@@ -131,7 +131,7 @@ User-agent: DeepSeekBot
 Disallow: /
 `
 
-const aiAgentsTxtBody = `# datealex.love — Private Personal Site (No Indexing / No AI Training / No Automated Agents)
+const aiAgentsTxtBody = `# datealex.love - Private Personal Site (No Indexing / No AI Training / No Automated Agents)
 
 User-Agent: *
 Disallow: /

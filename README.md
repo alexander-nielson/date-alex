@@ -1,6 +1,6 @@
 # datealex.love
 
-Personal, offline-first dating profile and interactive invitation web app built for **Alex Nielson** (`https://datealex.love`). No tracking pixels, no algorithmic feeds, no social logins, and no search-engine/AI indexing—just a fast, mobile-first hypermedia site with a *Velvet Grimoire & Burnished Copper* theme, a curated Salt Lake City date builder, wax-sealed love poems/notes, and private real-time two-way **Secret Scroll** threads.
+Personal, offline-first dating profile and interactive invitation web app built for **Alex Nielson** (`https://datealex.love`). No tracking pixels, no algorithmic feeds, no social logins, and no search-engine/AI indexing - just a fast, mobile-first hypermedia site with a *Velvet Grimoire & Burnished Copper* theme, a curated Salt Lake City date builder, wax-sealed love poems/notes, and private real-time two-way **Secret Scroll** threads.
 
 ---
 
@@ -147,14 +147,14 @@ Implemented as a non-blocking async dispatcher (`internal/notify`) so external A
 
 | Component | Details |
 | --- | --- |
-| **Container Build** | 3-stage `Dockerfile`:<br>1. `node:22-bookworm-slim` — builds Tailwind v4 CSS, esbuild JS bundle, copies vendored Datastar.<br>2. `golang:1-bookworm` — runs `templ generate`, `go test -race -v ./...`, builds static `CGO_ENABLED=0` binary (`-trimpath -ldflags="-s -w"`).<br>3. `gcr.io/distroless/static-debian12:nonroot` — hardened minimal runtime as `nonroot:nonroot` on port `8080`. |
+| **Container Build** | 3-stage `Dockerfile`:<br>1. `node:22-bookworm-slim` - builds Tailwind v4 CSS, esbuild JS bundle, copies vendored Datastar.<br>2. `golang:1-bookworm` - runs `templ generate`, `go test -race -v ./...`, builds static `CGO_ENABLED=0` binary (`-trimpath -ldflags="-s -w"`).<br>3. `gcr.io/distroless/static-debian12:nonroot` - hardened minimal runtime as `nonroot:nonroot` on port `8080`. |
 | **CI/CD Pipeline** | `cloudbuild.yaml` on **GCP Cloud Build** (`us-west1`), logging to `CLOUD_LOGGING_ONLY`. Builds/tests via Docker, pushes commit-SHA & branch-latest images to **Artifact Registry**, and deploys to Cloud Run:<br>• `staging` branch → `datealex-app-staging` (`https://staging.datealex.love`, `ENV=staging`, `staging_threads`)<br>• `main` branch → `datealex-app-main` (`https://datealex.love`, `ENV=production`, `threads`) |
 | **IAM Least Privilege** | `datealex-runner` (Cloud Run runtime SA: Firestore User + Secret Accessor) and `cloudbuild-deployer` (Cloud Build SA: Run Admin + Artifact Registry Writer + Log Writer + SA User on runner). |
 | **Bootstrap Scripts** | Idempotent infrastructure setup scripts in `infra/setup_gcp.ps1` (native Windows PowerShell) and `infra/setup_gcp.sh` (POSIX/bash). |
 
 ### Media & Video Pipeline (Local, Gitignored)
 
-Raw media, working drafts, and web-ready exports stay strictly gitignored (`dating_site_media/`, `alex_raw_videos/`, `alex_nielson_answers_for_content`, `*.zip`)—only scrubbed final assets are uploaded to GCS:
+Raw media, working drafts, and web-ready exports stay strictly gitignored (`dating_site_media/`, `alex_raw_videos/`, `alex_nielson_answers_for_content`, `*.zip`) - only scrubbed final assets are uploaded to GCS:
 
 | Tool | Role |
 | --- | --- |
@@ -235,16 +235,16 @@ In local development, copy `.env.example` to `.env` (or export variables directl
 | `GCP_PROJECT_ID` | Cloud | *(empty)* | Leave empty locally to use in-memory `MemoryStore`. |
 | `FIRESTORE_DATABASE_ID` | No | `(default)` | Firestore database name. |
 | `FIRESTORE_COLLECTION` | No | `threads` | `staging_threads` on staging; derives `*_rate_limits`. |
-| `CF_ORIGIN_SECRET` | Yes (Secret, ≥32 chars) | — | Validated against `X-CF-Origin-Secret` header. |
-| `TURNSTILE_SITE_KEY` | Cloud | — | Public Cloudflare Turnstile widget site key. |
-| `TURNSTILE_SECRET_KEY` | Yes (Secret) | — | Server-side Turnstile verification key (`DISABLED` allowed only in staging). |
+| `CF_ORIGIN_SECRET` | Yes (Secret, ≥32 chars) | - | Validated against `X-CF-Origin-Secret` header. |
+| `TURNSTILE_SITE_KEY` | Cloud | - | Public Cloudflare Turnstile widget site key. |
+| `TURNSTILE_SECRET_KEY` | Yes (Secret) | - | Server-side Turnstile verification key (`DISABLED` allowed only in staging). |
 | `ADMIN_SIGNING_SECRET` | Yes (Secret, ≥32 chars) | ephemeral random in dev | HMAC key for admin scroll links and `form_ts` tokens. |
-| `ALEX_PHONE_NUMBER` | Optional (Secret) | — | Private alert metadata only; never sent to clients. |
-| `ALEX_ALERT_EMAIL` | Optional (Secret) | — | Destination for Alex's Resend email alerts. |
-| `RESEND_API_KEY` | Optional (Secret) | — | Enables Resend email alerts & visitor date receipts. |
+| `ALEX_PHONE_NUMBER` | Optional (Secret) | - | Private alert metadata only; never sent to clients. |
+| `ALEX_ALERT_EMAIL` | Optional (Secret) | - | Destination for Alex's Resend email alerts. |
+| `RESEND_API_KEY` | Optional (Secret) | - | Enables Resend email alerts & visitor date receipts. |
 | `RESEND_FROM_EMAIL` | No | `Alex's Raven <raven@datealex.love>` | Sender identity (domain verified via DNS in Cloudflare). |
-| `PUSHOVER_APP_TOKEN` | Optional (Secret) | — | Enables Pushover push alerts (requires `PUSHOVER_USER_KEY`). |
-| `PUSHOVER_USER_KEY` | Optional (Secret) | — | Pushover recipient user key. |
+| `PUSHOVER_APP_TOKEN` | Optional (Secret) | - | Enables Pushover push alerts (requires `PUSHOVER_USER_KEY`). |
+| `PUSHOVER_USER_KEY` | Optional (Secret) | - | Pushover recipient user key. |
 | `IP_DAILY_LIMIT` | No | `2` | Max new submissions per hashed IP per day. |
 | `GLOBAL_DAILY_LIMIT` | No | `25` | Max new submissions across the entire site per day. |
 
@@ -278,7 +278,7 @@ go test -race -v ./...
 go run ./cmd/server
 ```
 
-Then open `http://localhost:8080`. With `GCP_PROJECT_ID` unset, the server runs completely locally with the in-memory store and an ephemeral signing secret—no GCP credentials required.
+Then open `http://localhost:8080`. With `GCP_PROJECT_ID` unset, the server runs completely locally with the in-memory store and an ephemeral signing secret - no GCP credentials required.
 
 ---
 

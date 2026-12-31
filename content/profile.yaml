@@ -14,19 +14,19 @@ vitals:
   - label: "Intent"
     value: "Long-Term Partner (No Situationships)"
   - label: "Mind"
-    value: "Autistic + ADHD "
+    value: "Autistic + ADHD"
   - label: "Chart"
     value: "Libra ☉ · Libra ☽ · Cancer ↑"
   - label: "Home"
-    value: "2 Cats · No TV · Offline-First"
+    value: "Wizard Lair · 2 Cats · No TV "
 
 positive_qualities:
   - title: "Spiritual"
     description: "I've been a practicing Zen Buddhist since 2022 with a strong daily practice, and I also identify as a mystic who loves all things occult and witchy. Catch me on mountain trails or vibing in the woods doing a little chanting."
   - title: "Deep Connection"
-    description: "I love building real bonds by sharing our challenges, joys, and philosophies—I want to hear what makes your brain tick. Tell me your special interests. I have a big heart and love being around wholesome, compassionate people."
+    description: "I love building real bonds by sharing our challenges, joys, and philosophies - I want to hear what makes your brain tick. Tell me your special interests. I have a big heart and love being around wholesome, compassionate people."
   - title: "Neurodivergent AF"
-    description: "ADHD + Autism means thoughtful problem-solving and curated gifts that genuinely make life easier. My ADHD creates chaos and my 'tism tames it with order—so yes, I have hella organized bins for all my hobbies."
+    description: "ADHD + Autism means thoughtful problem-solving and curated gifts that genuinely make life easier. My ADHD creates chaos and my 'tism tames it with order - so yes, I have hella organized bins for all my hobbies."
   - title: "Reliable Problem Solver (When You Want It)"
     description: "Always down to just listen and be present first. When you do want help, I bring my day-job brain to ease your load. I love helping people solve problems and make life easier, but I also know when to step back and let you handle things your way."
 
@@ -53,7 +53,7 @@ gallery:
     kind: "image"
     placeholder_glyph: "XVIII · THE MOON"
   - title: "Mouse & Oliver"
-    caption: "Mouse (gray) & Oliver (black) — my two feline familiars."
+    caption: "Mouse (gray) & Oliver (black) - my two feline familiars."
     url: "https://storage.googleapis.com/alex-love-prod-datealex-media/gallery/v1/gallery-mouse-oliver.webp"
     kind: "image"
     placeholder_glyph: "IX · THE FAMILIARS"
@@ -78,7 +78,7 @@ life_philosophy:
 
 personality_notes:
   - label: "Zodiac"
-    value: "Libra Sun · Libra Moon · Cancer Rising. Hit me up for my classic chart—or the one a Nepalese priest cast for me in India."
+    value: "Libra Sun · Libra Moon · Cancer Rising. Hit me up for my classic chart - or the one a Nepalese priest cast for me in India."
   - label: "Myers-Briggs"
     value: "INTJ"
   - label: "Enneagram"
@@ -86,25 +86,25 @@ personality_notes:
   - label: "Love Languages"
     value: "All of them... duh! Extra bonus points for cuddles, head scratches, and telling me how much you love me."
   - label: "Neurodivergence"
-    value: "Autistic + ADHD — hyperfixations for days. One of the best things you can do is tell me about your special interests."
+    value: "Autistic + ADHD - hyperfixations for days. One of the best things you can do is tell me about your special interests."
 
 home_and_rhythm:
   ideal_sunday: "Wake up around 5 AM for breakfast and a mountain hike or trail run, shower, grab smoothies or brunch, make some art or crafts together, trade massages, and snuggle."
-  night_ritual: "I'm 27 and live like a cozy old man—up at 4:30–5:00 AM, winding down by 9–10 PM with a hot shower, essential oil diffuser, dim lights, blackout curtains, reading, and calming music. Cuddling is very welcome; TV or doomscrolling belongs outside the bedroom, and true-crime sleepers will need headphones."
-  cats_and_family: "Two cats (Mouse & Oliver) and no kids yet. Kids aren't a dealbreaker either way—I've had a few intuitive nudges lately that I might be a girl-dad one day, though right now I'm simply focused on finding the right woman."
+  night_ritual: "I'm 27 and live like a cozy old man - up at 4:30–5:00 AM, winding down by 9–10 PM with a hot shower, essential oil diffuser, dim lights, blackout curtains, reading, and calming music. Cuddling is very welcome; TV or doomscrolling belongs outside the bedroom, and true-crime sleepers will need headphones."
+  cats_and_family: "Two cats (Mouse & Oliver) and no kids yet. Kids aren't a dealbreaker either way - I've had a few intuitive nudges lately that I might be a girl-dad one day, though right now I'm simply focused on finding the right woman."
 
 desired_partner_traits:
   - "You embody kindness and compassion, strive for healthy attachment, and want a genuine long-term partner (no one-night stands or situationships)."
-  - "You have a spiritual, mindful, or witchy streak—whether Buddhism, witchcraft/tarot, or simply reverence for nature."
-  - "You enjoy long walks on piña coladas, sipping the beach—plus trail runs, mountain adventures, and snuggling with a good book."
+  - "You have a spiritual, mindful, or witchy streak - whether Buddhism, witchcraft/tarot, or simply reverence for nature."
+  - "You enjoy long walks on piña coladas, sipping the beach - plus trail runs, mountain adventures, and snuggling with a good book."
   - "You light up talking about your special interests and want a partner who loves learning how your brain ticks."
   - "You appreciate protected nighttime sleep rituals (and don't mind headphones if true crime puts you to sleep)."
 
 currently_into:
   books:
-    - "Complex PTSD: From Surviving to Thriving — Pete Walker"
-    - "How to Love — Thich Nhat Hanh"
-    - "No Bad Parts — Richard Schwartz"
+    - "Complex PTSD: From Surviving to Thriving - Pete Walker"
+    - "How to Love - Thich Nhat Hanh"
+    - "No Bad Parts - Richard Schwartz"
   music:
     - "Shinnobu"
     - "Luis Miguel"
@@ -137,7 +137,7 @@ interest_tags:
 first_dates:
   - slug: "tea-grotto-tarot"
     title: "Evening Tea & 3-Card Tarot"
-    vibe: "Tea at Tea Grotto—I'll bring a tarot or divination deck and pull a spread for you."
+    vibe: "Tea at Tea Grotto - I'll bring a tarot or divination deck and pull a spread for you."
   - slug: "slc-cemetery"
     title: "SLC Cemetery Walk"
     vibe: "Stroll Salt Lake City Cemetery together and pick our favorite headstones."
@@ -166,9 +166,9 @@ first_dates:
     vibe: "Alex picks the evening."
   - slug: "custom"
     title: "Pitch Your Own Idea"
-    vibe: "You pick the spot in SLC—I'm game."
+    vibe: "You pick the spot in SLC - I'm game."
 
-cozy_home_note: "While I'm always down for an adventure, I connect best one-on-one in my lair—and I want you to feel completely safe and comfortable before coming over, so these are great for after we've met and vibed."
+cozy_home_note: "While I'm always down for an adventure, I connect best one-on-one in my lair - and I want you to feel completely safe and comfortable before coming over, so these are great for after we've met and vibed."
 
 cozy_home_dates:
   - slug: "home-tea-tarot"
@@ -188,7 +188,7 @@ cozy_home_dates:
     vibe: "Playful evening making custom lip masks together from a Brambleberry kit."
   - slug: "cuddle-sesh"
     title: "Essential Oil Cuddle Sesh"
-    vibe: "Visit my bedroom art gallery, pick the oil blend, and listen to music. Strict boundary: cuddles only, no sex—it's fun to build connection and tension first."
+    vibe: "Visit my bedroom art gallery, pick the oil blend, and listen to music. Strict boundary: cuddles only, no sex - it's fun to build connection and tension first."
   - slug: "love-poem-sesh"
     title: "Love Poem Writing Sesh"
     vibe: "We write each other love poems with my fancy calligraphy pens on beautiful stationery cards."

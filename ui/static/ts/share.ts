@@ -30,7 +30,7 @@ export function initShareHelpers(): void {
       if (typeof navigator.share === "function") {
         try {
           await navigator.share({
-            title: "Secret Scroll — datealex.love",
+            title: "Secret Scroll - datealex.love",
             url,
           });
           return;

@@ -104,7 +104,7 @@ func ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string)
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<textarea id=\"poem-body\" name=\"body\" rows=\"6\" maxlength=\"4000\" required placeholder=\"Say whatever's on your mind—a quick hello, a question, a confession, or a love poem in midnight ink...\" class=\"font-editorial w-full rounded-2xl border border-gold/30 bg-obsidian/65 px-4 py-3.5 sm:px-5 sm:py-4 text-lg sm:text-xl leading-relaxed text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"></textarea></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<textarea id=\"poem-body\" name=\"body\" rows=\"6\" maxlength=\"4000\" required placeholder=\"Say whatever's on your mind - a quick hello, a question, a confession, or a love poem in midnight ink...\" class=\"font-editorial w-full rounded-2xl border border-gold/30 bg-obsidian/65 px-4 py-3.5 sm:px-5 sm:py-4 text-lg sm:text-xl leading-relaxed text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"></textarea></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
