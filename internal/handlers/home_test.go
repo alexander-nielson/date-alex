@@ -58,6 +58,9 @@ func TestHomeAndHealthz(t *testing.T) {
 	if !strings.Contains(body, "/static/styles.css?v=") || !strings.Contains(body, "/static/main.js?v=") {
 		t.Error("GET / should reference cache-busted asset URLs")
 	}
+	if !strings.Contains(raw, `<meta name="robots" content="noindex, nofollow"`) || !strings.Contains(raw, `<meta name="robots" content="noai, noimageai"`) {
+		t.Error("GET / missing noindex/noai robots meta tags")
+	}
 
 	// Unknown path should 404
 	req404 := httptest.NewRequest(http.MethodGet, "/missing-page", nil)
@@ -76,5 +79,39 @@ func TestHomeAndHealthz(t *testing.T) {
 	}
 	if !strings.Contains(recHealth.Body.String(), `"ok"`) {
 		t.Fatalf("GET /healthz body = %q, want ok json", recHealth.Body.String())
+	}
+
+	// robots.txt blocks indexing and AI crawlers
+	reqRobots := httptest.NewRequest(http.MethodGet, "/robots.txt", nil)
+	recRobots := httptest.NewRecorder()
+	RobotsTxt(recRobots, reqRobots)
+	if recRobots.Code != http.StatusOK {
+		t.Fatalf("GET /robots.txt status = %d, want 200", recRobots.Code)
+	}
+	if ct := recRobots.Header().Get("Content-Type"); !strings.Contains(ct, "text/plain") {
+		t.Errorf("robots.txt Content-Type = %q, want text/plain", ct)
+	}
+	robotsBody := recRobots.Body.String()
+	for _, want := range []string{"Disallow: /", "GPTBot", "ClaudeBot", "Google-Extended", "Content-Signal: ai-train=no"} {
+		if !strings.Contains(robotsBody, want) {
+			t.Errorf("robots.txt missing %q", want)
+		}
+	}
+
+	// llms.txt / ai.txt opt out of AI agent indexing and training
+	reqAI := httptest.NewRequest(http.MethodGet, "/llms.txt", nil)
+	recAI := httptest.NewRecorder()
+	AIAgentsTxt(recAI, reqAI)
+	if recAI.Code != http.StatusOK {
+		t.Fatalf("GET /llms.txt status = %d, want 200", recAI.Code)
+	}
+	if ct := recAI.Header().Get("Content-Type"); !strings.Contains(ct, "text/plain") {
+		t.Errorf("llms.txt Content-Type = %q, want text/plain", ct)
+	}
+	aiBody := recAI.Body.String()
+	for _, want := range []string{"Disallow: /", "ai-train=no"} {
+		if !strings.Contains(aiBody, want) {
+			t.Errorf("llms.txt missing %q", want)
+		}
 	}
 }

@@ -134,6 +134,9 @@ func newServerHandler(
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", handlers.Healthz)
+	mux.HandleFunc("GET /robots.txt", handlers.RobotsTxt)
+	mux.HandleFunc("GET /llms.txt", handlers.AIAgentsTxt)
+	mux.HandleFunc("GET /ai.txt", handlers.AIAgentsTxt)
 	mux.HandleFunc("GET /", home.ServeHome)
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.FS(staticassets.DistFS()))))
 

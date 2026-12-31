@@ -21,6 +21,9 @@ templ Base(meta PageMeta) {
 			<meta name="description" content={ meta.Description }/>
 			if meta.NoIndex {
 				<meta name="robots" content="noindex, nofollow"/>
+				<meta name="robots" content="noai, noimageai"/>
+				<meta name="googlebot" content="noindex, nofollow, noarchive"/>
+				<meta name="tdm-reservation" content="1"/>
 			}
 			<meta property="og:title" content={ meta.Title }/>
 			<meta property="og:description" content={ meta.Description }/>
