@@ -163,15 +163,15 @@
   transition: opacity 450ms ease;
 }
 
-#raven-stage[data-poem-state="sealed"] .scroll-vellum {
+#raven-stage[data-poem-state="sealed"] .parchment-editor-wrap .scroll-vellum {
   animation: scroll-roll-shut 950ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
 }
 
-#raven-stage[data-poem-state="sealed"] .scroll-roller-top {
+#raven-stage[data-poem-state="sealed"] .parchment-editor-wrap .scroll-roller-top {
   animation: roller-close-top 950ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
 }
 
-#raven-stage[data-poem-state="sealed"] .scroll-roller-bottom {
+#raven-stage[data-poem-state="sealed"] .parchment-editor-wrap .scroll-roller-bottom {
   animation: roller-close-bottom 950ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
 }
 
@@ -314,9 +314,9 @@
   html {
     scroll-behavior: auto;
   }
-  #raven-stage[data-poem-state="sealed"] .scroll-vellum,
-  #raven-stage[data-poem-state="sealed"] .scroll-roller-top,
-  #raven-stage[data-poem-state="sealed"] .scroll-roller-bottom,
+  #raven-stage[data-poem-state="sealed"] .parchment-editor-wrap .scroll-vellum,
+  #raven-stage[data-poem-state="sealed"] .parchment-editor-wrap .scroll-roller-top,
+  #raven-stage[data-poem-state="sealed"] .parchment-editor-wrap .scroll-roller-bottom,
   #raven-stage[data-poem-state="sealed"] .scroll-wax-stamp,
   #raven-stage[data-poem-state="sealed"] .raven-flight-layer,
   #raven-stage[data-poem-state="sealed"] .raven-wing-near,
