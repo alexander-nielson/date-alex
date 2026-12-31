@@ -41,6 +41,20 @@ func NewIPRateLimiter(trustCloudflareIP bool) *IPRateLimiter {
 	}
 }
 
+// NewChatRateLimiter constructs a more forgiving limiter for active Secret Scroll conversations
+// (burst 10, refill 1 reply every 30 seconds per IP).
+func NewChatRateLimiter(trustCloudflareIP bool) *IPRateLimiter {
+	return &IPRateLimiter{
+		visitors:    make(map[string]*visitorBucket),
+		refillRate:  rate.Every(30 * time.Second),
+		burst:       10,
+		trustCFIP:   trustCloudflareIP,
+		nowFn:       time.Now,
+		lastCleanup: time.Now(),
+		evictAfter:  30 * time.Minute,
+	}
+}
+
 // Middleware enforces rate limiting on POST requests (passing GET/HEAD through).
 func (l *IPRateLimiter) Middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

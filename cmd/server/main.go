@@ -109,13 +109,15 @@ func newServerHandler(
 		SigningSecret:    cfg.AdminSigningSecret,
 	}
 	sub := &handlers.SubmissionHandler{
-		Profile:       profile,
-		Store:         threadStore,
-		Turnstile:     turnstile,
-		Notifier:      notifier,
-		SigningSecret: cfg.AdminSigningSecret,
-		BaseURL:       cfg.BaseURL,
-		IsCloudEnv:    cfg.IsCloudEnv(),
+		Profile:          profile,
+		Store:            threadStore,
+		Turnstile:        turnstile,
+		Notifier:         notifier,
+		SigningSecret:    cfg.AdminSigningSecret,
+		BaseURL:          cfg.BaseURL,
+		IsCloudEnv:       cfg.IsCloudEnv(),
+		IPDailyLimit:     cfg.IPDailyLimit,
+		GlobalDailyLimit: cfg.GlobalDailyLimit,
 	}
 	scr := &handlers.ScrollHandler{
 		Store:            threadStore,
@@ -128,6 +130,7 @@ func newServerHandler(
 	}
 
 	rateLimiter := middleware.NewIPRateLimiter(cfg.IsCloudEnv())
+	chatRateLimiter := middleware.NewChatRateLimiter(cfg.IsCloudEnv())
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", handlers.Healthz)
@@ -140,8 +143,8 @@ func newServerHandler(
 
 	mux.HandleFunc("GET /scroll/{token}", scr.ViewScroll)
 	mux.HandleFunc("GET /scroll/{token}/stream", scr.StreamScroll)
-	mux.Handle("POST /scroll/{token}/reply", rateLimiter.Middleware(http.HandlerFunc(scr.HandleReply)))
-	mux.Handle("POST /scroll/{token}/upgrade", rateLimiter.Middleware(http.HandlerFunc(scr.HandleUpgrade)))
+	mux.Handle("POST /scroll/{token}/reply", chatRateLimiter.Middleware(http.HandlerFunc(scr.HandleReply)))
+	mux.Handle("POST /scroll/{token}/upgrade", chatRateLimiter.Middleware(http.HandlerFunc(scr.HandleUpgrade)))
 
 	return middleware.RequireCloudflareOrigin(cfg)(middleware.SecurityHeaders(mux))
 }

@@ -9,7 +9,11 @@ import (
 	"time"
 )
 
-var ErrNotFound = errors.New("thread not found")
+var (
+	ErrNotFound                 = errors.New("thread not found")
+	ErrIPDailyQuotaExceeded     = errors.New("ip daily submission limit reached")
+	ErrGlobalDailyQuotaExceeded = errors.New("global daily submission limit reached")
+)
 
 type ThreadType string
 
@@ -69,6 +73,7 @@ type ThreadStore interface {
 	Get(ctx context.Context, id string) (*Thread, error)
 	AppendMessage(ctx context.Context, id string, note Note) (*Thread, error)
 	UpgradeToSMS(ctx context.Context, id string, normalizedPhone string) (*Thread, error)
+	ConsumeDailyQuota(ctx context.Context, ipKey string, ipLimit int, globalKey string, globalLimit int) error
 	Watch(ctx context.Context, id string) (<-chan *Thread, error)
 	Close() error
 }

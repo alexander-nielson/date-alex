@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -38,6 +39,9 @@ type Config struct {
 	ResendFromEmail  string
 	PushoverAppToken string
 	PushoverUserKey  string
+
+	IPDailyLimit     int
+	GlobalDailyLimit int
 }
 
 // IsCloudEnv reports whether the server is running in staging or production behind Cloudflare.
@@ -71,6 +75,8 @@ func LoadFromEnv() (*Config, error) {
 		ResendFromEmail:     envOr("RESEND_FROM_EMAIL", "Alex's Raven <raven@datealex.love>"),
 		PushoverAppToken:    cleanOptionalSecret(os.Getenv("PUSHOVER_APP_TOKEN")),
 		PushoverUserKey:     cleanOptionalSecret(os.Getenv("PUSHOVER_USER_KEY")),
+		IPDailyLimit:        envPositiveInt("IP_DAILY_LIMIT", 2),
+		GlobalDailyLimit:    envPositiveInt("GLOBAL_DAILY_LIMIT", 25),
 	}
 
 	rawSigning := strings.TrimSpace(os.Getenv("ADMIN_SIGNING_SECRET"))
@@ -112,6 +118,18 @@ func envOr(key, fallback string) string {
 		return v
 	}
 	return fallback
+}
+
+func envPositiveInt(key string, fallback int) int {
+	raw := strings.TrimSpace(os.Getenv(key))
+	if raw == "" {
+		return fallback
+	}
+	n, err := strconv.Atoi(raw)
+	if err != nil || n <= 0 {
+		return fallback
+	}
+	return n
 }
 
 func isPlaceholderSecret(val string) bool {

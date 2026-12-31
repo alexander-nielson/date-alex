@@ -640,3 +640,69 @@ func TestScrollRealtimeStream(t *testing.T) {
 		}
 	}
 }
+
+func TestDailySubmissionQuotas(t *testing.T) {
+	sub, _, _, spy, secret, baseNow := newTestRig(t)
+	sub.IPDailyLimit = 2
+	sub.GlobalDailyLimit = 3
+	validTS := security.SignFormTimestamp(baseNow, secret)
+
+	postForm := func(ip string, handler http.HandlerFunc, vals url.Values) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodPost, "/submit", strings.NewReader(vals.Encode()))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		req.RemoteAddr = ip + ":12345"
+		rec := httptest.NewRecorder()
+		handler(rec, req)
+		return rec
+	}
+
+	// 1. Validation error must NOT consume a daily quota slot
+	badDate := url.Values{
+		"form_ts":      {validTS},
+		"date_choice":  {"dinner-date"},
+		"reply_method": {"scroll"},
+	}
+	recBad := postForm("203.0.113.10", sub.HandleDate, badDate)
+	if !strings.Contains(recBad.Body.String(), "Dinner / Lunch spot") {
+		t.Fatalf("expected validation error, got:\n%s", recBad.Body.String())
+	}
+
+	// 2. IP A sends 1 valid date + 1 valid poem -> both succeed
+	goodDate := url.Values{
+		"form_ts":      {validTS},
+		"date_choice":  {"tea-grotto-tarot"},
+		"reply_method": {"scroll"},
+	}
+	if rec := postForm("203.0.113.10", sub.HandleDate, goodDate); !strings.Contains(rec.Body.String(), `"dateState":"sealed"`) {
+		t.Fatalf("expected first IP A submission to succeed, got:\n%s", rec.Body.String())
+	}
+	goodPoem := url.Values{
+		"form_ts":      {validTS},
+		"body":         {"A quiet poem."},
+		"reply_method": {"scroll"},
+	}
+	if rec := postForm("203.0.113.10", sub.HandlePoem, goodPoem); !strings.Contains(rec.Body.String(), `"poemState":"sealed"`) {
+		t.Fatalf("expected second IP A submission to succeed, got:\n%s", rec.Body.String())
+	}
+
+	// 3. 3rd valid submission from IP A is rejected with friendly banner and zero side effects
+	recBlockedIP := postForm("203.0.113.10", sub.HandlePoem, goodPoem)
+	if !strings.Contains(recBlockedIP.Body.String(), "already sent 2 notes or date invitations today") {
+		t.Fatalf("expected IP daily quota message, got:\n%s", recBlockedIP.Body.String())
+	}
+	if len(spy.created) != 2 {
+		t.Fatalf("expected 2 created threads after IP block, got %d", len(spy.created))
+	}
+
+	// 4. IP B gets the 3rd global slot; next from IP C hits global cap
+	if rec := postForm("203.0.113.20", sub.HandlePoem, goodPoem); !strings.Contains(rec.Body.String(), `"poemState":"sealed"`) {
+		t.Fatalf("expected IP B submission to succeed, got:\n%s", rec.Body.String())
+	}
+	recBlockedGlobal := postForm("203.0.113.30", sub.HandlePoem, goodPoem)
+	if !strings.Contains(recBlockedGlobal.Body.String(), "raven is resting after a busy day") {
+		t.Fatalf("expected global daily quota message, got:\n%s", recBlockedGlobal.Body.String())
+	}
+	if len(spy.created) != 3 {
+		t.Fatalf("expected 3 created threads after global block, got %d", len(spy.created))
+	}
+}

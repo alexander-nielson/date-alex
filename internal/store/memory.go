@@ -12,6 +12,7 @@ type MemoryStore struct {
 	mu       sync.RWMutex
 	threads  map[string]*Thread
 	watchers map[string]map[chan *Thread]struct{}
+	quotas   map[string]int
 }
 
 // NewMemoryStore initializes an empty in-memory ThreadStore.
@@ -19,6 +20,7 @@ func NewMemoryStore() *MemoryStore {
 	return &MemoryStore{
 		threads:  make(map[string]*Thread),
 		watchers: make(map[string]map[chan *Thread]struct{}),
+		quotas:   make(map[string]int),
 	}
 }
 
@@ -73,6 +75,28 @@ func (m *MemoryStore) UpgradeToSMS(_ context.Context, id string, normalizedPhone
 	t.UpdatedAt = time.Now().UTC()
 	m.notifyLocked(t)
 	return cloneThread(t), nil
+}
+
+// ConsumeDailyQuota atomically checks and increments per-IP and global daily counters.
+func (m *MemoryStore) ConsumeDailyQuota(_ context.Context, ipKey string, ipLimit int, globalKey string, globalLimit int) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.quotas == nil {
+		m.quotas = make(map[string]int)
+	}
+	if globalLimit > 0 && m.quotas[globalKey] >= globalLimit {
+		return ErrGlobalDailyQuotaExceeded
+	}
+	if ipLimit > 0 && m.quotas[ipKey] >= ipLimit {
+		return ErrIPDailyQuotaExceeded
+	}
+	if globalKey != "" && globalLimit > 0 {
+		m.quotas[globalKey]++
+	}
+	if ipKey != "" && ipLimit > 0 {
+		m.quotas[ipKey]++
+	}
+	return nil
 }
 
 func (m *MemoryStore) notifyLocked(t *Thread) {

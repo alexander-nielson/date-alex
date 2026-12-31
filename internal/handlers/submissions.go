@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"errors"
 	"fmt"
 	"net"
 	"net/http"
@@ -24,14 +25,37 @@ type ThreadNotifier interface {
 
 // SubmissionHandler handles Datastar SSE form submissions (/submit/*).
 type SubmissionHandler struct {
-	Profile       *content.Profile
-	Store         store.ThreadStore
-	Turnstile     security.TurnstileVerifier
-	Notifier      ThreadNotifier
-	SigningSecret []byte
-	BaseURL       string
-	IsCloudEnv    bool
-	NowFn         func() time.Time
+	Profile          *content.Profile
+	Store            store.ThreadStore
+	Turnstile        security.TurnstileVerifier
+	Notifier         ThreadNotifier
+	SigningSecret    []byte
+	BaseURL          string
+	IsCloudEnv       bool
+	IPDailyLimit     int
+	GlobalDailyLimit int
+	NowFn            func() time.Time
+}
+
+func (h *SubmissionHandler) consumeDailyQuota(r *http.Request) (string, bool) {
+	if h.IPDailyLimit <= 0 && h.GlobalDailyLimit <= 0 {
+		return "", true
+	}
+	day := h.now().UTC().Format("2006-01-02")
+	ipKey := security.HashDailyIPKey(day, h.remoteIP(r), h.SigningSecret)
+	globalKey := "global_" + day
+
+	err := h.Store.ConsumeDailyQuota(r.Context(), ipKey, h.IPDailyLimit, globalKey, h.GlobalDailyLimit)
+	if err == nil {
+		return "", true
+	}
+	if errors.Is(err, store.ErrIPDailyQuotaExceeded) {
+		return fmt.Sprintf("You've already sent %d notes or date invitations today—please come back tomorrow, or continue chatting on your Secret Scroll link!", h.IPDailyLimit), false
+	}
+	if errors.Is(err, store.ErrGlobalDailyQuotaExceeded) {
+		return "Alex's raven is resting after a busy day—please try again tomorrow!", false
+	}
+	return "Temporary issue checking submission limits. Please try again.", false
 }
 
 func (h *SubmissionHandler) now() time.Time {
@@ -128,6 +152,11 @@ func (h *SubmissionHandler) HandlePoem(w http.ResponseWriter, r *http.Request) {
 		Messages: []store.Note{
 			{Author: "visitor", Body: body, SentAt: now},
 		},
+	}
+
+	if msg, ok := h.consumeDailyQuota(r); !ok {
+		patchErrorSSE(w, r, "poem-form-error", msg)
+		return
 	}
 
 	if err := h.Store.Create(r.Context(), thread); err != nil {
@@ -324,6 +353,11 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 		},
 	}
 
+	if msg, ok := h.consumeDailyQuota(r); !ok {
+		patchErrorSSE(w, r, "date-form-error", msg)
+		return
+	}
+
 	if err := h.Store.Create(r.Context(), thread); err != nil {
 		patchErrorSSE(w, r, "date-form-error", "Could not save your date invitation right now. Please try again.")
 		return
@@ -393,6 +427,11 @@ func (h *SubmissionHandler) HandleMessage(w http.ResponseWriter, r *http.Request
 		Messages: []store.Note{
 			{Author: "visitor", Body: body, SentAt: now},
 		},
+	}
+
+	if msg, ok := h.consumeDailyQuota(r); !ok {
+		patchErrorSSE(w, r, "message-form-error", msg)
+		return
 	}
 
 	if err := h.Store.Create(r.Context(), thread); err != nil {

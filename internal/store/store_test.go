@@ -174,3 +174,28 @@ func TestMemoryStoreWatch(t *testing.T) {
 		t.Fatal("timed out waiting for watcher channel to close")
 	}
 }
+
+func TestMemoryStoreDailyQuota(t *testing.T) {
+	ctx := context.Background()
+	s := NewMemoryStore()
+	defer s.Close()
+
+	// IP A allowed 2 times; 3rd rejected with ErrIPDailyQuotaExceeded without bumping global counter
+	if err := s.ConsumeDailyQuota(ctx, "ip_a", 2, "global_day", 3); err != nil {
+		t.Fatalf("first consume ip_a failed: %v", err)
+	}
+	if err := s.ConsumeDailyQuota(ctx, "ip_a", 2, "global_day", 3); err != nil {
+		t.Fatalf("second consume ip_a failed: %v", err)
+	}
+	if err := s.ConsumeDailyQuota(ctx, "ip_a", 2, "global_day", 3); !errors.Is(err, ErrIPDailyQuotaExceeded) {
+		t.Fatalf("third consume ip_a err = %v, want ErrIPDailyQuotaExceeded", err)
+	}
+
+	// IP B gets the 3rd global slot; next fails with ErrGlobalDailyQuotaExceeded
+	if err := s.ConsumeDailyQuota(ctx, "ip_b", 2, "global_day", 3); err != nil {
+		t.Fatalf("first consume ip_b failed: %v", err)
+	}
+	if err := s.ConsumeDailyQuota(ctx, "ip_b", 2, "global_day", 3); !errors.Is(err, ErrGlobalDailyQuotaExceeded) {
+		t.Fatalf("fourth global consume err = %v, want ErrGlobalDailyQuotaExceeded", err)
+	}
+}
