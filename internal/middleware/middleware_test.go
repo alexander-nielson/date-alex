@@ -161,4 +161,7 @@ func TestSecurityHeadersAndBodyLimit(t *testing.T) {
 	if !strings.Contains(rec.Header().Get("Content-Security-Policy"), "https://storage.googleapis.com/alex-love-prod-datealex-media/") {
 		t.Errorf("CSP missing GCS media bucket origin")
 	}
+	if !strings.Contains(rec.Header().Get("Content-Security-Policy"), "https://static.cloudflareinsights.com") || !strings.Contains(rec.Header().Get("Content-Security-Policy"), "https://cloudflareinsights.com") {
+		t.Errorf("CSP missing Cloudflare Web Analytics origins")
+	}
 }
