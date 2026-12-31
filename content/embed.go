@@ -261,3 +261,49 @@ func (p *Profile) HasBrunchSpot(val string) bool {
 	}
 	return false
 }
+
+// HasDateSubOption reports whether val is an allowlisted preset sub-option for slug (excluding custom pitch).
+func (p *Profile) HasDateSubOption(slug, val string) bool {
+	if val == "Pitch your own spot" {
+		return false
+	}
+	for _, opt := range p.DateSubOptions(slug) {
+		if opt == val {
+			return true
+		}
+	}
+	return false
+}
+
+// HasDessertSpot reports whether val is an allowlisted sweet treat option (excluding custom pitch).
+func (p *Profile) HasDessertSpot(val string) bool {
+	if val == "Pitch your own idea" {
+		return false
+	}
+	for _, treat := range p.FoodMenus.Dessert {
+		if treat == val {
+			return true
+		}
+	}
+	return false
+}
+
+// HasInterestTag reports whether val matches one of Alex's preset interest tags.
+func (p *Profile) HasInterestTag(val string) bool {
+	for _, tag := range p.InterestTags {
+		if tag == val {
+			return true
+		}
+	}
+	return false
+}
+
+// HasAvailabilityPreset reports whether val matches one of Alex's preset availability slots.
+func (p *Profile) HasAvailabilityPreset(val string) bool {
+	for _, slot := range p.AvailabilityPresets {
+		if slot == val {
+			return true
+		}
+	}
+	return false
+}
