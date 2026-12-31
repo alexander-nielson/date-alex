@@ -7,10 +7,10 @@ hero:
   portrait_caption: "Wolfcut, handlebar mustache & sunglasses — fresh portrait arriving soon"
 
 vitals:
-  - label: "Location"
-    value: "Salt Lake City (Liberty Park)"
-  - label: "Age"
-    value: "27"
+  - label: "Basics"
+    value: "27 · Salt Lake City (Liberty Park)"
+  - label: "Work"
+    value: "Data Science Manager"
   - label: "Intent"
     value: "Long-Term Partner (No Situationships)"
   - label: "Mind"
