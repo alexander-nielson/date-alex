@@ -9,6 +9,8 @@ package components
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
+import "fmt"
+
 // ScrollRoller renders a turned obsidian-walnut scroll rod with burnished brass finials
 // and collar rings for the top or bottom of a Smoked Vellum scroll.
 func ScrollRoller(position string) templ.Component {
@@ -154,7 +156,7 @@ func WaxSealEmblem() templ.Component {
 }
 
 // RavenFlightSVG renders an edgy, woodcut-realistic Corvus corax in flight carrying a dark wax-sealed scroll.
-func RavenFlightSVG() templ.Component {
+func RavenFlightSVG(idPrefix string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -171,7 +173,176 @@ func RavenFlightSVG() templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<svg width=\"320\" height=\"200\" class=\"raven-svg w-72 sm:w-88 h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.92)]\" viewBox=\"0 0 320 200\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><defs><linearGradient id=\"raven-body-obs\" x1=\"90\" y1=\"62\" x2=\"256\" y2=\"128\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#2e2840\"></stop> <stop offset=\"35%\" stop-color=\"#171322\"></stop> <stop offset=\"72%\" stop-color=\"#0d0a13\"></stop> <stop offset=\"100%\" stop-color=\"#050408\"></stop></linearGradient> <linearGradient id=\"raven-wing-near-obs\" x1=\"48\" y1=\"18\" x2=\"174\" y2=\"108\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#312b44\"></stop> <stop offset=\"28%\" stop-color=\"#1c1729\"></stop> <stop offset=\"68%\" stop-color=\"#0d0a13\"></stop> <stop offset=\"100%\" stop-color=\"#050408\"></stop></linearGradient> <linearGradient id=\"raven-wing-far-obs\" x1=\"170\" y1=\"88\" x2=\"244\" y2=\"10\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#15111e\"></stop> <stop offset=\"55%\" stop-color=\"#0c0911\"></stop> <stop offset=\"100%\" stop-color=\"#221d33\"></stop></linearGradient> <linearGradient id=\"raven-covert-sheen\" x1=\"88\" y1=\"40\" x2=\"168\" y2=\"96\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#5d5873\" stop-opacity=\"0.45\"></stop> <stop offset=\"48%\" stop-color=\"#2d263e\" stop-opacity=\"0.35\"></stop> <stop offset=\"100%\" stop-color=\"#09070d\" stop-opacity=\"0.1\"></stop></linearGradient> <linearGradient id=\"raven-bill-grad\" x1=\"236\" y1=\"62\" x2=\"269\" y2=\"74\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#4e4b56\"></stop> <stop offset=\"40%\" stop-color=\"#201e26\"></stop> <stop offset=\"100%\" stop-color=\"#07060a\"></stop></linearGradient> <linearGradient id=\"dark-scroll-roll\" x1=\"146\" y1=\"126\" x2=\"206\" y2=\"148\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#b5a389\"></stop> <stop offset=\"48%\" stop-color=\"#7c6c58\"></stop> <stop offset=\"100%\" stop-color=\"#3c3329\"></stop></linearGradient></defs><!-- Loose dark feathers drifting in the wake --><g class=\"raven-feathers\"><g class=\"raven-feather feather-1\"><path d=\"M56 122C64 117 75 113 84 112C79 118 71 124 61 127C58 127 55 125 56 122Z\" fill=\"#171321\" stroke=\"#6f6a7d\" stroke-width=\"0.45\" stroke-opacity=\"0.5\"></path> <path d=\"M54 126L83 113\" stroke=\"#a39b93\" stroke-width=\"0.45\" stroke-opacity=\"0.4\"></path></g> <g class=\"raven-feather feather-2\"><path d=\"M24 148C31 144 40 142 48 142C43 147 36 151 28 153C25 153 23 151 24 148Z\" fill=\"#14101c\" stroke=\"#5d5873\" stroke-width=\"0.4\" stroke-opacity=\"0.45\"></path> <path d=\"M22 152L47 143\" stroke=\"#a39b93\" stroke-width=\"0.4\" stroke-opacity=\"0.32\"></path></g> <g class=\"raven-feather feather-3\"><path d=\"M78 86C84 82 91 80 98 81C93 85 87 89 80 90C77 90 76 88 78 86Z\" fill=\"#1b1626\" stroke=\"#78718a\" stroke-width=\"0.4\" stroke-opacity=\"0.42\"></path> <path d=\"M76 89L97 82\" stroke=\"#b3aba2\" stroke-width=\"0.35\" stroke-opacity=\"0.35\"></path></g></g><!-- Far wing (pivots from shoulder 174,88) with 5 deeply slotted primaries --><g class=\"raven-wing-far\"><path d=\"M174 88\n\t\t\t\tC174 68 184 44 198 25\n\t\t\t\tL216 8C219 5 221 8 217 15\n\t\t\t\tL206 32\n\t\t\t\tL230 15C234 13 235 17 229 23\n\t\t\t\tL212 39\n\t\t\t\tL238 26C242 25 242 29 236 34\n\t\t\t\tL214 48\n\t\t\t\tL241 40C244 40 243 44 236 48\n\t\t\t\tL211 59\n\t\t\t\tL233 56C236 57 234 61 227 64\n\t\t\t\tC211 71 196 80 186 92Z\" fill=\"url(#raven-wing-far-obs)\" stroke=\"#6f6a7d\" stroke-width=\"0.6\" stroke-opacity=\"0.34\" stroke-linejoin=\"round\"></path> <path d=\"M181 80C191 58 202 38 216 14\" stroke=\"#857e96\" stroke-width=\"0.45\" stroke-opacity=\"0.24\"></path> <path d=\"M184 82C198 62 212 43 229 21\" stroke=\"#857e96\" stroke-width=\"0.45\" stroke-opacity=\"0.2\"></path> <path d=\"M186 85C202 68 218 52 236 32\" stroke=\"#857e96\" stroke-width=\"0.45\" stroke-opacity=\"0.18\"></path></g><!-- Body, classic wedge tail, hackles, fierce skull & dagger bill, talons + dark scroll --><g class=\"raven-body\"><!-- Wedge / diamond-shaped Corvus corax tail --><path d=\"M114 114\n\t\t\t\tL46 136\n\t\t\t\tL22 135\n\t\t\t\tL36 142\n\t\t\t\tL18 147\n\t\t\t\tL44 148\n\t\t\t\tL34 155\n\t\t\t\tL68 147\n\t\t\t\tL118 128Z\" fill=\"url(#raven-body-obs)\" stroke=\"#6a657a\" stroke-width=\"0.55\" stroke-opacity=\"0.32\" stroke-linejoin=\"round\"></path> <path d=\"M114 118L36 142\" stroke=\"#8d859c\" stroke-width=\"0.45\" stroke-opacity=\"0.24\"></path> <path d=\"M115 122L44 148\" stroke=\"#8d859c\" stroke-width=\"0.45\" stroke-opacity=\"0.22\"></path> <path d=\"M112 115L46 136\" stroke=\"#8d859c\" stroke-width=\"0.4\" stroke-opacity=\"0.2\"></path><!-- Slender dark charred-vellum scroll gripped in talons --><g transform=\"rotate(-12 178 140)\"><rect x=\"148\" y=\"135\" width=\"58\" height=\"10\" rx=\"2.5\" fill=\"url(#dark-scroll-roll)\" stroke=\"#1b1510\" stroke-width=\"0.8\"></rect> <ellipse cx=\"149\" cy=\"140\" rx=\"2.2\" ry=\"5\" fill=\"#4f4335\" stroke=\"#18120c\" stroke-width=\"0.7\"></ellipse> <ellipse cx=\"205\" cy=\"140\" rx=\"2.2\" ry=\"5\" fill=\"#a5937a\" stroke=\"#18120c\" stroke-width=\"0.7\"></ellipse> <rect x=\"174.5\" y=\"134.2\" width=\"4.2\" height=\"11.6\" fill=\"#6b1622\"></rect> <circle cx=\"176.6\" cy=\"140\" r=\"3.8\" fill=\"#8c2332\" stroke=\"#c9a256\" stroke-width=\"0.65\" stroke-opacity=\"0.65\"></circle></g><!-- Angular gnarled talons --><path d=\"M168 122L164 134L160 137M164 134L166 139M164 134L169 136M180 121L183 132L180 136M183 132L186 136M183 132L189 134\" stroke=\"#24202b\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <path d=\"M168 122L164 134L160 137M164 134L166 139M180 121L183 132L180 136M183 132L186 136\" stroke=\"#7e788a\" stroke-width=\"0.55\" stroke-opacity=\"0.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><!-- Sleek torso, muscular breast, shaggy throat hackles & flat fierce skull --><path d=\"M108 116\n\t\t\t\tC124 98 148 86 174 84\n\t\t\t\tC189 80 202 68 214 62\n\t\t\t\tC223 58 232 58 238 62\n\t\t\t\tC239 67 236 72 232 76\n\t\t\t\tC227 80 223 81 220 82\n\t\t\t\tL226 85L217 87L222 92L211 94L215 100L203 102\n\t\t\t\tC195 113 178 123 158 125\n\t\t\t\tC138 127 120 123 108 116Z\" fill=\"url(#raven-body-obs)\" stroke=\"#8d859c\" stroke-width=\"0.65\" stroke-opacity=\"0.34\" stroke-linejoin=\"round\"></path><!-- Iridescent brow & shoulder rim highlight --><path d=\"M160 88C184 82 204 68 220 62C226 60 232 60 236 62\" stroke=\"#a8a2b5\" stroke-width=\"0.7\" stroke-opacity=\"0.36\" stroke-linecap=\"round\"></path><!-- Shaggy hackle texture strokes --><path d=\"M214 82L204 90M210 86L199 95M206 91L194 101M201 97L188 106\" stroke=\"#6d6680\" stroke-width=\"0.6\" stroke-opacity=\"0.38\" stroke-linecap=\"round\"></path><!-- Heavy straight-to-hooked dagger bill with nasal bristles --><path d=\"M236 62\n\t\t\t\tC248 61 259 64 270 72\n\t\t\t\tC263 72.5 256 71.8 249 71.2\n\t\t\t\tL234 72\n\t\t\t\tL236 62Z\" fill=\"url(#raven-bill-grad)\" stroke=\"#8c8696\" stroke-width=\"0.6\" stroke-opacity=\"0.45\" stroke-linejoin=\"round\"></path> <path d=\"M236 68.2L265 71.4\" stroke=\"#040307\" stroke-width=\"0.9\"></path><!-- Nasal bristles over upper bill base --><path d=\"M237 63L244 64M236 65L243 65.8M236 67L242 67.2\" stroke=\"#2c2738\" stroke-width=\"0.95\" stroke-linecap=\"round\"></path><!-- Fierce dark-socketed eye with narrow amber rim & pinpoint glint --><path d=\"M222 65.5C225 63.2 229.5 63 232.5 65.2\" stroke=\"#06050a\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path> <ellipse cx=\"228\" cy=\"66.8\" rx=\"2.3\" ry=\"1.8\" fill=\"#08060c\" stroke=\"#c9a256\" stroke-width=\"0.65\" stroke-opacity=\"0.72\"></ellipse> <circle cx=\"228.6\" cy=\"66.3\" r=\"0.6\" fill=\"#eae2d3\" fill-opacity=\"0.9\"></circle></g><!-- Near foreground wing (pivots from shoulder 162,92) with 6 knife-like slotted primaries --><g class=\"raven-wing-near\"><path d=\"M164 92\n\t\t\t\tC150 68 128 45 96 29\n\t\t\t\tL54 11C49 9 47 13 54 18\n\t\t\t\tL79 34\n\t\t\t\tL36 22C31 21 30 26 38 30\n\t\t\t\tL69 44\n\t\t\t\tL26 38C21 38 22 43 31 46\n\t\t\t\tL65 54\n\t\t\t\tL28 56C23 57 25 62 34 64\n\t\t\t\tL68 65\n\t\t\t\tL42 74C38 76 41 81 50 80\n\t\t\t\tL82 77\n\t\t\t\tL64 89C62 92 67 96 76 92\n\t\t\t\tC100 94 128 100 156 108Z\" fill=\"url(#raven-wing-near-obs)\" stroke=\"#8c869c\" stroke-width=\"0.7\" stroke-opacity=\"0.4\" stroke-linejoin=\"round\"></path><!-- Covert feather tier shading --><path d=\"M158 95C144 74 126 57 96 42C80 35 64 29 50 22C66 36 78 49 88 61C98 71 106 80 116 88C130 92 144 96 158 101Z\" fill=\"url(#raven-covert-sheen)\"></path><!-- Leading edge moonlit highlight --><path d=\"M162 90C147 67 125 45 94 29L54 12\" stroke=\"#c0bcc9\" stroke-width=\"0.8\" stroke-opacity=\"0.32\" stroke-linecap=\"round\"></path><!-- Etched primary feather shafts --><path d=\"M148 87C122 65 92 43 53 16\" stroke=\"#8d859c\" stroke-width=\"0.5\" stroke-opacity=\"0.28\" stroke-linecap=\"round\"></path> <path d=\"M144 90C114 70 78 48 36 26\" stroke=\"#8d859c\" stroke-width=\"0.5\" stroke-opacity=\"0.25\" stroke-linecap=\"round\"></path> <path d=\"M140 94C108 77 70 57 29 42\" stroke=\"#8d859c\" stroke-width=\"0.5\" stroke-opacity=\"0.22\" stroke-linecap=\"round\"></path> <path d=\"M136 98C104 86 68 70 33 60\" stroke=\"#8d859c\" stroke-width=\"0.48\" stroke-opacity=\"0.2\" stroke-linecap=\"round\"></path> <path d=\"M130 101C104 94 74 84 48 77\" stroke=\"#8d859c\" stroke-width=\"0.45\" stroke-opacity=\"0.18\" stroke-linecap=\"round\"></path></g></svg>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<svg width=\"320\" height=\"200\" class=\"raven-svg w-72 sm:w-88 h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.92)]\" viewBox=\"0 0 320 200\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><defs><linearGradient id=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var8 string
+		templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.NewAttributeExpression(idPrefix + "-raven-body-obs").Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 127, Col: 52}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "\" x1=\"90\" y1=\"62\" x2=\"256\" y2=\"128\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#2e2840\"></stop> <stop offset=\"35%\" stop-color=\"#171322\"></stop> <stop offset=\"72%\" stop-color=\"#0d0a13\"></stop> <stop offset=\"100%\" stop-color=\"#050408\"></stop></linearGradient> <linearGradient id=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var9 string
+		templ_7745c5c3_Var9, templ_7745c5c3_Err = templruntime.NewAttributeExpression(idPrefix + "-raven-wing-near-obs").Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 133, Col: 57}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "\" x1=\"48\" y1=\"18\" x2=\"174\" y2=\"108\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#312b44\"></stop> <stop offset=\"28%\" stop-color=\"#1c1729\"></stop> <stop offset=\"68%\" stop-color=\"#0d0a13\"></stop> <stop offset=\"100%\" stop-color=\"#050408\"></stop></linearGradient> <linearGradient id=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var10 string
+		templ_7745c5c3_Var10, templ_7745c5c3_Err = templruntime.NewAttributeExpression(idPrefix + "-raven-wing-far-obs").Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 139, Col: 56}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "\" x1=\"170\" y1=\"88\" x2=\"244\" y2=\"10\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#15111e\"></stop> <stop offset=\"55%\" stop-color=\"#0c0911\"></stop> <stop offset=\"100%\" stop-color=\"#221d33\"></stop></linearGradient> <linearGradient id=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var11 string
+		templ_7745c5c3_Var11, templ_7745c5c3_Err = templruntime.NewAttributeExpression(idPrefix + "-raven-covert-sheen").Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 144, Col: 56}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var11)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "\" x1=\"88\" y1=\"40\" x2=\"168\" y2=\"96\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#5d5873\" stop-opacity=\"0.45\"></stop> <stop offset=\"48%\" stop-color=\"#2d263e\" stop-opacity=\"0.35\"></stop> <stop offset=\"100%\" stop-color=\"#09070d\" stop-opacity=\"0.1\"></stop></linearGradient> <linearGradient id=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var12 string
+		templ_7745c5c3_Var12, templ_7745c5c3_Err = templruntime.NewAttributeExpression(idPrefix + "-raven-bill-grad").Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 149, Col: 53}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var12)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "\" x1=\"236\" y1=\"62\" x2=\"269\" y2=\"74\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#4e4b56\"></stop> <stop offset=\"40%\" stop-color=\"#201e26\"></stop> <stop offset=\"100%\" stop-color=\"#07060a\"></stop></linearGradient> <linearGradient id=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var13 string
+		templ_7745c5c3_Var13, templ_7745c5c3_Err = templruntime.NewAttributeExpression(idPrefix + "-dark-scroll-roll").Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 154, Col: 54}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var13)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "\" x1=\"146\" y1=\"126\" x2=\"206\" y2=\"148\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0%\" stop-color=\"#b5a389\"></stop> <stop offset=\"48%\" stop-color=\"#7c6c58\"></stop> <stop offset=\"100%\" stop-color=\"#3c3329\"></stop></linearGradient></defs><!-- Loose dark feathers drifting in the wake --><g class=\"raven-feathers\"><g class=\"raven-feather feather-1\"><path d=\"M56 122C64 117 75 113 84 112C79 118 71 124 61 127C58 127 55 125 56 122Z\" fill=\"#171321\" stroke=\"#6f6a7d\" stroke-width=\"0.45\" stroke-opacity=\"0.5\"></path> <path d=\"M54 126L83 113\" stroke=\"#a39b93\" stroke-width=\"0.45\" stroke-opacity=\"0.4\"></path></g> <g class=\"raven-feather feather-2\"><path d=\"M24 148C31 144 40 142 48 142C43 147 36 151 28 153C25 153 23 151 24 148Z\" fill=\"#14101c\" stroke=\"#5d5873\" stroke-width=\"0.4\" stroke-opacity=\"0.45\"></path> <path d=\"M22 152L47 143\" stroke=\"#a39b93\" stroke-width=\"0.4\" stroke-opacity=\"0.32\"></path></g> <g class=\"raven-feather feather-3\"><path d=\"M78 86C84 82 91 80 98 81C93 85 87 89 80 90C77 90 76 88 78 86Z\" fill=\"#1b1626\" stroke=\"#78718a\" stroke-width=\"0.4\" stroke-opacity=\"0.42\"></path> <path d=\"M76 89L97 82\" stroke=\"#b3aba2\" stroke-width=\"0.35\" stroke-opacity=\"0.35\"></path></g></g><!-- Far wing (pivots from shoulder 174,88) with 5 deeply slotted primaries --><g class=\"raven-wing-far\"><path d=\"M174 88\n\t\t\t\tC174 68 184 44 198 25\n\t\t\t\tL216 8C219 5 221 8 217 15\n\t\t\t\tL206 32\n\t\t\t\tL230 15C234 13 235 17 229 23\n\t\t\t\tL212 39\n\t\t\t\tL238 26C242 25 242 29 236 34\n\t\t\t\tL214 48\n\t\t\t\tL241 40C244 40 243 44 236 48\n\t\t\t\tL211 59\n\t\t\t\tL233 56C236 57 234 61 227 64\n\t\t\t\tC211 71 196 80 186 92Z\" fill=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var14 string
+		templ_7745c5c3_Var14, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("url(#%s-raven-wing-far-obs)", idPrefix)).Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 192, Col: 63}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" stroke=\"#6f6a7d\" stroke-width=\"0.6\" stroke-opacity=\"0.34\" stroke-linejoin=\"round\"></path> <path d=\"M181 80C191 58 202 38 216 14\" stroke=\"#857e96\" stroke-width=\"0.45\" stroke-opacity=\"0.24\"></path> <path d=\"M184 82C198 62 212 43 229 21\" stroke=\"#857e96\" stroke-width=\"0.45\" stroke-opacity=\"0.2\"></path> <path d=\"M186 85C202 68 218 52 236 32\" stroke=\"#857e96\" stroke-width=\"0.45\" stroke-opacity=\"0.18\"></path></g><!-- Body, classic wedge tail, hackles, fierce skull & dagger bill, talons + dark scroll --><g class=\"raven-body\"><!-- Wedge / diamond-shaped Corvus corax tail --><path d=\"M114 114\n\t\t\t\tL46 136\n\t\t\t\tL22 135\n\t\t\t\tL36 142\n\t\t\t\tL18 147\n\t\t\t\tL44 148\n\t\t\t\tL34 155\n\t\t\t\tL68 147\n\t\t\t\tL118 128Z\" fill=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var15 string
+		templ_7745c5c3_Var15, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("url(#%s-raven-body-obs)", idPrefix)).Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 216, Col: 59}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var15)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\" stroke=\"#6a657a\" stroke-width=\"0.55\" stroke-opacity=\"0.32\" stroke-linejoin=\"round\"></path> <path d=\"M114 118L36 142\" stroke=\"#8d859c\" stroke-width=\"0.45\" stroke-opacity=\"0.24\"></path> <path d=\"M115 122L44 148\" stroke=\"#8d859c\" stroke-width=\"0.45\" stroke-opacity=\"0.22\"></path> <path d=\"M112 115L46 136\" stroke=\"#8d859c\" stroke-width=\"0.4\" stroke-opacity=\"0.2\"></path><!-- Slender dark charred-vellum scroll gripped in talons --><g transform=\"rotate(-12 178 140)\"><rect x=\"148\" y=\"135\" width=\"58\" height=\"10\" rx=\"2.5\" fill=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var16 string
+		templ_7745c5c3_Var16, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("url(#%s-dark-scroll-roll)", idPrefix)).Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 228, Col: 115}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var16)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "\" stroke=\"#1b1510\" stroke-width=\"0.8\"></rect> <ellipse cx=\"149\" cy=\"140\" rx=\"2.2\" ry=\"5\" fill=\"#4f4335\" stroke=\"#18120c\" stroke-width=\"0.7\"></ellipse> <ellipse cx=\"205\" cy=\"140\" rx=\"2.2\" ry=\"5\" fill=\"#a5937a\" stroke=\"#18120c\" stroke-width=\"0.7\"></ellipse> <rect x=\"174.5\" y=\"134.2\" width=\"4.2\" height=\"11.6\" fill=\"#6b1622\"></rect> <circle cx=\"176.6\" cy=\"140\" r=\"3.8\" fill=\"#8c2332\" stroke=\"#c9a256\" stroke-width=\"0.65\" stroke-opacity=\"0.65\"></circle></g><!-- Angular gnarled talons --><path d=\"M168 122L164 134L160 137M164 134L166 139M164 134L169 136M180 121L183 132L180 136M183 132L186 136M183 132L189 134\" stroke=\"#24202b\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path> <path d=\"M168 122L164 134L160 137M164 134L166 139M180 121L183 132L180 136M183 132L186 136\" stroke=\"#7e788a\" stroke-width=\"0.55\" stroke-opacity=\"0.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><!-- Sleek torso, muscular breast, shaggy throat hackles & flat fierce skull --><path d=\"M108 116\n\t\t\t\tC124 98 148 86 174 84\n\t\t\t\tC189 80 202 68 214 62\n\t\t\t\tC223 58 232 58 238 62\n\t\t\t\tC239 67 236 72 232 76\n\t\t\t\tC227 80 223 81 220 82\n\t\t\t\tL226 85L217 87L222 92L211 94L215 100L203 102\n\t\t\t\tC195 113 178 123 158 125\n\t\t\t\tC138 127 120 123 108 116Z\" fill=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var17 string
+		templ_7745c5c3_Var17, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("url(#%s-raven-body-obs)", idPrefix)).Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 263, Col: 59}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var17)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "\" stroke=\"#8d859c\" stroke-width=\"0.65\" stroke-opacity=\"0.34\" stroke-linejoin=\"round\"></path><!-- Iridescent brow & shoulder rim highlight --><path d=\"M160 88C184 82 204 68 220 62C226 60 232 60 236 62\" stroke=\"#a8a2b5\" stroke-width=\"0.7\" stroke-opacity=\"0.36\" stroke-linecap=\"round\"></path><!-- Shaggy hackle texture strokes --><path d=\"M214 82L204 90M210 86L199 95M206 91L194 101M201 97L188 106\" stroke=\"#6d6680\" stroke-width=\"0.6\" stroke-opacity=\"0.38\" stroke-linecap=\"round\"></path><!-- Heavy straight-to-hooked dagger bill with nasal bristles --><path d=\"M236 62\n\t\t\t\tC248 61 259 64 270 72\n\t\t\t\tC263 72.5 256 71.8 249 71.2\n\t\t\t\tL234 72\n\t\t\t\tL236 62Z\" fill=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var18 string
+		templ_7745c5c3_Var18, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("url(#%s-raven-bill-grad)", idPrefix)).Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 281, Col: 60}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var18)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "\" stroke=\"#8c8696\" stroke-width=\"0.6\" stroke-opacity=\"0.45\" stroke-linejoin=\"round\"></path> <path d=\"M236 68.2L265 71.4\" stroke=\"#040307\" stroke-width=\"0.9\"></path><!-- Nasal bristles over upper bill base --><path d=\"M237 63L244 64M236 65L243 65.8M236 67L242 67.2\" stroke=\"#2c2738\" stroke-width=\"0.95\" stroke-linecap=\"round\"></path><!-- Fierce dark-socketed eye with narrow amber rim & pinpoint glint --><path d=\"M222 65.5C225 63.2 229.5 63 232.5 65.2\" stroke=\"#06050a\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path> <ellipse cx=\"228\" cy=\"66.8\" rx=\"2.3\" ry=\"1.8\" fill=\"#08060c\" stroke=\"#c9a256\" stroke-width=\"0.65\" stroke-opacity=\"0.72\"></ellipse> <circle cx=\"228.6\" cy=\"66.3\" r=\"0.6\" fill=\"#eae2d3\" fill-opacity=\"0.9\"></circle></g><!-- Near foreground wing (pivots from shoulder 162,92) with 6 knife-like slotted primaries --><g class=\"raven-wing-near\"><path d=\"M164 92\n\t\t\t\tC150 68 128 45 96 29\n\t\t\t\tL54 11C49 9 47 13 54 18\n\t\t\t\tL79 34\n\t\t\t\tL36 22C31 21 30 26 38 30\n\t\t\t\tL69 44\n\t\t\t\tL26 38C21 38 22 43 31 46\n\t\t\t\tL65 54\n\t\t\t\tL28 56C23 57 25 62 34 64\n\t\t\t\tL68 65\n\t\t\t\tL42 74C38 76 41 81 50 80\n\t\t\t\tL82 77\n\t\t\t\tL64 89C62 92 67 96 76 92\n\t\t\t\tC100 94 128 100 156 108Z\" fill=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var19 string
+		templ_7745c5c3_Var19, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("url(#%s-raven-wing-near-obs)", idPrefix)).Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 314, Col: 64}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var19)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "\" stroke=\"#8c869c\" stroke-width=\"0.7\" stroke-opacity=\"0.4\" stroke-linejoin=\"round\"></path><!-- Covert feather tier shading --><path d=\"M158 95C144 74 126 57 96 42C80 35 64 29 50 22C66 36 78 49 88 61C98 71 106 80 116 88C130 92 144 96 158 101Z\" fill=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var20 string
+		templ_7745c5c3_Var20, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("url(#%s-raven-covert-sheen)", idPrefix)).Resolve(ctx)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_chrome.templ`, Line: 323, Col: 63}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var20)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "\"></path><!-- Leading edge moonlit highlight --><path d=\"M162 90C147 67 125 45 94 29L54 12\" stroke=\"#c0bcc9\" stroke-width=\"0.8\" stroke-opacity=\"0.32\" stroke-linecap=\"round\"></path><!-- Etched primary feather shafts --><path d=\"M148 87C122 65 92 43 53 16\" stroke=\"#8d859c\" stroke-width=\"0.5\" stroke-opacity=\"0.28\" stroke-linecap=\"round\"></path> <path d=\"M144 90C114 70 78 48 36 26\" stroke=\"#8d859c\" stroke-width=\"0.5\" stroke-opacity=\"0.25\" stroke-linecap=\"round\"></path> <path d=\"M140 94C108 77 70 57 29 42\" stroke=\"#8d859c\" stroke-width=\"0.5\" stroke-opacity=\"0.22\" stroke-linecap=\"round\"></path> <path d=\"M136 98C104 86 68 70 33 60\" stroke=\"#8d859c\" stroke-width=\"0.48\" stroke-opacity=\"0.2\" stroke-linecap=\"round\"></path> <path d=\"M130 101C104 94 74 84 48 77\" stroke=\"#8d859c\" stroke-width=\"0.45\" stroke-opacity=\"0.18\" stroke-linecap=\"round\"></path></g></svg>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

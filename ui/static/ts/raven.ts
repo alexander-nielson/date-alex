@@ -27,6 +27,8 @@ export function initRavenStage(): void {
       if (editor) {
         editor.style.display = "none";
       }
+      const target = (confirmSlotID ? document.getElementById(confirmSlotID) : null) ?? stage;
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
     };
 
     const handleStateChange = () => {

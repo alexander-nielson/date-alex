@@ -83,6 +83,11 @@ func TestHomeAndHealthz(t *testing.T) {
 			t.Errorf("GET / missing Major Arcana tarot label %q", want)
 		}
 	}
+	for _, want := range []string{`id="date-builder-card" class="seal-editor-wrap scroll-shell"`, "date-raven-body-obs", "poem-raven-body-obs"} {
+		if !strings.Contains(raw, want) {
+			t.Errorf("GET / missing scroll/raven animation marker %q", want)
+		}
+	}
 	if !strings.Contains(raw, `<meta name="robots" content="noindex, nofollow"`) || !strings.Contains(raw, `<meta name="robots" content="noai, noimageai"`) {
 		t.Error("GET / missing noindex/noai robots meta tags")
 	}

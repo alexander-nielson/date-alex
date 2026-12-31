@@ -111,3 +111,33 @@ func TestCloudflareTurnstileVerifier(t *testing.T) {
 		t.Fatalf("expected empty token ErrTurnstileFailed, got %v", err)
 	}
 }
+
+func TestScrollCookieSigning(t *testing.T) {
+	secret := []byte("0123456789abcdef0123456789abcdef")
+
+	if got := SignScrollCookie(nil, secret); got != "" {
+		t.Fatalf("empty ids should return empty cookie, got %q", got)
+	}
+
+	raw := SignScrollCookie([]string{"id1", "id2", "id1", "id3", "id4", "id5"}, secret)
+	ids := VerifyScrollCookie(raw, secret)
+	want := []string{"id2", "id3", "id4", "id5"}
+	if len(ids) != len(want) {
+		t.Fatalf("got %d ids (%v), want %v", len(ids), ids, want)
+	}
+	for i := range want {
+		if ids[i] != want[i] {
+			t.Fatalf("ids[%d] = %q, want %q", i, ids[i], want[i])
+		}
+	}
+
+	if got := VerifyScrollCookie(raw+"00", secret); got != nil {
+		t.Fatalf("tampered cookie should return nil, got %v", got)
+	}
+	if got := VerifyScrollCookie(raw, []byte("wrong-secret")); got != nil {
+		t.Fatalf("wrong secret should return nil, got %v", got)
+	}
+	if got := VerifyScrollCookie("id1,id2", secret); got != nil {
+		t.Fatalf("unsigned cookie should return nil, got %v", got)
+	}
+}
