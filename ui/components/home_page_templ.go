@@ -43,7 +43,7 @@ func HomePage(profile *content.Profile, meta layouts.PageMeta, formTS string) te
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = Hero(profile.Hero).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Hero(profile.Hero, profile.Vitals).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -55,11 +55,11 @@ func HomePage(profile *content.Profile, meta layouts.PageMeta, formTS string) te
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = ParchmentPoem(formTS, meta.TurnstileSiteKey).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = ParchmentPoem(formTS, meta.TurnstileSiteKey, profile.CurrentlyInto.Icebreakers).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = QuickMessage(formTS, meta.TurnstileSiteKey).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = QuickMessage(formTS, meta.TurnstileSiteKey, profile.CurrentlyInto.Icebreakers).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

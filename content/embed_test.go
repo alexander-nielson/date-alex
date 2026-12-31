@@ -8,34 +8,58 @@ func TestLoadEmbeddedProfile(t *testing.T) {
 		t.Fatalf("Load() unexpected error: %v", err)
 	}
 
-	if p.Hero.Headline == "" {
-		t.Fatal("expected non-empty hero headline")
+	if p.Hero.Headline == "" || p.Hero.Subheadline == "" {
+		t.Fatal("expected non-empty hero headline and subheadline")
 	}
-	if len(p.PositiveQualities) < 1 {
-		t.Fatal("expected positive qualities")
+	if len(p.Vitals) < 4 {
+		t.Fatal("expected vitals pills")
 	}
-	if len(p.HobbiesAndFun) < 1 {
-		t.Fatal("expected hobbies and fun")
+	if len(p.PositiveQualities) != 4 {
+		t.Fatalf("expected 4 positive qualities, got %d", len(p.PositiveQualities))
+	}
+	if len(p.Gallery) < 4 {
+		t.Fatal("expected gallery placeholder items")
+	}
+	if p.Epigraph.Quote == "" || p.Epigraph.Author == "" {
+		t.Fatal("expected epigraph quote and author")
 	}
 	if p.LifePhilosophy.Summary == "" || len(p.LifePhilosophy.Pillars) < 1 {
 		t.Fatal("expected life philosophy summary and pillars")
 	}
-	if len(p.DesiredPartnerTraits) < 1 {
+	if len(p.PersonalityNotes) < 4 {
+		t.Fatal("expected personality notes")
+	}
+	if p.HomeAndRhythm.IdealSunday == "" || p.HomeAndRhythm.NightRitual == "" {
+		t.Fatal("expected home and rhythm details")
+	}
+	if len(p.DesiredPartnerTraits) < 4 {
 		t.Fatal("expected desired partner traits")
 	}
-	if !p.HasCuratedDate("coffee-stroll") {
-		t.Fatal("expected coffee-stroll curated date")
+	if len(p.CurrentlyInto.Books) < 1 || len(p.CurrentlyInto.Music) < 1 || len(p.CurrentlyInto.Icebreakers) < 1 {
+		t.Fatal("expected currently_into books, music, and icebreakers")
 	}
-	if !p.HasCuratedDate("custom") {
-		t.Fatal("expected custom curated date option")
+	if len(p.InterestTags) < 10 {
+		t.Fatal("expected Alex's full interest tag list")
+	}
+	if !p.HasCuratedDate("tea-grotto-tarot") || !p.HasCuratedDate("custom") {
+		t.Fatal("expected first date slugs")
+	}
+	if !p.HasCuratedDate("candle-crafts") || !p.IsCozyDate("cuddle-sesh") {
+		t.Fatal("expected cozy home date slugs")
+	}
+	if p.IsCozyDate("slc-cemetery") {
+		t.Fatal("did not expect slc-cemetery to be marked cozy")
 	}
 	if p.HasCuratedDate("does-not-exist") {
 		t.Fatal("did not expect unknown curated date slug")
 	}
-	if got := p.CuratedDateTitle("sunset-tacos"); got == "" {
-		t.Fatal("expected title for sunset-tacos")
+	if got := p.CuratedDateTitle("slc-cemetery"); got == "" {
+		t.Fatal("expected title for slc-cemetery")
 	}
-	if len(p.AvailabilityPresets) < 1 {
+	if len(p.FoodMenus.Dinner) < 5 || len(p.FoodMenus.Brunch) < 5 || len(p.FoodMenus.Dessert) < 3 {
+		t.Fatal("expected dinner, brunch, and dessert food menus")
+	}
+	if len(p.AvailabilityPresets) < 4 {
 		t.Fatal("expected availability presets")
 	}
 }

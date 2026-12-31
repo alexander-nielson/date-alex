@@ -53,8 +53,19 @@ templ ScrollPage(
 				<div data-ignore class="tarot-card rounded-2xl p-6 space-y-3 text-sm">
 					<p class="text-xs font-semibold tracking-widest text-copper uppercase">Date Blueprint</p>
 					<div class="grid gap-2 sm:grid-cols-2 text-ash">
+						if thread.DateTier == "cozy_home" {
+							<p><span class="text-moonbone font-medium">Tier:</span> Cozy At-Home (Later)</p>
+						} else if thread.DateTier == "first_date" {
+							<p><span class="text-moonbone font-medium">Tier:</span> First Date (Out in SLC)</p>
+						}
 						if thread.DateChoice != "" {
 							<p><span class="text-moonbone font-medium">Choice:</span> { thread.DateChoice }</p>
+						}
+						if thread.FoodChoice != "" {
+							<p><span class="text-moonbone font-medium">Food / Brunch:</span> { thread.FoodChoice }</p>
+						}
+						if thread.DessertChoice != "" {
+							<p><span class="text-moonbone font-medium">Sweet Treat:</span> { thread.DessertChoice }</p>
 						}
 						if thread.PreferredDay != "" {
 							<p><span class="text-moonbone font-medium">Preferred Time:</span> { thread.PreferredDay }</p>

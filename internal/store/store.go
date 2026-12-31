@@ -43,10 +43,13 @@ type Thread struct {
 	Interests   []string    `firestore:"interests,omitempty"`
 
 	// Date Builder Fields (populated when Type == "date_request")
-	DateChoice   string   `firestore:"date_choice,omitempty"` // Curated slug or "custom"
-	CustomIdea   string   `firestore:"custom_idea,omitempty"`
-	Availability []string `firestore:"availability,omitempty"`
-	PreferredDay string   `firestore:"preferred_day,omitempty"`
+	DateTier      string   `firestore:"date_tier,omitempty"`      // "first_date" | "cozy_home"
+	DateChoice    string   `firestore:"date_choice,omitempty"`    // Curated slug or "custom"/"cozy-custom"
+	CustomIdea    string   `firestore:"custom_idea,omitempty"`
+	FoodChoice    string   `firestore:"food_choice,omitempty"`    // Optional dinner/brunch spot
+	DessertChoice string   `firestore:"dessert_choice,omitempty"` // Optional sweet treat add-on
+	Availability  []string `firestore:"availability,omitempty"`
+	PreferredDay  string   `firestore:"preferred_day,omitempty"`
 
 	// Conversation History (Initial poem/note + Secret Scroll replies)
 	Messages []Note `firestore:"messages"`

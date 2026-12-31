@@ -12,7 +12,7 @@ templ DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) {
 			<p class="text-xs font-semibold tracking-widest text-copper uppercase">Curated Invitations</p>
 			<h2 class="mt-2 font-editorial text-4xl font-semibold text-moonbone">Plan Our First Date</h2>
 			<p class="mt-2 text-sm leading-relaxed text-ash">
-				Pick a vibe that feels easy, tell me what you enjoy, and choose how you'd like me to write back.
+				Pick a low-pressure Salt Lake City outing (or peek at cozy at-home ideas for once we've met and vibed), optionally add dinner, brunch, or a sweet treat, and tell me how to reach you.
 			</p>
 		</div>
 
@@ -20,66 +20,106 @@ templ DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) {
 			<form
 				id="date-builder-form"
 				class="relative z-10 space-y-8"
-				data-signals="{dateChoice: 'coffee-stroll'}"
+				data-signals="{dateTier: 'first_date', dateChoice: 'tea-grotto-tarot', showFoodPicker: false, foodTab: 'dinner', foodIsCustom: false, dessertIsCustom: false}"
 				data-on:submit__prevent="@post('/submit/date', {contentType: 'form'})"
 			>
 				<input type="hidden" name="form_ts" value={ formTS }/>
+				<input type="hidden" name="date_tier" data-attr:value="$dateTier"/>
 				<div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
 					<label>Website URL</label>
 					<input type="text" name="website_url" tabindex="-1" autocomplete="off"/>
 				</div>
 
-				<!-- Name & Interests -->
-				<div class="grid gap-6 sm:grid-cols-2">
+				<!-- First Name -->
+				<div class="max-w-md space-y-2">
+					<label for="date-sender-name" class="block text-xs font-semibold tracking-widest text-gold uppercase">
+						Your First Name
+					</label>
+					<input
+						id="date-sender-name"
+						type="text"
+						name="sender_name"
+						maxlength="80"
+						placeholder="e.g., Maya (or leave blank if incognito)"
+						class="w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+					/>
+				</div>
+
+				<!-- Interests (17 chips + 3 custom Other Interests capped at 60 chars) -->
+				<div class="space-y-4">
+					if len(p.InterestTags) > 0 {
+						<div class="space-y-2.5">
+							<span class="block text-xs font-semibold tracking-widest text-gold uppercase">Shared Interests</span>
+							<div class="flex flex-wrap gap-2">
+								for _, tag := range p.InterestTags {
+									<label class="cursor-pointer">
+										<input type="checkbox" name="interests" value={ tag } class="peer sr-only"/>
+										<span class="inline-block rounded-full border border-gold/25 bg-obsidian/70 px-3.5 py-1.5 text-xs font-medium text-ash transition-colors peer-checked:border-gold peer-checked:bg-nightshade peer-checked:text-moonbone hover:border-gold/50">
+											{ tag }
+										</span>
+									</label>
+								}
+							</div>
+						</div>
+					}
+
 					<div class="space-y-2">
-						<label for="date-sender-name" class="block text-xs font-semibold tracking-widest text-gold uppercase">
-							Your First Name
-						</label>
-						<input
-							id="date-sender-name"
-							type="text"
-							name="sender_name"
-							maxlength="80"
-							placeholder="e.g., Maya (or leave blank if incognito)"
-							class="w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
-						/>
-					</div>
-					<div class="space-y-2">
-						<label for="date-custom-interest" class="block text-xs font-semibold tracking-widest text-gold uppercase">
-							Anything Else You're Into? (Optional)
-						</label>
-						<input
-							id="date-custom-interest"
-							type="text"
-							name="custom_interest"
-							maxlength="100"
-							placeholder="Tarot, vinyl records, ceramics, matcha..."
-							class="w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
-						/>
+						<span class="block text-[11px] font-semibold tracking-widest text-copper uppercase">
+							Up to 3 Other Interests / Special Interests (60 chars each)
+						</span>
+						<div class="grid gap-3 sm:grid-cols-3">
+							<input
+								type="text"
+								name="other_interest_1"
+								maxlength="60"
+								placeholder="Other interest 1..."
+								class="w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none"
+							/>
+							<input
+								type="text"
+								name="other_interest_2"
+								maxlength="60"
+								placeholder="Other interest 2..."
+								class="w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none"
+							/>
+							<input
+								type="text"
+								name="other_interest_3"
+								maxlength="60"
+								placeholder="Other interest 3..."
+								class="w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none"
+							/>
+						</div>
 					</div>
 				</div>
 
-				if len(p.InterestTags) > 0 {
-					<div class="space-y-2.5">
-						<span class="block text-xs font-semibold tracking-widest text-gold uppercase">Shared Interests</span>
-						<div class="flex flex-wrap gap-2">
-							for _, tag := range p.InterestTags {
-								<label class="cursor-pointer">
-									<input type="checkbox" name="interests" value={ tag } class="peer sr-only"/>
-									<span class="inline-block rounded-full border border-gold/25 bg-obsidian/70 px-3.5 py-1.5 text-xs font-medium text-ash transition-colors peer-checked:border-gold peer-checked:bg-nightshade peer-checked:text-moonbone hover:border-gold/50">
-										{ tag }
-									</span>
-								</label>
-							}
+				<!-- Two-Tab Curated Date Picker -->
+				<div class="space-y-4">
+					<div class="flex flex-wrap items-center justify-between gap-3">
+						<span class="block text-xs font-semibold tracking-widest text-gold uppercase">Choose a Date Vibe</span>
+						<div class="inline-flex rounded-full border border-gold/30 bg-obsidian/85 p-1">
+							<button
+								type="button"
+								data-on:click="$dateTier = 'first_date'"
+								data-class="{'bg-wax text-moonbone': $dateTier === 'first_date', 'text-ash hover:text-moonbone': $dateTier !== 'first_date'}"
+								class="rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+							>
+								First Dates (Out in SLC)
+							</button>
+							<button
+								type="button"
+								data-on:click="$dateTier = 'cozy_home'"
+								data-class="{'bg-wax text-moonbone': $dateTier === 'cozy_home', 'text-ash hover:text-moonbone': $dateTier !== 'cozy_home'}"
+								class="rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+							>
+								Cozy At-Home (Later)
+							</button>
 						</div>
 					</div>
-				}
 
-				<!-- Curated Date Cards -->
-				<div class="space-y-3">
-					<span class="block text-xs font-semibold tracking-widest text-gold uppercase">Choose a First Date Vibe</span>
-					<div class="grid gap-4 sm:grid-cols-3">
-						for i, d := range p.CuratedDates {
+					<!-- Tier 1: First Date Ideas (Out in SLC) -->
+					<div data-show="$dateTier === 'first_date'" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+						for i, d := range p.FirstDates {
 							<label class="cursor-pointer">
 								<input
 									type="radio"
@@ -88,7 +128,13 @@ templ DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) {
 									if i == 0 {
 										checked
 									}
-									data-on:change={ fmt.Sprintf("$dateChoice = '%s'", d.Slug) }
+									if d.Slug == "brunch-date" {
+										data-on:change={ fmt.Sprintf("$dateChoice = '%s'; $showFoodPicker = true; $foodTab = 'brunch'", d.Slug) }
+									} else if d.Slug == "dinner-date" {
+										data-on:change={ fmt.Sprintf("$dateChoice = '%s'; $showFoodPicker = true; $foodTab = 'dinner'", d.Slug) }
+									} else {
+										data-on:change={ fmt.Sprintf("$dateChoice = '%s'", d.Slug) }
+									}
 									class="peer sr-only"
 								/>
 								<div class="h-full rounded-2xl border border-gold/25 bg-obsidian/65 p-5 transition-all peer-checked:border-gold peer-checked:bg-nightshade peer-checked:shadow-lg peer-checked:shadow-black/40 hover:border-gold/45">
@@ -98,18 +144,173 @@ templ DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) {
 							</label>
 						}
 					</div>
-					<div data-show="$dateChoice === 'custom'" class="pt-2">
+
+					<!-- Tier 2: Cozy At-Home Dates (Once We've Met & Vibed) -->
+					<div data-show="$dateTier === 'cozy_home'" class="space-y-4">
+						if p.CozyHomeNote != "" {
+							<p class="rounded-xl border border-gold/20 bg-obsidian/60 px-4 py-3 text-xs leading-relaxed text-ash italic">
+								{ p.CozyHomeNote }
+							</p>
+						}
+						<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+							for _, d := range p.CozyHomeDates {
+								<label class="cursor-pointer">
+									<input
+										type="radio"
+										name="date_choice"
+										value={ d.Slug }
+										data-on:change={ fmt.Sprintf("$dateChoice = '%s'", d.Slug) }
+										class="peer sr-only"
+									/>
+									<div class="h-full rounded-2xl border border-copper/25 bg-obsidian/65 p-5 transition-all peer-checked:border-copper peer-checked:bg-nightshade peer-checked:shadow-lg peer-checked:shadow-black/40 hover:border-copper/50">
+										<h3 class="font-editorial text-xl font-semibold text-moonbone">{ d.Title }</h3>
+										<p class="mt-1.5 text-xs leading-relaxed text-ash">{ d.Vibe }</p>
+									</div>
+								</label>
+							}
+						</div>
+					</div>
+
+					<div data-show="$dateChoice === 'custom' || $dateChoice === 'cozy-custom'" class="pt-1">
 						<label for="custom-date-idea" class="block text-xs font-medium text-moonbone mb-1.5">
-							Pitch Your Ideal First Date
+							Pitch Your Ideal Date
 						</label>
 						<textarea
 							id="custom-date-idea"
 							name="custom_idea"
 							rows="3"
 							maxlength="600"
-							placeholder="Tell me the neighborhood, coffee spot, or weird little adventure you have in mind..."
+							placeholder="Tell me the neighborhood, tea spot, craft, or weird little adventure you have in mind..."
 							class="w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
 						></textarea>
+					</div>
+				</div>
+
+				<!-- Optional Food, Brunch & Sweet Treat Add-On Drawer -->
+				<div class="rounded-2xl border border-gold/25 bg-obsidian/50 p-5 space-y-4">
+					<div class="flex flex-wrap items-center justify-between gap-3">
+						<div>
+							<p class="text-xs font-semibold tracking-widest text-gold uppercase">Optional Add-On: Food &amp; Sweet Treat</p>
+							<p class="text-xs text-ash mt-0.5">Pair any date with Dinner, SLC Brunch, or dessert (duh!).</p>
+						</div>
+						<button
+							type="button"
+							data-on:click="$showFoodPicker = !$showFoodPicker"
+							class="rounded-full border border-gold/35 bg-nightshade px-4 py-1.5 text-xs font-semibold text-moonbone hover:border-gold transition-colors cursor-pointer"
+							data-text="$showFoodPicker ? 'Hide Menus' : 'Browse SLC Spots'"
+						>
+							Browse SLC Spots
+						</button>
+					</div>
+
+					<div data-show="$showFoodPicker" class="space-y-5 pt-3 border-t border-gold/15">
+						<!-- Dinner vs Brunch Tabs -->
+						<div class="space-y-3">
+							<div class="inline-flex rounded-full border border-gold/25 bg-obsidian p-1">
+								<button
+									type="button"
+									data-on:click="$foodTab = 'dinner'"
+									data-class="{'bg-nightshade text-gold': $foodTab === 'dinner', 'text-ash hover:text-moonbone': $foodTab !== 'dinner'}"
+									class="rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer"
+								>
+									Dinner / Lunch
+								</button>
+								<button
+									type="button"
+									data-on:click="$foodTab = 'brunch'"
+									data-class="{'bg-nightshade text-gold': $foodTab === 'brunch', 'text-ash hover:text-moonbone': $foodTab !== 'brunch'}"
+									class="rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer"
+								>
+									Breakfast / Brunch
+								</button>
+							</div>
+
+							<div data-show="$foodTab === 'dinner'" class="flex flex-wrap gap-2">
+								for _, spot := range p.FoodMenus.Dinner {
+									<label class="cursor-pointer">
+										<input
+											type="radio"
+											name="food_choice"
+											value={ spot }
+											if spot == "Pitch your own idea" {
+												data-on:change="$foodIsCustom = true"
+											} else {
+												data-on:change="$foodIsCustom = false"
+											}
+											class="peer sr-only"
+										/>
+										<span class="inline-block rounded-full border border-gold/25 bg-obsidian/70 px-3 py-1.5 text-xs text-ash transition-colors peer-checked:border-gold peer-checked:bg-nightshade peer-checked:text-moonbone hover:border-gold/50">
+											{ spot }
+										</span>
+									</label>
+								}
+							</div>
+
+							<div data-show="$foodTab === 'brunch'" class="flex flex-wrap gap-2">
+								for _, spot := range p.FoodMenus.Brunch {
+									<label class="cursor-pointer">
+										<input
+											type="radio"
+											name="food_choice"
+											value={ spot }
+											if spot == "Pitch your own idea" {
+												data-on:change="$foodIsCustom = true"
+											} else {
+												data-on:change="$foodIsCustom = false"
+											}
+											class="peer sr-only"
+										/>
+										<span class="inline-block rounded-full border border-gold/25 bg-obsidian/70 px-3 py-1.5 text-xs text-ash transition-colors peer-checked:border-gold peer-checked:bg-nightshade peer-checked:text-moonbone hover:border-gold/50">
+											{ spot }
+										</span>
+									</label>
+								}
+							</div>
+
+							<div data-show="$foodIsCustom" class="max-w-md">
+								<input
+									type="text"
+									name="custom_food"
+									maxlength="120"
+									placeholder="Name your favorite SLC dinner or brunch spot..."
+									class="w-full rounded-xl border border-gold/30 bg-obsidian/80 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none"
+								/>
+							</div>
+						</div>
+
+						<!-- Sweet Treat Add-on -->
+						<div class="space-y-2.5 border-t border-gold/15 pt-4">
+							<span class="block text-xs font-semibold tracking-widest text-copper uppercase">Sweet Treat Add-On?</span>
+							<div class="flex flex-wrap gap-2">
+								for _, treat := range p.FoodMenus.Dessert {
+									<label class="cursor-pointer">
+										<input
+											type="radio"
+											name="dessert_choice"
+											value={ treat }
+											if treat == "Pitch your own idea" {
+												data-on:change="$dessertIsCustom = true"
+											} else {
+												data-on:change="$dessertIsCustom = false"
+											}
+											class="peer sr-only"
+										/>
+										<span class="inline-block rounded-full border border-copper/30 bg-obsidian/70 px-3 py-1.5 text-xs text-ash transition-colors peer-checked:border-copper peer-checked:bg-copper/20 peer-checked:text-moonbone hover:border-copper/60">
+											{ treat }
+										</span>
+									</label>
+								}
+							</div>
+							<div data-show="$dessertIsCustom" class="max-w-md">
+								<input
+									type="text"
+									name="custom_dessert"
+									maxlength="120"
+									placeholder="Pitch your sweet treat..."
+									class="w-full rounded-xl border border-copper/35 bg-obsidian/80 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none"
+								/>
+							</div>
+						</div>
 					</div>
 				</div>
 
@@ -117,6 +318,9 @@ templ DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) {
 				<div class="grid gap-6 sm:grid-cols-12">
 					<div class="sm:col-span-7 space-y-2.5">
 						<span class="block text-xs font-semibold tracking-widest text-gold uppercase">When Are You Usually Free?</span>
+						if p.AvailabilitySummary != "" {
+							<p class="text-[11px] text-ash">{ p.AvailabilitySummary }</p>
+						}
 						<div class="flex flex-wrap gap-2">
 							for _, slot := range p.AvailabilityPresets {
 								<label class="cursor-pointer">
@@ -137,7 +341,7 @@ templ DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) {
 							type="text"
 							name="preferred_day"
 							maxlength="120"
-							placeholder="e.g., Next Thursday after 6pm"
+							placeholder="e.g., Next Thursday around 6:30 PM"
 							class="w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
 						/>
 					</div>
