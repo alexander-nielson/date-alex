@@ -199,7 +199,7 @@ func ReplySelector(signalName string, defaultMethod string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" class=\"space-y-2 rounded-xl border border-gold/20 bg-obsidian/55 p-4\"><label class=\"block text-xs font-medium text-moonbone\">Your Phone Number</label> <input type=\"tel\" name=\"phone\" inputmode=\"tel\" autocomplete=\"tel\" placeholder=\"(555) 234-5678\" class=\"w-full rounded-lg border border-gold/30 bg-nightshade px-3.5 py-2.5 text-base sm:text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"><p class=\"text-xs leading-relaxed text-ash\">No automated spam—I'll text you personally from my local number.</p></div><!-- Email input & microcopy --><div data-show=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" class=\"space-y-2 rounded-xl border border-gold/20 bg-obsidian/55 p-4\"><label class=\"block text-xs font-medium text-moonbone\">Your Phone Number</label> <input type=\"tel\" name=\"phone\" inputmode=\"tel\" autocomplete=\"tel\" placeholder=\"(555) 234-5678\" class=\"w-full rounded-lg border border-gold/30 bg-nightshade px-3.5 py-2.5 text-base sm:text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"><p class=\"text-xs leading-relaxed text-ash\">No automated spam - I'll text you personally from my local number.</p></div><!-- Email input & microcopy --><div data-show=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -225,7 +225,7 @@ func ReplySelector(signalName string, defaultMethod string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "\" class=\"rounded-xl border border-gold/20 bg-obsidian/55 p-4\"><p class=\"text-xs leading-relaxed text-ash\">Not ready to share your number yet (and since I'm happily off social media)? Submit your note incognito and your unique, bookmarkable private scroll link will appear right here—no account needed, and we can write back and forth on it.</p></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "\" class=\"rounded-xl border border-gold/20 bg-obsidian/55 p-4\"><p class=\"text-xs leading-relaxed text-ash\">Not ready to share your number yet (and since I'm happily off social media)? Submit your note incognito and your unique, bookmarkable private scroll link will appear right here - no account needed, and we can write back and forth on it.</p></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

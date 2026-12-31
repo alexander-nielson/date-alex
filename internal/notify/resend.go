@@ -63,7 +63,7 @@ func BuildAdminScrollLink(baseURL, threadID string, signingSecret []byte) string
 // CRITICAL ANTI-ABUSE RULE: It accepts zero arguments so user-submitted bodies,
 // names, or URLs can never be echoed to an arbitrary visitor email address.
 func BuildVisitorConfirmationEmail() (subject, htmlBody, textBody string) {
-	subject = "Alex's raven received your note — datealex.love"
+	subject = "Alex's raven received your note - datealex.love"
 	htmlBody = `<!DOCTYPE html>
 <html lang="en">
 <body style="margin:0;padding:32px 16px;background-color:#0D0B11;color:#EAE2D3;font-family:Georgia,serif;">
@@ -74,12 +74,12 @@ func BuildVisitorConfirmationEmail() (subject, htmlBody, textBody string) {
       Thank you for reaching out. My digital raven has delivered your note straight to me, and I will write back personally soon.
     </p>
     <p style="margin:0;font-size:14px;line-height:1.5;color:#A39B93;font-family:sans-serif;">
-      — Alex Nielson
+      - Alex Nielson
     </p>
   </div>
 </body>
 </html>`
-	textBody = "Your scroll landed safely.\n\nThank you for reaching out on datealex.love. My digital raven delivered your note straight to me, and I will write back personally soon.\n\n— Alex Nielson"
+	textBody = "Your scroll landed safely.\n\nThank you for reaching out on datealex.love. My digital raven delivered your note straight to me, and I will write back personally soon.\n\n- Alex Nielson"
 	return subject, htmlBody, textBody
 }
 
@@ -209,7 +209,7 @@ var visitorDateReceiptTmpl = template.Must(template.New("visitorDateReceipt").Pa
       {{if .HasTimingNote}}<p style="margin:0 0 0 0;color:#A39B93;">Timing Note: <strong style="color:#EAE2D3;">Saved with your invitation</strong></p>{{end}}
     </div>
     <p style="margin:18px 0 0 0;font-size:14px;line-height:1.5;color:#A39B93;font-family:sans-serif;">
-      — Alex Nielson
+      - Alex Nielson
     </p>
   </div>
 </body>
@@ -218,7 +218,7 @@ var visitorDateReceiptTmpl = template.Must(template.New("visitorDateReceipt").Pa
 // BuildVisitorDateConfirmationEmail builds the visitor date receipt using strictly allowlisted
 // selections from SafeDateSummary plus the standard warm confirmation copy.
 func BuildVisitorDateConfirmationEmail(summary SafeDateSummary) (subject, htmlBody, textBody string) {
-	subject = "Alex's raven received your date invitation — datealex.love"
+	subject = "Alex's raven received your date invitation - datealex.love"
 	data := struct {
 		SafeDateSummary
 		InterestsJoined    string
@@ -266,7 +266,7 @@ func BuildVisitorDateConfirmationEmail(summary SafeDateSummary) (subject, htmlBo
 	if summary.HasTimingNote {
 		txt.WriteString("- Timing Note: Saved with your invitation\n")
 	}
-	txt.WriteString("\n— Alex Nielson")
+	txt.WriteString("\n- Alex Nielson")
 	return subject, htmlBody, txt.String()
 }
 

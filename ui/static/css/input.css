@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @source "../../**/*.templ";
 
-/* Velvet Grimoire & Burnished Copper — sensory-friendly dark mystic theme */
+/* Velvet Grimoire & Burnished Copper - sensory-friendly dark mystic theme */
 @theme {
   --color-obsidian: #0d0b11;
   --color-grimoire: #16131d;

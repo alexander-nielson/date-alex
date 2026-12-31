@@ -315,15 +315,15 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 			"form_ts":      {validTS},
 			"sender_name":  {"Nova"},
 			"date_choice":  {"dinner-date"},
-			"food_choice":  {"Thai — Chanon Thai"},
+			"food_choice":  {"Thai - Chanon Thai"},
 			"reply_method": {"scroll"},
 		}
 		reqGoodDinner := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(goodDinner.Encode()))
 		reqGoodDinner.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 		recGoodDinner := httptest.NewRecorder()
 		sub.HandleDate(recGoodDinner, reqGoodDinner)
-		if got := spy.created[len(spy.created)-1].FoodChoice; got != "Thai — Chanon Thai" {
-			t.Fatalf("FoodChoice = %q, want Thai — Chanon Thai", got)
+		if got := spy.created[len(spy.created)-1].FoodChoice; got != "Thai - Chanon Thai" {
+			t.Fatalf("FoodChoice = %q, want Thai - Chanon Thai", got)
 		}
 
 		// Dinner date accepts Pitch your own idea + custom_food
@@ -519,7 +519,7 @@ func TestScrollTwoWayReplyAndUpgrade(t *testing.T) {
 	// Admin posts reply
 	adminReplyForm := url.Values{
 		"admin": {adminMAC},
-		"body":  {"Thank you for writing—would love to meet."},
+		"body":  {"Thank you for writing - would love to meet."},
 	}
 	reqAdminPost := httptest.NewRequest(http.MethodPost, "/scroll/"+id+"/reply", strings.NewReader(adminReplyForm.Encode()))
 	reqAdminPost.SetPathValue("token", id)

@@ -180,7 +180,7 @@ func Base(meta PageMeta) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</main><footer class=\"mt-20 border-t border-gold/20 bg-grimoire/70 pt-10 pb-[calc(2.5rem+env(safe-area-inset-bottom))]\"><div class=\"mx-auto max-w-5xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-sm text-ash\"><p class=\"font-editorial text-lg italic text-moonbone\">Crafted offline-first by Alex Nielson</p><p class=\"text-xs\">No tracking pixels, no algorithmic feeds — just real conversation.</p></div></footer></body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</main><footer class=\"mt-20 border-t border-gold/20 bg-grimoire/70 pt-10 pb-[calc(2.5rem+env(safe-area-inset-bottom))]\"><div class=\"mx-auto max-w-5xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-sm text-ash\"><p class=\"font-editorial text-lg italic text-moonbone\">Crafted offline-first by Alex Nielson</p><p class=\"text-xs\">No tracking pixels, no algorithmic feeds - just real conversation.</p></div></footer></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

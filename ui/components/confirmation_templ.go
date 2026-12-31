@@ -177,7 +177,7 @@ func SubmissionConfirmation(containerID string, kind string, replyMethod string,
 			return templ_7745c5c3_Err
 		}
 		if replyMethod == "sms" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<p class=\"text-sm leading-relaxed text-ash\">Thank you for trusting me with your number. I'll text you personally from my local number soon—no bots, no automated spam.</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<p class=\"text-sm leading-relaxed text-ash\">Thank you for trusting me with your number. I'll text you personally from my local number soon - no bots, no automated spam.</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -187,7 +187,7 @@ func SubmissionConfirmation(containerID string, kind string, replyMethod string,
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<p class=\"text-sm leading-relaxed text-ash\">Bookmark or copy your private Secret Scroll link below. Whenever I write back—or if you want to add a thought—it will appear right there.</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<p class=\"text-sm leading-relaxed text-ash\">Bookmark or copy your private Secret Scroll link below. Whenever I write back - or if you want to add a thought - it will appear right there.</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
