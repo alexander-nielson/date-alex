@@ -56,8 +56,20 @@ func TestLoadEmbeddedProfile(t *testing.T) {
 	if got := p.CuratedDateTitle("slc-cemetery"); got == "" {
 		t.Fatal("expected title for slc-cemetery")
 	}
-	if len(p.FoodMenus.Dinner) < 5 || len(p.FoodMenus.Brunch) < 5 || len(p.FoodMenus.Dessert) < 3 {
-		t.Fatal("expected dinner, brunch, and dessert food menus")
+	if len(p.FoodMenus.DinnerGroups) < 5 || len(p.FoodMenus.Brunch) < 5 || len(p.FoodMenus.Dessert) < 3 {
+		t.Fatal("expected dinner_groups, brunch, and dessert food menus")
+	}
+	if !p.HasDinnerSpot("Thai — Skewered Thai") || !p.HasDinnerSpot("Thai — Chanon Thai") {
+		t.Fatal("expected individual Thai restaurant selections")
+	}
+	if p.HasDinnerSpot("Thai") {
+		t.Fatal("did not expect bare genre 'Thai' to be selectable")
+	}
+	if !p.HasBrunchSpot("Old Cuss Cafe") {
+		t.Fatal("expected Old Cuss Cafe brunch spot")
+	}
+	if len(p.DateSubOptions("trail-park-walk")) < 3 {
+		t.Fatal("expected sub_options for trail-park-walk")
 	}
 	if len(p.AvailabilityPresets) < 4 {
 		t.Fatal("expected availability presets")

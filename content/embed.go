@@ -99,16 +99,23 @@ type CurrentlyInto struct {
 
 // CuratedDate describes a date option rendered in the Date Builder.
 type CuratedDate struct {
-	Slug  string `yaml:"slug"`
-	Title string `yaml:"title"`
-	Vibe  string `yaml:"vibe"`
+	Slug       string   `yaml:"slug"`
+	Title      string   `yaml:"title"`
+	Vibe       string   `yaml:"vibe"`
+	SubOptions []string `yaml:"sub_options,omitempty"`
 }
 
-// FoodMenus holds SLC dinner, brunch, and dessert options.
+// FoodGenreGroup groups individual restaurants under a cuisine/genre heading.
+type FoodGenreGroup struct {
+	Genre string   `yaml:"genre"`
+	Spots []string `yaml:"spots"`
+}
+
+// FoodMenus holds SLC dinner (grouped by genre), brunch, and dessert options.
 type FoodMenus struct {
-	Dinner  []string `yaml:"dinner"`
-	Brunch  []string `yaml:"brunch"`
-	Dessert []string `yaml:"dessert"`
+	DinnerGroups []FoodGenreGroup `yaml:"dinner_groups"`
+	Brunch       []string         `yaml:"brunch"`
+	Dessert      []string         `yaml:"dessert"`
 }
 
 // Load parses and validates the embedded profile.yaml into a Profile struct.
@@ -208,4 +215,49 @@ func (p *Profile) CuratedDateTitle(slug string) string {
 		}
 	}
 	return ""
+}
+
+// DateSubOptions returns the required venue/spot sub-options for a multi-option date slug, if any.
+func (p *Profile) DateSubOptions(slug string) []string {
+	for _, d := range p.FirstDates {
+		if d.Slug == slug {
+			return d.SubOptions
+		}
+	}
+	for _, d := range p.CozyHomeDates {
+		if d.Slug == slug {
+			return d.SubOptions
+		}
+	}
+	return nil
+}
+
+// DinnerSpotValue formats the submitted radio value for an individual dinner restaurant.
+func (p *Profile) DinnerSpotValue(genre, spot string) string {
+	if spot == "Pitch your own idea" || spot == "Dealer's choice (Alex picks)" || genre == "More SLC Favorites" {
+		return spot
+	}
+	return fmt.Sprintf("%s — %s", genre, spot)
+}
+
+// HasDinnerSpot reports whether val matches any selectable dinner spot across all genre groups.
+func (p *Profile) HasDinnerSpot(val string) bool {
+	for _, g := range p.FoodMenus.DinnerGroups {
+		for _, spot := range g.Spots {
+			if p.DinnerSpotValue(g.Genre, spot) == val {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// HasBrunchSpot reports whether val matches any selectable brunch spot.
+func (p *Profile) HasBrunchSpot(val string) bool {
+	for _, spot := range p.FoodMenus.Brunch {
+		if spot == val {
+			return true
+		}
+	}
+	return false
 }

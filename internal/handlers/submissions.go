@@ -171,6 +171,22 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 	if h.Profile.IsCozyDate(dateChoice) {
 		dateTier = "cozy_home"
 	}
+	dateSpot := ""
+	if subOpts := h.Profile.DateSubOptions(dateChoice); len(subOpts) > 0 {
+		dateSpot = truncateClean(r.FormValue("date_spot"), 120)
+		if dateSpot == "" {
+			patchErrorSSE(w, r, "date-form-error", "Please pick which trail or park you prefer (or pitch your own spot).")
+			return
+		}
+		if strings.EqualFold(dateSpot, "Pitch your own spot") {
+			customSpot := truncateClean(r.FormValue("custom_date_spot"), 120)
+			if customSpot == "" {
+				patchErrorSSE(w, r, "date-form-error", "Tell me which trail or park you have in mind!")
+				return
+			}
+			dateSpot = "Custom: " + customSpot
+		}
+	}
 	customIdea := truncateClean(r.FormValue("custom_idea"), MaxCustomIdeaLen)
 	if (dateChoice == "custom" || dateChoice == "cozy-custom") && customIdea == "" {
 		patchErrorSSE(w, r, "date-form-error", "Tell me a bit about your custom date idea!")
@@ -189,10 +205,43 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	foodChoice := truncateClean(r.FormValue("food_choice"), 120)
+	rawFood := truncateClean(r.FormValue("food_choice"), 120)
+	customFood := truncateClean(r.FormValue("custom_food"), 120)
+	switch dateChoice {
+	case "dinner-date":
+		if rawFood == "" {
+			patchErrorSSE(w, r, "date-form-error", "Please choose a specific Dinner / Lunch spot below (or pitch your own idea).")
+			return
+		}
+		if strings.EqualFold(rawFood, "Pitch your own idea") {
+			if customFood == "" {
+				patchErrorSSE(w, r, "date-form-error", "Please tell me which dinner spot you have in mind!")
+				return
+			}
+		} else if !h.Profile.HasDinnerSpot(rawFood) {
+			patchErrorSSE(w, r, "date-form-error", "Please select one of the Dinner / Lunch restaurants below (or pitch your own idea).")
+			return
+		}
+	case "brunch-date":
+		if rawFood == "" {
+			patchErrorSSE(w, r, "date-form-error", "Please choose a specific Breakfast / Brunch spot below (or pitch your own idea).")
+			return
+		}
+		if strings.EqualFold(rawFood, "Pitch your own idea") {
+			if customFood == "" {
+				patchErrorSSE(w, r, "date-form-error", "Please tell me which brunch spot you have in mind!")
+				return
+			}
+		} else if !h.Profile.HasBrunchSpot(rawFood) {
+			patchErrorSSE(w, r, "date-form-error", "Please select one of the Breakfast / Brunch spots below (or pitch your own idea).")
+			return
+		}
+	}
+
+	foodChoice := rawFood
 	if strings.EqualFold(foodChoice, "Pitch your own idea") {
-		if cf := truncateClean(r.FormValue("custom_food"), 120); cf != "" {
-			foodChoice = "Custom: " + cf
+		if customFood != "" {
+			foodChoice = "Custom: " + customFood
 		}
 	}
 	dessertChoice := truncateClean(r.FormValue("dessert_choice"), 120)
@@ -221,6 +270,9 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 	summaryLines := []string{
 		"Tier: " + tierLabel,
 		"Date idea: " + h.Profile.CuratedDateTitle(dateChoice),
+	}
+	if dateSpot != "" {
+		summaryLines = append(summaryLines, "Spot: "+dateSpot)
 	}
 	if customIdea != "" {
 		summaryLines = append(summaryLines, "Pitch: "+customIdea)
@@ -261,6 +313,7 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 		Interests:     interests,
 		DateTier:      dateTier,
 		DateChoice:    dateChoice,
+		DateSpot:      dateSpot,
 		CustomIdea:    customIdea,
 		FoodChoice:    foodChoice,
 		DessertChoice: dessertChoice,

@@ -45,6 +45,7 @@ type Thread struct {
 	// Date Builder Fields (populated when Type == "date_request")
 	DateTier      string   `firestore:"date_tier,omitempty"`      // "first_date" | "cozy_home"
 	DateChoice    string   `firestore:"date_choice,omitempty"`    // Curated slug or "custom"/"cozy-custom"
+	DateSpot      string   `firestore:"date_spot,omitempty"`      // Specific venue/spot for multi-option dates
 	CustomIdea    string   `firestore:"custom_idea,omitempty"`
 	FoodChoice    string   `firestore:"food_choice,omitempty"`    // Optional dinner/brunch spot
 	DessertChoice string   `firestore:"dessert_choice,omitempty"` // Optional sweet treat add-on

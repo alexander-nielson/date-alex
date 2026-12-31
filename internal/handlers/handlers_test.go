@@ -225,6 +225,152 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 		}
 	})
 
+	t.Run("multi-option trail walk and required brunch/dinner restaurants", func(t *testing.T) {
+		// Trail walk requires date_spot
+		missingSpot := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"trail-park-walk"},
+			"reply_method": {"scroll"},
+		}
+		reqMissing := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(missingSpot.Encode()))
+		reqMissing.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recMissing := httptest.NewRecorder()
+		sub.HandleDate(recMissing, reqMissing)
+		if !strings.Contains(recMissing.Body.String(), "trail or park") {
+			t.Fatalf("expected missing date_spot error, got:\n%s", recMissing.Body.String())
+		}
+
+		// Trail walk with named spot succeeds and stores DateSpot
+		namedSpot := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"trail-park-walk"},
+			"date_spot":    {"Liberty Park"},
+			"reply_method": {"scroll"},
+		}
+		reqNamed := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(namedSpot.Encode()))
+		reqNamed.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recNamed := httptest.NewRecorder()
+		sub.HandleDate(recNamed, reqNamed)
+		if !strings.Contains(recNamed.Body.String(), "Your date invitation is on its way to Alex") {
+			t.Fatalf("expected trail walk confirmation, got:\n%s", recNamed.Body.String())
+		}
+		if got := spy.created[len(spy.created)-1].DateSpot; got != "Liberty Park" {
+			t.Fatalf("DateSpot = %q, want Liberty Park", got)
+		}
+
+		// Trail walk with Pitch your own spot saves custom spot
+		customSpot := url.Values{
+			"form_ts":          {validTS},
+			"sender_name":      {"Nova"},
+			"date_choice":      {"trail-park-walk"},
+			"date_spot":        {"Pitch your own spot"},
+			"custom_date_spot": {"Sugar House Park loop"},
+			"reply_method":     {"scroll"},
+		}
+		reqCustom := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(customSpot.Encode()))
+		reqCustom.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recCustom := httptest.NewRecorder()
+		sub.HandleDate(recCustom, reqCustom)
+		if got := spy.created[len(spy.created)-1].DateSpot; got != "Custom: Sugar House Park loop" {
+			t.Fatalf("DateSpot = %q, want Custom: Sugar House Park loop", got)
+		}
+
+		// Dinner date requires specific dinner restaurant (rejects missing & brunch spot)
+		missingDinner := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"dinner-date"},
+			"reply_method": {"scroll"},
+		}
+		reqNoDinner := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(missingDinner.Encode()))
+		reqNoDinner.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recNoDinner := httptest.NewRecorder()
+		sub.HandleDate(recNoDinner, reqNoDinner)
+		if !strings.Contains(recNoDinner.Body.String(), "Dinner / Lunch spot") {
+			t.Fatalf("expected missing dinner spot error, got:\n%s", recNoDinner.Body.String())
+		}
+
+		wrongDinner := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"dinner-date"},
+			"food_choice":  {"Old Cuss Cafe"},
+			"reply_method": {"scroll"},
+		}
+		reqWrongDinner := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(wrongDinner.Encode()))
+		reqWrongDinner.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recWrongDinner := httptest.NewRecorder()
+		sub.HandleDate(recWrongDinner, reqWrongDinner)
+		if !strings.Contains(recWrongDinner.Body.String(), "Dinner / Lunch restaurants") {
+			t.Fatalf("expected invalid dinner spot error for brunch venue, got:\n%s", recWrongDinner.Body.String())
+		}
+
+		// Dinner date accepts specific restaurant under genre
+		goodDinner := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"dinner-date"},
+			"food_choice":  {"Thai — Chanon Thai"},
+			"reply_method": {"scroll"},
+		}
+		reqGoodDinner := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(goodDinner.Encode()))
+		reqGoodDinner.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recGoodDinner := httptest.NewRecorder()
+		sub.HandleDate(recGoodDinner, reqGoodDinner)
+		if got := spy.created[len(spy.created)-1].FoodChoice; got != "Thai — Chanon Thai" {
+			t.Fatalf("FoodChoice = %q, want Thai — Chanon Thai", got)
+		}
+
+		// Dinner date accepts Pitch your own idea + custom_food
+		customDinner := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"dinner-date"},
+			"food_choice":  {"Pitch your own idea"},
+			"custom_food":  {"Takashi Sushi"},
+			"reply_method": {"scroll"},
+		}
+		reqCustomDinner := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(customDinner.Encode()))
+		reqCustomDinner.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recCustomDinner := httptest.NewRecorder()
+		sub.HandleDate(recCustomDinner, reqCustomDinner)
+		if got := spy.created[len(spy.created)-1].FoodChoice; got != "Custom: Takashi Sushi" {
+			t.Fatalf("FoodChoice = %q, want Custom: Takashi Sushi", got)
+		}
+
+		// Brunch date requires specific brunch restaurant
+		missingBrunch := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"brunch-date"},
+			"reply_method": {"scroll"},
+		}
+		reqNoBrunch := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(missingBrunch.Encode()))
+		reqNoBrunch.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recNoBrunch := httptest.NewRecorder()
+		sub.HandleDate(recNoBrunch, reqNoBrunch)
+		if !strings.Contains(recNoBrunch.Body.String(), "Breakfast / Brunch spot") {
+			t.Fatalf("expected missing brunch spot error, got:\n%s", recNoBrunch.Body.String())
+		}
+
+		goodBrunch := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Nova"},
+			"date_choice":  {"brunch-date"},
+			"food_choice":  {"Old Cuss Cafe"},
+			"reply_method": {"scroll"},
+		}
+		reqGoodBrunch := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(goodBrunch.Encode()))
+		reqGoodBrunch.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recGoodBrunch := httptest.NewRecorder()
+		sub.HandleDate(recGoodBrunch, reqGoodBrunch)
+		if got := spy.created[len(spy.created)-1].FoodChoice; got != "Old Cuss Cafe" {
+			t.Fatalf("FoodChoice = %q, want Old Cuss Cafe", got)
+		}
+	})
+
 	t.Run("message email flow and anti-abuse rejection", func(t *testing.T) {
 		// Fast submit (< 3s)
 		tooFastTS := security.SignFormTimestamp(baseNow.Add(9*time.Second), secret)
