@@ -228,17 +228,20 @@
   transition: opacity 450ms ease;
 }
 
-.seal-stage[data-seal-state="sealed"] .parchment-editor-wrap .scroll-vellum,
-.seal-stage[data-seal-state="sealed"] .date-editor-card {
+.seal-stage[data-seal-state="sealed"] .seal-editor-wrap .scroll-vellum {
   animation: scroll-roll-shut 950ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
 }
 
-.seal-stage[data-seal-state="sealed"] .parchment-editor-wrap .scroll-roller-top {
+.seal-stage[data-seal-state="sealed"] .seal-editor-wrap .scroll-roller-top {
   animation: roller-close-top 950ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
 }
 
-.seal-stage[data-seal-state="sealed"] .parchment-editor-wrap .scroll-roller-bottom {
+.seal-stage[data-seal-state="sealed"] .seal-editor-wrap .scroll-roller-bottom {
   animation: roller-close-bottom 950ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
+}
+
+.seal-stage[data-seal-revealed="true"] .seal-overlay {
+  display: none;
 }
 
 .seal-stage[data-seal-state="sealed"] .scroll-wax-stamp {
@@ -383,10 +386,9 @@
   .tarot-arcana-card:hover {
     transform: none;
   }
-  .seal-stage[data-seal-state="sealed"] .parchment-editor-wrap .scroll-vellum,
-  .seal-stage[data-seal-state="sealed"] .date-editor-card,
-  .seal-stage[data-seal-state="sealed"] .parchment-editor-wrap .scroll-roller-top,
-  .seal-stage[data-seal-state="sealed"] .parchment-editor-wrap .scroll-roller-bottom,
+  .seal-stage[data-seal-state="sealed"] .seal-editor-wrap .scroll-vellum,
+  .seal-stage[data-seal-state="sealed"] .seal-editor-wrap .scroll-roller-top,
+  .seal-stage[data-seal-state="sealed"] .seal-editor-wrap .scroll-roller-bottom,
   .seal-stage[data-seal-state="sealed"] .scroll-wax-stamp,
   .seal-stage[data-seal-state="sealed"] .raven-flight-layer,
   .seal-stage[data-seal-state="sealed"] .raven-wing-near,

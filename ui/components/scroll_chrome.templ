@@ -1,5 +1,7 @@
 package components
 
+import "fmt"
+
 // ScrollRoller renders a turned obsidian-walnut scroll rod with burnished brass finials
 // and collar rings for the top or bottom of a Smoked Vellum scroll.
 templ ScrollRoller(position string) {
@@ -111,7 +113,7 @@ templ WaxSealEmblem() {
 }
 
 // RavenFlightSVG renders an edgy, woodcut-realistic Corvus corax in flight carrying a dark wax-sealed scroll.
-templ RavenFlightSVG() {
+templ RavenFlightSVG(idPrefix string) {
 	<svg
 		width="320"
 		height="200"
@@ -122,34 +124,34 @@ templ RavenFlightSVG() {
 		aria-hidden="true"
 	>
 		<defs>
-			<linearGradient id="raven-body-obs" x1="90" y1="62" x2="256" y2="128" gradientUnits="userSpaceOnUse">
+			<linearGradient id={ idPrefix + "-raven-body-obs" } x1="90" y1="62" x2="256" y2="128" gradientUnits="userSpaceOnUse">
 				<stop offset="0%" stop-color="#2e2840"/>
 				<stop offset="35%" stop-color="#171322"/>
 				<stop offset="72%" stop-color="#0d0a13"/>
 				<stop offset="100%" stop-color="#050408"/>
 			</linearGradient>
-			<linearGradient id="raven-wing-near-obs" x1="48" y1="18" x2="174" y2="108" gradientUnits="userSpaceOnUse">
+			<linearGradient id={ idPrefix + "-raven-wing-near-obs" } x1="48" y1="18" x2="174" y2="108" gradientUnits="userSpaceOnUse">
 				<stop offset="0%" stop-color="#312b44"/>
 				<stop offset="28%" stop-color="#1c1729"/>
 				<stop offset="68%" stop-color="#0d0a13"/>
 				<stop offset="100%" stop-color="#050408"/>
 			</linearGradient>
-			<linearGradient id="raven-wing-far-obs" x1="170" y1="88" x2="244" y2="10" gradientUnits="userSpaceOnUse">
+			<linearGradient id={ idPrefix + "-raven-wing-far-obs" } x1="170" y1="88" x2="244" y2="10" gradientUnits="userSpaceOnUse">
 				<stop offset="0%" stop-color="#15111e"/>
 				<stop offset="55%" stop-color="#0c0911"/>
 				<stop offset="100%" stop-color="#221d33"/>
 			</linearGradient>
-			<linearGradient id="raven-covert-sheen" x1="88" y1="40" x2="168" y2="96" gradientUnits="userSpaceOnUse">
+			<linearGradient id={ idPrefix + "-raven-covert-sheen" } x1="88" y1="40" x2="168" y2="96" gradientUnits="userSpaceOnUse">
 				<stop offset="0%" stop-color="#5d5873" stop-opacity="0.45"/>
 				<stop offset="48%" stop-color="#2d263e" stop-opacity="0.35"/>
 				<stop offset="100%" stop-color="#09070d" stop-opacity="0.1"/>
 			</linearGradient>
-			<linearGradient id="raven-bill-grad" x1="236" y1="62" x2="269" y2="74" gradientUnits="userSpaceOnUse">
+			<linearGradient id={ idPrefix + "-raven-bill-grad" } x1="236" y1="62" x2="269" y2="74" gradientUnits="userSpaceOnUse">
 				<stop offset="0%" stop-color="#4e4b56"/>
 				<stop offset="40%" stop-color="#201e26"/>
 				<stop offset="100%" stop-color="#07060a"/>
 			</linearGradient>
-			<linearGradient id="dark-scroll-roll" x1="146" y1="126" x2="206" y2="148" gradientUnits="userSpaceOnUse">
+			<linearGradient id={ idPrefix + "-dark-scroll-roll" } x1="146" y1="126" x2="206" y2="148" gradientUnits="userSpaceOnUse">
 				<stop offset="0%" stop-color="#b5a389"/>
 				<stop offset="48%" stop-color="#7c6c58"/>
 				<stop offset="100%" stop-color="#3c3329"/>
@@ -187,7 +189,7 @@ templ RavenFlightSVG() {
 				L211 59
 				L233 56C236 57 234 61 227 64
 				C211 71 196 80 186 92Z"
-				fill="url(#raven-wing-far-obs)"
+				fill={ fmt.Sprintf("url(#%s-raven-wing-far-obs)", idPrefix) }
 				stroke="#6f6a7d"
 				stroke-width="0.6"
 				stroke-opacity="0.34"
@@ -211,7 +213,7 @@ templ RavenFlightSVG() {
 				L34 155
 				L68 147
 				L118 128Z"
-				fill="url(#raven-body-obs)"
+				fill={ fmt.Sprintf("url(#%s-raven-body-obs)", idPrefix) }
 				stroke="#6a657a"
 				stroke-width="0.55"
 				stroke-opacity="0.32"
@@ -223,7 +225,7 @@ templ RavenFlightSVG() {
 
 			<!-- Slender dark charred-vellum scroll gripped in talons -->
 			<g transform="rotate(-12 178 140)">
-				<rect x="148" y="135" width="58" height="10" rx="2.5" fill="url(#dark-scroll-roll)" stroke="#1b1510" stroke-width="0.8"/>
+				<rect x="148" y="135" width="58" height="10" rx="2.5" fill={ fmt.Sprintf("url(#%s-dark-scroll-roll)", idPrefix) } stroke="#1b1510" stroke-width="0.8"/>
 				<ellipse cx="149" cy="140" rx="2.2" ry="5" fill="#4f4335" stroke="#18120c" stroke-width="0.7"/>
 				<ellipse cx="205" cy="140" rx="2.2" ry="5" fill="#a5937a" stroke="#18120c" stroke-width="0.7"/>
 				<rect x="174.5" y="134.2" width="4.2" height="11.6" fill="#6b1622"/>
@@ -258,7 +260,7 @@ templ RavenFlightSVG() {
 				L226 85L217 87L222 92L211 94L215 100L203 102
 				C195 113 178 123 158 125
 				C138 127 120 123 108 116Z"
-				fill="url(#raven-body-obs)"
+				fill={ fmt.Sprintf("url(#%s-raven-body-obs)", idPrefix) }
 				stroke="#8d859c"
 				stroke-width="0.65"
 				stroke-opacity="0.34"
@@ -276,7 +278,7 @@ templ RavenFlightSVG() {
 				C263 72.5 256 71.8 249 71.2
 				L234 72
 				L236 62Z"
-				fill="url(#raven-bill-grad)"
+				fill={ fmt.Sprintf("url(#%s-raven-bill-grad)", idPrefix) }
 				stroke="#8c8696"
 				stroke-width="0.6"
 				stroke-opacity="0.45"
@@ -309,7 +311,7 @@ templ RavenFlightSVG() {
 				L82 77
 				L64 89C62 92 67 96 76 92
 				C100 94 128 100 156 108Z"
-				fill="url(#raven-wing-near-obs)"
+				fill={ fmt.Sprintf("url(#%s-raven-wing-near-obs)", idPrefix) }
 				stroke="#8c869c"
 				stroke-width="0.7"
 				stroke-opacity="0.4"
@@ -318,7 +320,7 @@ templ RavenFlightSVG() {
 			<!-- Covert feather tier shading -->
 			<path
 				d="M158 95C144 74 126 57 96 42C80 35 64 29 50 22C66 36 78 49 88 61C98 71 106 80 116 88C130 92 144 96 158 101Z"
-				fill="url(#raven-covert-sheen)"
+				fill={ fmt.Sprintf("url(#%s-raven-covert-sheen)", idPrefix) }
 			/>
 			<!-- Leading edge moonlit highlight -->
 			<path d="M162 90C147 67 125 45 94 29L54 12" stroke="#c0bcc9" stroke-width="0.8" stroke-opacity="0.32" stroke-linecap="round"/>
