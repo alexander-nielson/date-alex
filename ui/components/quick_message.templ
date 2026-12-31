@@ -1,6 +1,6 @@
 package components
 
-templ QuickMessage(formTS string, turnstileSiteKey string) {
+templ QuickMessage(formTS string, turnstileSiteKey string, icebreakers []string) {
 	<section id="quick-message" class="mx-auto max-w-5xl px-6 py-12">
 		<div id="message-builder-card" class="tarot-card rounded-3xl p-6 sm:p-10">
 			<form
@@ -53,6 +53,15 @@ templ QuickMessage(formTS string, turnstileSiteKey string) {
 					<label for="msg-body" class="block text-xs font-semibold tracking-widest text-gold uppercase">
 						Message
 					</label>
+					if len(icebreakers) > 0 {
+						<div class="flex flex-wrap gap-2 pb-1">
+							for _, spark := range icebreakers {
+								<span class="rounded-full border border-sage/30 bg-obsidian/60 px-3 py-1 text-[11px] italic text-ash">
+									{ spark }
+								</span>
+							}
+						</div>
+					}
 					<textarea
 						id="msg-body"
 						name="body"

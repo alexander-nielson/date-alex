@@ -35,11 +35,15 @@ func TestHomeAndHealthz(t *testing.T) {
 	body := html.UnescapeString(raw)
 	for _, want := range []string{
 		profile.Hero.Headline,
+		profile.Vitals[0].Value,
 		profile.PositiveQualities[0].Title,
-		profile.HobbiesAndFun[0],
+		profile.Gallery[0].Title,
+		profile.Epigraph.Author,
 		profile.LifePhilosophy.Pillars[0],
 		profile.DesiredPartnerTraits[0],
-		profile.CuratedDates[0].Title,
+		profile.FirstDates[0].Title,
+		profile.CozyHomeDates[0].Title,
+		profile.CurrentlyInto.Icebreakers[0],
 		"Press Wax Seal & Dispatch Raven",
 	} {
 		if !strings.Contains(body, want) {

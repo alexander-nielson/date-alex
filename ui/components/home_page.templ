@@ -7,10 +7,10 @@ import (
 
 templ HomePage(profile *content.Profile, meta layouts.PageMeta, formTS string) {
 	@layouts.Base(meta) {
-		@Hero(profile.Hero)
+		@Hero(profile.Hero, profile.Vitals)
 		@ProfileSections(profile)
 		@DateBuilder(profile, formTS, meta.TurnstileSiteKey)
-		@ParchmentPoem(formTS, meta.TurnstileSiteKey)
-		@QuickMessage(formTS, meta.TurnstileSiteKey)
+		@ParchmentPoem(formTS, meta.TurnstileSiteKey, profile.CurrentlyInto.Icebreakers)
+		@QuickMessage(formTS, meta.TurnstileSiteKey, profile.CurrentlyInto.Icebreakers)
 	}
 }

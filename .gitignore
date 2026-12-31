@@ -17,3 +17,8 @@ node_modules/
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Local private drafts & raw unstripped media
+alex_nielson_answers_for_content
+dating_site_media/
+*.zip

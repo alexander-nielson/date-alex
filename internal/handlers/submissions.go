@@ -157,11 +157,15 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 	senderName := truncateClean(r.FormValue("sender_name"), MaxNameLen)
 	dateChoice := strings.TrimSpace(r.FormValue("date_choice"))
 	if dateChoice == "" || !h.Profile.HasCuratedDate(dateChoice) {
-		patchErrorSSE(w, r, "date-form-error", "Please select a first date vibe.")
+		patchErrorSSE(w, r, "date-form-error", "Please select a date vibe.")
 		return
 	}
+	dateTier := "first_date"
+	if h.Profile.IsCozyDate(dateChoice) {
+		dateTier = "cozy_home"
+	}
 	customIdea := truncateClean(r.FormValue("custom_idea"), MaxCustomIdeaLen)
-	if dateChoice == "custom" && customIdea == "" {
+	if (dateChoice == "custom" || dateChoice == "cozy-custom") && customIdea == "" {
 		patchErrorSSE(w, r, "date-form-error", "Tell me a bit about your custom date idea!")
 		return
 	}
@@ -178,16 +182,47 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	interests := cleanSlice(r.Form["interests"], 12, 60)
-	if extra := truncateClean(r.FormValue("custom_interest"), MaxInterestLen); extra != "" {
-		interests = append(interests, extra)
+	foodChoice := truncateClean(r.FormValue("food_choice"), 120)
+	if strings.EqualFold(foodChoice, "Pitch your own idea") {
+		if cf := truncateClean(r.FormValue("custom_food"), 120); cf != "" {
+			foodChoice = "Custom: " + cf
+		}
+	}
+	dessertChoice := truncateClean(r.FormValue("dessert_choice"), 120)
+	if strings.EqualFold(dessertChoice, "Pitch your own idea") {
+		if cd := truncateClean(r.FormValue("custom_dessert"), 120); cd != "" {
+			dessertChoice = "Custom: " + cd
+		}
+	}
+
+	interests := cleanSlice(r.Form["interests"], 20, 60)
+	for _, field := range []string{"other_interest_1", "other_interest_2", "other_interest_3"} {
+		if extra := truncateClean(r.FormValue(field), 60); extra != "" {
+			interests = append(interests, extra)
+		}
+	}
+	if legacyExtra := truncateClean(r.FormValue("custom_interest"), 60); legacyExtra != "" {
+		interests = append(interests, legacyExtra)
 	}
 	availability := cleanSlice(r.Form["availability"], 10, 60)
 	preferredDay := truncateClean(r.FormValue("preferred_day"), MaxPrefDayLen)
 
-	summaryLines := []string{"Date idea: " + h.Profile.CuratedDateTitle(dateChoice)}
+	tierLabel := "First Date (Out in SLC)"
+	if dateTier == "cozy_home" {
+		tierLabel = "Cozy At-Home Date (After We've Met)"
+	}
+	summaryLines := []string{
+		"Tier: " + tierLabel,
+		"Date idea: " + h.Profile.CuratedDateTitle(dateChoice),
+	}
 	if customIdea != "" {
 		summaryLines = append(summaryLines, "Pitch: "+customIdea)
+	}
+	if foodChoice != "" {
+		summaryLines = append(summaryLines, "Food / Brunch: "+foodChoice)
+	}
+	if dessertChoice != "" {
+		summaryLines = append(summaryLines, "Sweet Treat: "+dessertChoice)
 	}
 	if len(interests) > 0 {
 		summaryLines = append(summaryLines, "Interests: "+strings.Join(interests, ", "))
@@ -207,20 +242,23 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 
 	now := h.now().UTC()
 	thread := &store.Thread{
-		ID:           id,
-		Type:         store.ThreadDateRequest,
-		CreatedAt:    now,
-		UpdatedAt:    now,
-		SenderName:   senderName,
-		ReplyMethod:  method,
-		Phone:        phone,
-		Email:        email,
-		SocialURL:    socialURL,
-		Interests:    interests,
-		DateChoice:   dateChoice,
-		CustomIdea:   customIdea,
-		Availability: availability,
-		PreferredDay: preferredDay,
+		ID:            id,
+		Type:          store.ThreadDateRequest,
+		CreatedAt:     now,
+		UpdatedAt:     now,
+		SenderName:    senderName,
+		ReplyMethod:   method,
+		Phone:         phone,
+		Email:         email,
+		SocialURL:     socialURL,
+		Interests:     interests,
+		DateTier:      dateTier,
+		DateChoice:    dateChoice,
+		CustomIdea:    customIdea,
+		FoodChoice:    foodChoice,
+		DessertChoice: dessertChoice,
+		Availability:  availability,
+		PreferredDay:  preferredDay,
 		Messages: []store.Note{
 			{Author: "visitor", Body: strings.Join(summaryLines, "\n"), SentAt: now},
 		},

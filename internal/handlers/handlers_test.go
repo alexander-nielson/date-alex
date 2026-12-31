@@ -123,7 +123,7 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 		badForm := url.Values{
 			"form_ts":      {validTS},
 			"sender_name":  {"Elena"},
-			"date_choice":  {"coffee-stroll"},
+			"date_choice":  {"tea-grotto-tarot"},
 			"social_url":   {"http://insecure.example.com"},
 			"reply_method": {"sms"},
 			"phone":        {"(415) 555-0133"},
@@ -136,16 +136,22 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 			t.Fatalf("expected https:// validation error, got:\n%s", recBad.Body.String())
 		}
 
+		longInterest := strings.Repeat("x", 90)
 		goodForm := url.Values{
-			"form_ts":      {validTS},
-			"sender_name":  {"Elena"},
-			"date_choice":  {"custom"},
-			"custom_idea":  {"Midnight tea & tarot walk"},
-			"interests":    {"Coffee & Bookstores", "Art & Museums"},
-			"availability": {"Friday Night"},
-			"social_url":   {"https://instagram.com/elena"},
-			"reply_method": {"sms"},
-			"phone":        {"(415) 555-0133"},
+			"form_ts":          {validTS},
+			"sender_name":      {"Elena"},
+			"date_choice":      {"cozy-custom"},
+			"custom_idea":      {"Midnight tea & tarot walk"},
+			"food_choice":      {"Ethiopian (Mahider)"},
+			"dessert_choice":   {"Monkeywrench"},
+			"interests":        {"Witchcraft & Rituals", "Mysticism"},
+			"other_interest_1": {"Tarot deck collecting"},
+			"other_interest_2": {longInterest},
+			"other_interest_3": {"Pressed flowers"},
+			"availability":     {"Saturday Afternoon"},
+			"social_url":       {"https://instagram.com/elena"},
+			"reply_method":     {"sms"},
+			"phone":            {"(415) 555-0133"},
 		}
 		reqGood := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(goodForm.Encode()))
 		reqGood.Header.Set("Content-Type", "application/x-www-form-urlencoded")
@@ -164,9 +170,21 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 		if last.Phone != "+14155550133" {
 			t.Fatalf("normalized Phone = %q, want +14155550133", last.Phone)
 		}
+		if last.DateTier != "cozy_home" {
+			t.Fatalf("DateTier = %q, want cozy_home", last.DateTier)
+		}
+		if last.FoodChoice != "Ethiopian (Mahider)" || last.DessertChoice != "Monkeywrench" {
+			t.Fatalf("unexpected food/dessert: %q / %q", last.FoodChoice, last.DessertChoice)
+		}
 		stored, err := mem.Get(reqGood.Context(), last.ID)
 		if err != nil || stored.CustomIdea != "Midnight tea & tarot walk" {
 			t.Fatalf("unexpected stored thread: %+v err=%v", stored, err)
+		}
+		if len(stored.Interests) != 5 {
+			t.Fatalf("Interests len = %d, want 5 (%v)", len(stored.Interests), stored.Interests)
+		}
+		if len([]rune(stored.Interests[3])) != 60 {
+			t.Fatalf("other_interest_2 len = %d, want 60 char cap", len([]rune(stored.Interests[3])))
 		}
 	})
 

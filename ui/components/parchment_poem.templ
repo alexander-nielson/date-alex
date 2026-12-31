@@ -1,6 +1,6 @@
 package components
 
-templ ParchmentPoem(formTS string, turnstileSiteKey string) {
+templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string) {
 	<section id="parchment-poem" class="mx-auto max-w-5xl px-6 py-16">
 		<div class="mb-8 max-w-2xl">
 			<p class="text-xs font-semibold tracking-widest text-gold uppercase">Digital Grimoire &amp; Wax Seal</p>
@@ -93,6 +93,15 @@ templ ParchmentPoem(formTS string, turnstileSiteKey string) {
 						<label for="poem-body" class="block text-xs font-semibold tracking-widest text-gold uppercase">
 							Your Verse or Parchment Note
 						</label>
+						if len(icebreakers) > 0 {
+							<div class="flex flex-wrap gap-2 pb-1">
+								for _, spark := range icebreakers {
+									<span class="rounded-full border border-gold/25 bg-obsidian/60 px-3 py-1 text-[11px] italic text-ash">
+										{ spark }
+									</span>
+								}
+							</div>
+						}
 						<textarea
 							id="poem-body"
 							name="body"
