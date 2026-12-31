@@ -55,6 +55,7 @@ type Thread struct {
 	DessertChoice string   `firestore:"dessert_choice,omitempty"` // Optional sweet treat add-on
 	Availability  []string `firestore:"availability,omitempty"`
 	PreferredDay  string   `firestore:"preferred_day,omitempty"`
+	ExtraContext  string   `firestore:"extra_context,omitempty"`
 
 	// Conversation History (Initial poem/note + Secret Scroll replies)
 	Messages []Note `firestore:"messages"`

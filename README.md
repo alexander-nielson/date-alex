@@ -1,6 +1,6 @@
 # datealex.love
 
-Personal, offline-first dating profile and interactive invitation web app built for **Alex Nielson** (`https://datealex.love`). No tracking pixels, no algorithmic feeds, no social logins, and no search-engine/AI indexing - just a fast, mobile-first hypermedia site with a *Velvet Grimoire & Burnished Copper* theme, a curated Salt Lake City date builder, wax-sealed love poems/notes, and private real-time two-way **Secret Scroll** threads.
+Personal dating profile and interactive invitation web app built for **Alex Nielson** (`https://datealex.love`). No algorithmic feeds, no social logins, and no search-engine/AI indexing - just a fast, mobile-first hypermedia site with a *Velvet Grimoire & Burnished Copper* theme, a curated Salt Lake City date builder, wax-sealed love poems/notes, and private real-time two-way **Secret Scroll** threads.
 
 ---
 
@@ -123,7 +123,7 @@ Implemented as a non-blocking async dispatcher (`internal/notify`) so external A
   - **In-memory IP token-bucket rate limiters** (`golang.org/x/time v0.16.0`): strict burst limiter for new submissions (`/submit/*`) and separate chat limiter (burst 10, refill 1/30s) for `/scroll/{token}/reply` and `/upgrade`.
   - **Persistent Firestore daily quotas**: `IP_DAILY_LIMIT=2` (hashed daily IP key) and `GLOBAL_DAILY_LIMIT=25` total new submissions per day.
 - **HTTP Hardening (`internal/middleware/security.go`):**
-  - Strict `Content-Security-Policy` (`default-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, allowlisted Turnstile, Google Fonts, `media.datealex.love`, and `https://storage.googleapis.com/alex-love-prod-datealex-media/`).
+  - Strict `Content-Security-Policy` (`default-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, allowlisted Turnstile, Cloudflare Web Analytics (`static.cloudflareinsights.com` / `cloudflareinsights.com`), Google Fonts, `media.datealex.love`, and `https://storage.googleapis.com/alex-love-prod-datealex-media/`).
   - `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
   - 64 KB maximum request body cap (`http.MaxBytesReader`).
 - **Search Engine & AI Crawler Blocking:**

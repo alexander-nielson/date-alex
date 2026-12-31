@@ -137,6 +137,16 @@ func newServerHandler(
 	mux.HandleFunc("GET /robots.txt", handlers.RobotsTxt)
 	mux.HandleFunc("GET /llms.txt", handlers.AIAgentsTxt)
 	mux.HandleFunc("GET /ai.txt", handlers.AIAgentsTxt)
+	mux.HandleFunc("GET /favicon.ico", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "image/x-icon")
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		_, _ = w.Write(staticassets.FaviconICO())
+	})
+	mux.HandleFunc("GET /apple-touch-icon.png", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "image/png")
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		_, _ = w.Write(staticassets.AppleTouchIconPNG())
+	})
 	mux.HandleFunc("GET /", home.ServeHome)
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.FS(staticassets.DistFS()))))
 

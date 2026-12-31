@@ -20,6 +20,11 @@ func TestLoadEmbeddedProfile(t *testing.T) {
 	if len(p.Gallery) < 4 {
 		t.Fatal("expected gallery placeholder items")
 	}
+	for _, g := range p.Gallery {
+		if g.ArcanaNumber == "" || g.ArcanaName == "" {
+			t.Errorf("gallery item %q missing ArcanaNumber or ArcanaName", g.Title)
+		}
+	}
 	if p.Epigraph.Quote == "" || p.Epigraph.Author == "" {
 		t.Fatal("expected epigraph quote and author")
 	}

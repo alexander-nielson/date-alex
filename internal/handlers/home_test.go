@@ -58,6 +58,14 @@ func TestHomeAndHealthz(t *testing.T) {
 	if !strings.Contains(body, "/static/styles.css?v=") || !strings.Contains(body, "/static/main.js?v=") {
 		t.Error("GET / should reference cache-busted asset URLs")
 	}
+	for _, want := range []string{`/static/favicon.svg?v=`, `/favicon.ico`, `/apple-touch-icon.png`} {
+		if !strings.Contains(raw, want) {
+			t.Errorf("GET / missing favicon link %q", want)
+		}
+	}
+	if strings.Contains(raw, "onerror=") {
+		t.Error("GET / should not contain inline onerror event handlers (CSP)")
+	}
 	if profile.Gallery[0].Title != "A Quick Hello" {
 		t.Errorf("gallery[0] = %q, want A Quick Hello", profile.Gallery[0].Title)
 	}
@@ -70,6 +78,11 @@ func TestHomeAndHealthz(t *testing.T) {
 	if strings.Index(body, profile.Epigraph.Author) >= strings.Index(body, "A Few Things You Should Know") {
 		t.Error("GET / should render epigraph before Positive Qualities section")
 	}
+	for _, want := range []string{"THE FOOL", "THE MAGICIAN", "XVIII", "THE MOON", "THE STAR"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("GET / missing Major Arcana tarot label %q", want)
+		}
+	}
 	if !strings.Contains(raw, `<meta name="robots" content="noindex, nofollow"`) || !strings.Contains(raw, `<meta name="robots" content="noai, noimageai"`) {
 		t.Error("GET / missing noindex/noai robots meta tags")
 	}
@@ -79,6 +92,7 @@ func TestHomeAndHealthz(t *testing.T) {
 		`<meta name="format-detection" content="telephone=no"`,
 		`aria-label="Quick navigation"`,
 		`inputmode="tel"`,
+		`name="extra_context"`,
 	} {
 		if !strings.Contains(raw, want) {
 			t.Errorf("GET / missing mobile enhancement %q", want)

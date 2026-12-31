@@ -47,9 +47,9 @@ templ Hero(h content.HeroSection, vitals []content.VitalPill) {
 								<img
 									src={ h.PortraitURL }
 									alt="Portrait of Alex Nielson"
+									data-portrait-img="true"
 									class="h-full w-full object-cover"
 									loading="eager"
-									onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
 								/>
 								<div class="hidden h-full w-full flex-col items-center justify-center p-8 text-center">
 									@heroPortraitPlaceholder(h.PortraitCaption)
@@ -62,7 +62,11 @@ templ Hero(h content.HeroSection, vitals []content.VitalPill) {
 						</div>
 						<div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-ash">
 							if h.IntroVideoURL != "" {
-								<span>A quick hello in person</span>
+								if h.PortraitCaption != "" {
+									<span>{ h.PortraitCaption }</span>
+								} else {
+									<span>A quick hello</span>
+								}
 								<a
 									href="#intro-video"
 									class="font-semibold text-copper hover:text-gold transition-colors"

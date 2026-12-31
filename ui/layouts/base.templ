@@ -19,6 +19,9 @@ templ Base(meta PageMeta) {
 			<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 			<meta name="theme-color" content="#0d0b11"/>
 			<meta name="format-detection" content="telephone=no"/>
+			<link rel="icon" type="image/svg+xml" href={ staticassets.FaviconSVGURL() }/>
+			<link rel="icon" href="/favicon.ico" sizes="32x32"/>
+			<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 			<title>{ meta.Title }</title>
 			<meta name="description" content={ meta.Description }/>
 			if meta.NoIndex {
@@ -85,8 +88,8 @@ templ Base(meta PageMeta) {
 			</main>
 			<footer class="mt-20 border-t border-gold/20 bg-grimoire/70 pt-10 pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
 				<div class="mx-auto max-w-5xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-sm text-ash">
-					<p class="font-editorial text-lg italic text-moonbone">Crafted offline-first by Alex Nielson</p>
-					<p class="text-xs">No tracking pixels, no algorithmic feeds - just real conversation.</p>
+					<p class="font-editorial text-lg italic text-moonbone">Crafted by Alex Nielson</p>
+					<p class="text-xs">No algorithmic feeds - just real conversation.</p>
 				</div>
 			</footer>
 		</body>

@@ -450,6 +450,21 @@ templ DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) {
 					/>
 				</div>
 
+				<!-- Optional Additional Context -->
+				<div class="space-y-2">
+					<label for="date-extra-context" class="block text-xs font-semibold tracking-widest text-gold uppercase">
+						Anything Else You'd Like Me to Know? (Optional)
+					</label>
+					<textarea
+						id="date-extra-context"
+						name="extra_context"
+						rows="3"
+						maxlength="600"
+						placeholder="Dietary preferences, accessibility or sensory notes, cat allergies, or any extra context..."
+						class="w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-base sm:text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+					></textarea>
+				</div>
+
 				<!-- 3-Pill Reply Selector -->
 				@ReplySelector("dateReplyMethod", "sms")
 

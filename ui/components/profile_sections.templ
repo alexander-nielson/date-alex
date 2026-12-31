@@ -49,22 +49,35 @@ templ ProfileSections(p *content.Profile) {
 						<h2 class="mt-2 font-editorial text-3xl sm:text-4xl font-semibold text-moonbone">From the Study &amp; the Mountains</h2>
 					</div>
 				</div>
-				<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+				<div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
 					for _, item := range p.Gallery {
 						<figure
 							if item.Kind == "video" {
 								id="intro-video"
-								class="tarot-card group rounded-2xl p-2.5 transition-colors hover:border-gold/45 scroll-mt-28"
+								class="tarot-arcana-card group flex flex-col w-full max-w-sm mx-auto sm:max-w-none rounded-[20px] p-3.5 sm:p-4 scroll-mt-28"
 							} else {
-								class="tarot-card group rounded-2xl p-2.5 transition-colors hover:border-gold/45"
+								class="tarot-arcana-card group flex flex-col w-full max-w-sm mx-auto sm:max-w-none rounded-[20px] p-3.5 sm:p-4"
 							}
 						>
-							<div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-gold/20 bg-obsidian/90 flex flex-col items-center justify-center">
-								<div class="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t border-l border-gold/40"></div>
-								<div class="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t border-r border-gold/40"></div>
-								<div class="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b border-l border-gold/40"></div>
-								<div class="pointer-events-none absolute bottom-2.5 right-2.5 h-3.5 w-3.5 border-b border-r border-gold/40"></div>
+							@TarotCardCorners()
 
+							<!-- Top Major Arcana Roman Numeral Header -->
+							<div class="relative z-10 flex items-center justify-center gap-2.5 pt-1 pb-2.5">
+								<span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold/50"></span>
+								<span class="text-[9px] text-copper/80" aria-hidden="true">✦</span>
+								<span class="font-arcane text-sm font-semibold tracking-[0.28em] text-gold">
+									if item.ArcanaNumber != "" {
+										{ item.ArcanaNumber }
+									} else {
+										0
+									}
+								</span>
+								<span class="text-[9px] text-copper/80" aria-hidden="true">✦</span>
+								<span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold/50"></span>
+							</div>
+
+							<!-- Recessed Art Plate -->
+							<div class="relative z-10 aspect-[4/5] w-full overflow-hidden rounded-lg border border-gold/35 bg-obsidian shadow-[inset_0_0_0_1px_rgba(0,0,0,0.85)] flex flex-col items-center justify-center">
 								if item.URL != "" && item.Kind == "video" {
 									if item.PosterURL != "" {
 										<video
@@ -74,7 +87,7 @@ templ ProfileSections(p *content.Profile) {
 											controlslist="nodownload"
 											preload="metadata"
 											playsinline
-											class="h-full w-full object-cover"
+											class="relative z-10 h-full w-full object-cover"
 										></video>
 									} else {
 										<video
@@ -83,7 +96,7 @@ templ ProfileSections(p *content.Profile) {
 											controlslist="nodownload"
 											preload="metadata"
 											playsinline
-											class="h-full w-full object-cover"
+											class="relative z-10 h-full w-full object-cover"
 										></video>
 									}
 								} else if item.URL != "" {
@@ -91,8 +104,9 @@ templ ProfileSections(p *content.Profile) {
 										src={ item.URL }
 										alt={ item.Title }
 										loading="lazy"
-										class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+										class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
 									/>
+									<div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-gold/15"></div>
 								} else {
 									<div class="flex h-full w-full flex-col items-center justify-center px-6 text-center bg-[radial-gradient(circle_at_50%_38%,rgba(201,162,86,0.10),transparent_68%)]">
 										if item.Kind == "video" {
@@ -114,9 +128,16 @@ templ ProfileSections(p *content.Profile) {
 									</div>
 								}
 							</div>
-							<figcaption class="px-2 pt-3 pb-1 space-y-1">
-								<p class="font-editorial text-lg font-semibold text-moonbone">{ item.Title }</p>
-								<p class="text-xs leading-relaxed text-ash">{ item.Caption }</p>
+
+							<!-- Classic Major Arcana Bottom Nameplate & Lore Caption -->
+							<figcaption class="relative z-10 flex flex-1 flex-col pt-3 pb-1 text-center">
+								if item.ArcanaName != "" {
+									<div class="tarot-nameplate mx-1 mb-2.5 rounded-sm px-2 py-1.5">
+										<p class="font-arcane text-[11px] font-semibold tracking-[0.24em] text-gold uppercase">{ item.ArcanaName }</p>
+									</div>
+								}
+								<p class="font-editorial text-xl font-semibold leading-tight text-moonbone">{ item.Title }</p>
+								<p class="mt-1 px-1 text-xs leading-relaxed text-ash">{ item.Caption }</p>
 							</figcaption>
 						</figure>
 					}

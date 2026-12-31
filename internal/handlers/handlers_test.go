@@ -312,18 +312,26 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 
 		// Dinner date accepts specific restaurant under genre
 		goodDinner := url.Values{
-			"form_ts":      {validTS},
-			"sender_name":  {"Nova"},
-			"date_choice":  {"dinner-date"},
-			"food_choice":  {"Thai - Chanon Thai"},
-			"reply_method": {"scroll"},
+			"form_ts":       {validTS},
+			"sender_name":   {"Nova"},
+			"date_choice":   {"dinner-date"},
+			"food_choice":   {"Thai - Chanon Thai"},
+			"extra_context": {"Vegetarian, and mildly allergic to walnuts."},
+			"reply_method":  {"scroll"},
 		}
 		reqGoodDinner := httptest.NewRequest(http.MethodPost, "/submit/date", strings.NewReader(goodDinner.Encode()))
 		reqGoodDinner.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 		recGoodDinner := httptest.NewRecorder()
 		sub.HandleDate(recGoodDinner, reqGoodDinner)
-		if got := spy.created[len(spy.created)-1].FoodChoice; got != "Thai - Chanon Thai" {
+		lastGoodDinner := spy.created[len(spy.created)-1]
+		if got := lastGoodDinner.FoodChoice; got != "Thai - Chanon Thai" {
 			t.Fatalf("FoodChoice = %q, want Thai - Chanon Thai", got)
+		}
+		if lastGoodDinner.ExtraContext != "Vegetarian, and mildly allergic to walnuts." {
+			t.Fatalf("ExtraContext = %q, want saved value", lastGoodDinner.ExtraContext)
+		}
+		if len(lastGoodDinner.Messages) == 0 || !strings.Contains(lastGoodDinner.Messages[0].Body, "Additional context: Vegetarian, and mildly allergic to walnuts.") {
+			t.Fatalf("initial message missing extra_context summary: %+v", lastGoodDinner.Messages)
 		}
 
 		// Dinner date accepts Pitch your own idea + custom_food

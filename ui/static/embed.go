@@ -11,9 +11,10 @@ import (
 var embeddedDist embed.FS
 
 var (
-	stylesURL   = assetURL("styles.css")
-	mainJSURL   = assetURL("main.js")
-	datastarURL = assetURL("datastar.js")
+	stylesURL     = assetURL("styles.css")
+	mainJSURL     = assetURL("main.js")
+	datastarURL   = assetURL("datastar.js")
+	faviconSVGURL = assetURL("favicon.svg")
 )
 
 func assetURL(name string) string {
@@ -33,6 +34,27 @@ func MainJSURL() string { return mainJSURL }
 
 // DatastarURL returns the cache-busted URL for the vendored Datastar runtime.
 func DatastarURL() string { return datastarURL }
+
+// FaviconSVGURL returns the cache-busted URL for the Blood Moon & Raven SVG favicon.
+func FaviconSVGURL() string { return faviconSVGURL }
+
+// FaviconICO returns the embedded multi-size favicon.ico bytes.
+func FaviconICO() []byte {
+	data, err := embeddedDist.ReadFile("dist/favicon.ico")
+	if err != nil {
+		return nil
+	}
+	return data
+}
+
+// AppleTouchIconPNG returns the embedded 180x180 apple-touch-icon.png bytes.
+func AppleTouchIconPNG() []byte {
+	data, err := embeddedDist.ReadFile("dist/apple-touch-icon.png")
+	if err != nil {
+		return nil
+	}
+	return data
+}
 
 // DistFS returns the compiled static asset filesystem rooted at dist/.
 func DistFS() fs.FS {

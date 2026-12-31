@@ -272,6 +272,7 @@ func TestVisitorDateReceipt_AllowlistOnly_AntiSpamRelay(t *testing.T) {
 		Interests:     []string{"Buddhism", evilText},
 		Availability:  []string{"Friday Evening (6–9 PM)"},
 		PreferredDay:  evilText,
+		ExtraContext:  evilText,
 		Messages:      []store.Note{{Author: "visitor", Body: evilText, SentAt: time.Now().UTC()}},
 	})
 
@@ -300,6 +301,7 @@ func TestVisitorDateReceipt_AllowlistOnly_AntiSpamRelay(t *testing.T) {
 				"Meet Fresh (Boba)",
 				"Buddhism",
 				"Friday Evening (6–9 PM)",
+				"Additional Context",
 				"Saved with your invitation",
 			} {
 				if !strings.Contains(em.Payload.HTML, want) || !strings.Contains(em.Payload.Text, want) {

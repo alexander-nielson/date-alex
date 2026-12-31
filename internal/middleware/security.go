@@ -5,13 +5,13 @@ import "net/http"
 const maxRequestBodyBytes int64 = 64 * 1024 // 64 KB
 
 const cspHeader = "default-src 'self'; " +
-	"script-src 'self' 'unsafe-eval' https://challenges.cloudflare.com; " +
+	"script-src 'self' 'unsafe-eval' https://challenges.cloudflare.com https://static.cloudflareinsights.com; " +
 	"frame-src https://challenges.cloudflare.com; " +
 	"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
 	"font-src 'self' https://fonts.gstatic.com; " +
 	"img-src 'self' data: https://media.datealex.love https://storage.googleapis.com/alex-love-prod-datealex-media/; " +
 	"media-src 'self' https://media.datealex.love https://storage.googleapis.com/alex-love-prod-datealex-media/; " +
-	"connect-src 'self' https://challenges.cloudflare.com; " +
+	"connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com; " +
 	"object-src 'none'; " +
 	"base-uri 'self'; " +
 	"frame-ancestors 'none'"

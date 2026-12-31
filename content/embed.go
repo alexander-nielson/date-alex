@@ -61,6 +61,8 @@ type GalleryItem struct {
 	URL              string `yaml:"url"`
 	PosterURL        string `yaml:"poster_url,omitempty"`
 	Kind             string `yaml:"kind"` // "image" | "video"
+	ArcanaNumber     string `yaml:"arcana_number,omitempty"`
+	ArcanaName       string `yaml:"arcana_name,omitempty"`
 	PlaceholderGlyph string `yaml:"placeholder_glyph"`
 }
 

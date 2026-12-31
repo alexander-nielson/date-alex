@@ -94,6 +94,11 @@ templ ScrollPage(
 							<span class="text-moonbone font-medium">Availability:</span> { strings.Join(thread.Availability, ", ") }
 						</p>
 					}
+					if thread.ExtraContext != "" {
+						<p class="text-xs leading-relaxed text-ash whitespace-pre-wrap break-words">
+							<span class="text-moonbone font-medium">Additional Context:</span> { thread.ExtraContext }
+						</p>
+					}
 				</div>
 			}
 
