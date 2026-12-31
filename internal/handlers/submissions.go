@@ -98,8 +98,14 @@ func (h *SubmissionHandler) HandlePoem(w http.ResponseWriter, r *http.Request) {
 	}
 
 	senderName := ""
+	socialURL := ""
 	if strings.ToLower(strings.TrimSpace(r.FormValue("anonymous"))) != "true" {
 		senderName = truncateClean(r.FormValue("sender_name"), MaxNameLen)
+		socialURL, err = ValidateSocialURL(r.FormValue("social_url"))
+		if err != nil {
+			patchErrorSSE(w, r, "poem-form-error", err.Error())
+			return
+		}
 	}
 
 	id, err := store.NewThreadID()
@@ -118,6 +124,7 @@ func (h *SubmissionHandler) HandlePoem(w http.ResponseWriter, r *http.Request) {
 		ReplyMethod: method,
 		Phone:       phone,
 		Email:       email,
+		SocialURL:   socialURL,
 		Messages: []store.Note{
 			{Author: "visitor", Body: body, SentAt: now},
 		},

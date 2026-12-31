@@ -65,6 +65,7 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 			"form_ts":      {validTS},
 			"anonymous":    {"true"},
 			"sender_name":  {"ShouldBeCleared"},
+			"social_url":   {"https://instagram.com/should-be-cleared"},
 			"body":         {"Midnight candles on obsidian stone."},
 			"reply_method": {"scroll"},
 		}
@@ -86,8 +87,44 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 		if strings.Contains(sseBody, "+15550199999") {
 			t.Fatal("leaked ALEX_PHONE_NUMBER in SSE response")
 		}
-		if len(spy.created) != 1 || spy.created[0].SenderName != "" {
-			t.Fatalf("expected anonymous poem thread without sender_name, got %+v", spy.created)
+		if len(spy.created) != 1 || spy.created[0].SenderName != "" || spy.created[0].SocialURL != "" {
+			t.Fatalf("expected anonymous poem thread without sender_name or social_url, got %+v", spy.created)
+		}
+
+		// Signed poem/note rejects invalid social_url and saves valid https:// social_url
+		badPoemForm := url.Values{
+			"form_ts":      {validTS},
+			"anonymous":    {"false"},
+			"sender_name":  {"Sora"},
+			"social_url":   {"http://insecure.example.com"},
+			"body":         {"A quick note with an insecure link."},
+			"reply_method": {"scroll"},
+		}
+		reqBadPoem := httptest.NewRequest(http.MethodPost, "/submit/poem", strings.NewReader(badPoemForm.Encode()))
+		reqBadPoem.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recBadPoem := httptest.NewRecorder()
+		sub.HandlePoem(recBadPoem, reqBadPoem)
+		if !strings.Contains(recBadPoem.Body.String(), "https://") {
+			t.Fatalf("expected https:// validation error for poem social_url, got:\n%s", recBadPoem.Body.String())
+		}
+
+		signedPoemForm := url.Values{
+			"form_ts":      {validTS},
+			"anonymous":    {"false"},
+			"sender_name":  {"Sora"},
+			"social_url":   {"https://instagram.com/sora"},
+			"body":         {"A quick note and a little poem."},
+			"reply_method": {"scroll"},
+		}
+		reqSignedPoem := httptest.NewRequest(http.MethodPost, "/submit/poem", strings.NewReader(signedPoemForm.Encode()))
+		reqSignedPoem.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		recSignedPoem := httptest.NewRecorder()
+		sub.HandlePoem(recSignedPoem, reqSignedPoem)
+		if recSignedPoem.Code != http.StatusOK || !strings.Contains(recSignedPoem.Body.String(), `"poemState":"sealed"`) {
+			t.Fatalf("expected signed poem scroll submission to seal, got status=%d body=%s", recSignedPoem.Code, recSignedPoem.Body.String())
+		}
+		if got := spy.created[len(spy.created)-1].SocialURL; got != "https://instagram.com/sora" {
+			t.Fatalf("signed poem SocialURL = %q, want https://instagram.com/sora", got)
 		}
 
 		// Extract token and verify GET /scroll/{token}

@@ -44,11 +44,16 @@ func TestHomeAndHealthz(t *testing.T) {
 		profile.FirstDates[0].Title,
 		profile.CozyHomeDates[0].Title,
 		profile.CurrentlyInto.Icebreakers[0],
+		"Send a Note or Leave a Love Poem",
+		"Bonus points if you send me a lock of your hair.",
 		"Press Wax Seal & Dispatch Raven",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("GET / response missing %q", want)
 		}
+	}
+	if strings.Contains(body, `id="quick-message"`) {
+		t.Error("GET / should not render duplicate quick-message section")
 	}
 
 	// Unknown path should 404

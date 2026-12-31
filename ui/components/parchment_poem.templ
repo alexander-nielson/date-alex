@@ -3,10 +3,10 @@ package components
 templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string) {
 	<section id="parchment-poem" class="mx-auto max-w-5xl px-6 py-16">
 		<div class="mb-8 max-w-2xl">
-			<p class="text-xs font-semibold tracking-widest text-gold uppercase">Digital Grimoire &amp; Wax Seal</p>
-			<h2 class="mt-2 font-editorial text-4xl font-semibold text-moonbone">Leave a Love Poem on Smoked Vellum</h2>
+			<p class="text-xs font-semibold tracking-widest text-gold uppercase">Direct Note &amp; Wax Seal</p>
+			<h2 class="mt-2 font-editorial text-4xl font-semibold text-moonbone">Send a Note or Leave a Love Poem</h2>
 			<p class="mt-2 text-sm leading-relaxed text-ash">
-				Write a verse, a riddle, or an honest confession. Press the blood-moon wax seal and my raven will carry it straight to me.
+				Not ready to pick a date yet? Send a quick message, ask me anything, or write a love poem, riddle, or honest confession. Press the blood-moon wax seal and my raven will carry it straight to me. Bonus points if you send me a lock of your hair.
 			</p>
 		</div>
 
@@ -75,23 +75,38 @@ templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string
 						<span class="font-editorial text-sm italic text-ash">Up to 4,000 characters</span>
 					</div>
 
-					<div data-show="!$poemAnonymous" class="space-y-2">
-						<label for="poem-sender-name" class="block text-xs font-semibold tracking-widest text-gold uppercase">
-							Your Name or Alias
-						</label>
-						<input
-							id="poem-sender-name"
-							type="text"
-							name="sender_name"
-							maxlength="80"
-							placeholder="Signed, ..."
-							class="w-full rounded-xl border border-gold/30 bg-obsidian/70 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
-						/>
+					<div data-show="!$poemAnonymous" class="grid gap-5 sm:grid-cols-2">
+						<div class="space-y-2">
+							<label for="poem-sender-name" class="block text-xs font-semibold tracking-widest text-gold uppercase">
+								Your Name or Alias
+							</label>
+							<input
+								id="poem-sender-name"
+								type="text"
+								name="sender_name"
+								maxlength="80"
+								placeholder="Signed, ..."
+								class="w-full rounded-xl border border-gold/30 bg-obsidian/70 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+							/>
+						</div>
+						<div class="space-y-2">
+							<label for="poem-social-url" class="block text-xs font-semibold tracking-widest text-gold uppercase">
+								Optional: Public IG, LinkedIn, or photo link so I can put a face to the name
+							</label>
+							<input
+								id="poem-social-url"
+								type="url"
+								name="social_url"
+								maxlength="250"
+								placeholder="https://..."
+								class="w-full rounded-xl border border-gold/30 bg-obsidian/70 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+							/>
+						</div>
 					</div>
 
 					<div class="space-y-2">
 						<label for="poem-body" class="block text-xs font-semibold tracking-widest text-gold uppercase">
-							Your Verse or Parchment Note
+							Your Note, Question, or Love Poem
 						</label>
 						if len(icebreakers) > 0 {
 							<div class="flex flex-wrap gap-2 pb-1">
@@ -105,10 +120,10 @@ templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string
 						<textarea
 							id="poem-body"
 							name="body"
-							rows="7"
+							rows="6"
 							maxlength="4000"
 							required
-							placeholder="Moonlight over midnight ink..."
+							placeholder="Say whatever's on your mind—a quick hello, a question, a confession, or a love poem in midnight ink..."
 							class="font-editorial w-full rounded-2xl border border-gold/30 bg-obsidian/65 px-5 py-4 text-xl leading-relaxed text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none"
 						></textarea>
 					</div>
