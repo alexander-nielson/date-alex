@@ -64,6 +64,9 @@ func TestHomeAndHealthz(t *testing.T) {
 	if !strings.Contains(raw, profile.Hero.IntroVideoURL) || !strings.Contains(raw, "poster=") {
 		t.Error("GET / should render intro video URL and poster thumbnail")
 	}
+	if strings.Index(body, profile.Epigraph.Author) >= strings.Index(body, "A Few Things You Should Know") {
+		t.Error("GET / should render epigraph before Positive Qualities section")
+	}
 	if !strings.Contains(raw, `<meta name="robots" content="noindex, nofollow"`) || !strings.Contains(raw, `<meta name="robots" content="noai, noimageai"`) {
 		t.Error("GET / missing noindex/noai robots meta tags")
 	}

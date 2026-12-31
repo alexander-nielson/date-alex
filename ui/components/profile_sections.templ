@@ -4,6 +4,26 @@ import "github.com/alexander-nielson/date-alex/content"
 
 templ ProfileSections(p *content.Profile) {
 	<section id="about" class="mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-16 space-y-14 sm:space-y-20 scroll-mt-28">
+		<!-- Epigraph Pull-Quote Divider -->
+		if p.Epigraph.Quote != "" {
+			<figure class="mx-auto max-w-3xl text-center py-4 sm:py-6 space-y-4">
+				<div class="mx-auto flex items-center justify-center gap-4 text-gold/50">
+					<span class="h-px w-16 bg-gold/30"></span>
+					<span class="text-xs tracking-widest">✦</span>
+					<span class="h-px w-16 bg-gold/30"></span>
+				</div>
+				<blockquote class="px-2 font-editorial text-xl sm:text-3xl italic leading-relaxed text-moonbone">
+					“{ p.Epigraph.Quote }”
+				</blockquote>
+				<figcaption class="font-arcane text-xs tracking-[0.18em] text-gold uppercase">
+					{ p.Epigraph.Author }
+					if p.Epigraph.Source != "" {
+						<span class="text-ash"> · { p.Epigraph.Source }</span>
+					}
+				</figcaption>
+			</figure>
+		}
+
 		<!-- Positive Qualities (4 Cards) -->
 		<div class="space-y-8">
 			<div class="max-w-2xl">
@@ -102,26 +122,6 @@ templ ProfileSections(p *content.Profile) {
 					}
 				</div>
 			</div>
-		}
-
-		<!-- Epigraph Pull-Quote Divider -->
-		if p.Epigraph.Quote != "" {
-			<figure class="mx-auto max-w-3xl text-center py-6 space-y-4">
-				<div class="mx-auto flex items-center justify-center gap-4 text-gold/50">
-					<span class="h-px w-16 bg-gold/30"></span>
-					<span class="text-xs tracking-widest">✦</span>
-					<span class="h-px w-16 bg-gold/30"></span>
-				</div>
-				<blockquote class="px-2 font-editorial text-xl sm:text-3xl italic leading-relaxed text-moonbone">
-					“{ p.Epigraph.Quote }”
-				</blockquote>
-				<figcaption class="font-arcane text-xs tracking-[0.18em] text-gold uppercase">
-					{ p.Epigraph.Author }
-					if p.Epigraph.Source != "" {
-						<span class="text-ash"> · { p.Epigraph.Source }</span>
-					}
-				</figcaption>
-			</figure>
 		}
 
 		<!-- Life Philosophy & Pillars (Charred Grimoire Card) -->
