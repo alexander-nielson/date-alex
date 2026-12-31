@@ -116,6 +116,12 @@
   transition: opacity 500ms ease;
 }
 
+#raven-stage[data-poem-revealed="true"] .poem-reveal-pending {
+  opacity: 1;
+  max-height: none;
+  overflow: visible;
+}
+
 @keyframes fold-scroll {
   0% {
     transform: scale(1) rotateX(0deg);

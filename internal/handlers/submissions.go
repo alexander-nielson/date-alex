@@ -139,8 +139,8 @@ func (h *SubmissionHandler) HandlePoem(w http.ResponseWriter, r *http.Request) {
 
 	sse := datastar.NewSSE(w, r)
 	_ = sse.PatchElementTempl(components.FormErrorBanner("poem-form-error", ""))
-	_ = sse.MarshalAndPatchSignals(map[string]any{"poemState": "sealed"})
 	_ = sse.PatchElementTempl(components.SubmissionConfirmation("poem-confirmation-slot", string(thread.Type), string(method), scrollURL, true))
+	_ = sse.MarshalAndPatchSignals(map[string]any{"poemState": "sealed"})
 }
 
 // HandleDate handles POST /submit/date.

@@ -39,7 +39,7 @@ func QuickMessage(formTS string, turnstileSiteKey string, icebreakers []string) 
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "\"><div class=\"absolute -left-[9999px] h-0 w-0 overflow-hidden\" aria-hidden=\"true\"><label>Website URL</label> <input type=\"text\" name=\"website_url\" tabindex=\"-1\" autocomplete=\"off\"></div><div class=\"max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-sage uppercase\">Direct Note</p><h2 class=\"mt-1 font-editorial text-3xl font-semibold text-moonbone\">Just Want to Say Hi?</h2><p class=\"mt-1 text-sm text-ash\">Not ready to pick a date yet? Send a quick message or ask me anything.</p></div><div class=\"grid gap-5 sm:grid-cols-2\"><div class=\"space-y-2\"><label for=\"msg-sender-name\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Your Name (Optional for Scroll)</label> <input id=\"msg-sender-name\" type=\"text\" name=\"sender_name\" maxlength=\"80\" placeholder=\"Your name\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div><div class=\"space-y-2\"><label for=\"msg-social-url\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Optional: Public IG, LinkedIn, or photo link so I can put a face to the name</label> <input id=\"msg-social-url\" type=\"url\" name=\"social_url\" maxlength=\"250\" placeholder=\"https://...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div></div><div class=\"space-y-2\"><label for=\"msg-body\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Message</label> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "\"><div class=\"absolute -left-[9999px] h-0 w-0 overflow-hidden\" aria-hidden=\"true\"><label>Website URL</label> <input type=\"text\" name=\"website_url\" tabindex=\"-1\" autocomplete=\"off\"></div><div class=\"max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-sage uppercase\">Direct Note</p><h2 class=\"mt-1 font-editorial text-3xl font-semibold text-moonbone\">Just Want to Say Hi?</h2><p class=\"mt-1 text-sm leading-relaxed text-ash\">Not ready to pick a date yet? Send a quick message, ask me anything, or write me a love poem (or seal one on <a href=\"#parchment-poem\" class=\"text-gold underline decoration-gold/40 hover:text-copper\">smoked vellum above</a>). Bonus points if you send me a lock of your hair.</p></div><div class=\"grid gap-5 sm:grid-cols-2\"><div class=\"space-y-2\"><label for=\"msg-sender-name\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Your Name (Optional for Scroll)</label> <input id=\"msg-sender-name\" type=\"text\" name=\"sender_name\" maxlength=\"80\" placeholder=\"Your name\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div><div class=\"space-y-2\"><label for=\"msg-social-url\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Optional: Public IG, LinkedIn, or photo link so I can put a face to the name</label> <input id=\"msg-social-url\" type=\"url\" name=\"social_url\" maxlength=\"250\" placeholder=\"https://...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div></div><div class=\"space-y-2\"><label for=\"msg-body\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Message</label> ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -56,7 +56,7 @@ func QuickMessage(formTS string, turnstileSiteKey string, icebreakers []string) 
 				var templ_7745c5c3_Var3 string
 				templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(spark)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/quick_message.templ`, Line: 60, Col: 16}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/quick_message.templ`, Line: 62, Col: 16}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 				if templ_7745c5c3_Err != nil {
@@ -72,7 +72,7 @@ func QuickMessage(formTS string, turnstileSiteKey string, icebreakers []string) 
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<textarea id=\"msg-body\" name=\"body\" rows=\"4\" maxlength=\"4000\" required placeholder=\"Say whatever's on your mind...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm leading-relaxed text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></textarea></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<textarea id=\"msg-body\" name=\"body\" rows=\"4\" maxlength=\"4000\" required placeholder=\"Say whatever's on your mind—a question, a confession, or a love poem...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm leading-relaxed text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></textarea></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -88,7 +88,7 @@ func QuickMessage(formTS string, turnstileSiteKey string, icebreakers []string) 
 			var templ_7745c5c3_Var4 string
 			templ_7745c5c3_Var4, templ_7745c5c3_Err = templruntime.NewAttributeExpression(turnstileSiteKey).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/quick_message.templ`, Line: 79, Col: 62}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/quick_message.templ`, Line: 81, Col: 62}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
 			if templ_7745c5c3_Err != nil {

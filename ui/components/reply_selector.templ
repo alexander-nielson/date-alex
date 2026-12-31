@@ -12,6 +12,7 @@ templ ReplySelector(signalName string, defaultMethod string) {
 		<input
 			type="hidden"
 			name="reply_method"
+			value={ defaultMethod }
 			data-attr:value={ "$" + signalName }
 		/>
 		<div class="space-y-1.5">
@@ -85,7 +86,7 @@ templ ReplySelector(signalName string, defaultMethod string) {
 		<!-- Secret Scroll microcopy (zero required contact fields) -->
 		<div data-show={ fmt.Sprintf("$%s === 'scroll'", signalName) } class="rounded-xl border border-gold/20 bg-obsidian/55 p-4">
 			<p class="text-xs leading-relaxed text-ash">
-				Not ready to share your number yet (and since I'm happily off social media)? Send this incognito and get a private scroll link where I can write back.
+				Not ready to share your number yet (and since I'm happily off social media)? Submit your note incognito and your unique, bookmarkable private scroll link will appear right here—no account needed, and we can write back and forth on it.
 			</p>
 		</div>
 	</div>

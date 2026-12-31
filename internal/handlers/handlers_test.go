@@ -236,6 +236,56 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 			t.Fatalf("expected email confirmation, got:\n%s", recOK.Body.String())
 		}
 	})
+
+	t.Run("direct note scroll returns openable private link without PII", func(t *testing.T) {
+		msgBody := "Roses are dark, candles burn bright, bonus hair lock arrives tonight."
+		form := url.Values{
+			"form_ts":      {validTS},
+			"sender_name":  {"Anon Bard"},
+			"body":         {msgBody},
+			"reply_method": {"scroll"},
+		}
+		req := httptest.NewRequest(http.MethodPost, "/submit/message", strings.NewReader(form.Encode()))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		rec := httptest.NewRecorder()
+
+		sub.HandleMessage(rec, req)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("status = %d, want 200", rec.Code)
+		}
+		sseBody := rec.Body.String()
+		if !strings.Contains(sseBody, `id="message-builder-card"`) {
+			t.Fatalf("expected #message-builder-card patch, got:\n%s", sseBody)
+		}
+		if !strings.Contains(sseBody, "Open Scroll") {
+			t.Fatalf("expected Open Scroll action in confirmation, got:\n%s", sseBody)
+		}
+		if strings.Contains(sseBody, "+15550199999") {
+			t.Fatal("leaked ALEX_PHONE_NUMBER in SSE response")
+		}
+
+		re := regexp.MustCompile(`https://datealex\.love/scroll/([A-Za-z0-9_-]{22})`)
+		m := re.FindStringSubmatch(sseBody)
+		if len(m) != 2 {
+			t.Fatalf("could not extract scroll token from SSE body:\n%s", sseBody)
+		}
+		token := m[1]
+
+		getReq := httptest.NewRequest(http.MethodGet, "/scroll/"+token, nil)
+		getReq.SetPathValue("token", token)
+		getRec := httptest.NewRecorder()
+		scr.ViewScroll(getRec, getReq)
+		if getRec.Code != http.StatusOK {
+			t.Fatalf("GET /scroll status = %d, want 200", getRec.Code)
+		}
+		page := getRec.Body.String()
+		if !strings.Contains(page, msgBody) {
+			t.Fatalf("expected submitted message body on scroll page, got:\n%s", page)
+		}
+		if strings.Contains(page, "+15550199999") {
+			t.Fatal("leaked ALEX_PHONE_NUMBER in /scroll view")
+		}
+	})
 }
 
 func TestScrollTwoWayReplyAndUpgrade(t *testing.T) {

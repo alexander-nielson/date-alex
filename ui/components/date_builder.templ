@@ -24,7 +24,7 @@ templ DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) {
 				data-on:submit__prevent="@post('/submit/date', {contentType: 'form'})"
 			>
 				<input type="hidden" name="form_ts" value={ formTS }/>
-				<input type="hidden" name="date_tier" data-attr:value="$dateTier"/>
+				<input type="hidden" name="date_tier" value="first_date" data-attr:value="$dateTier"/>
 				<div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
 					<label>Website URL</label>
 					<input type="text" name="website_url" tabindex="-1" autocomplete="off"/>

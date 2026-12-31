@@ -17,7 +17,9 @@ templ QuickMessage(formTS string, turnstileSiteKey string, icebreakers []string)
 				<div class="max-w-2xl">
 					<p class="text-xs font-semibold tracking-widest text-sage uppercase">Direct Note</p>
 					<h2 class="mt-1 font-editorial text-3xl font-semibold text-moonbone">Just Want to Say Hi?</h2>
-					<p class="mt-1 text-sm text-ash">Not ready to pick a date yet? Send a quick message or ask me anything.</p>
+					<p class="mt-1 text-sm leading-relaxed text-ash">
+						Not ready to pick a date yet? Send a quick message, ask me anything, or write me a love poem (or seal one on <a href="#parchment-poem" class="text-gold underline decoration-gold/40 hover:text-copper">smoked vellum above</a>). Bonus points if you send me a lock of your hair.
+					</p>
 				</div>
 
 				<div class="grid gap-5 sm:grid-cols-2">
@@ -68,7 +70,7 @@ templ QuickMessage(formTS string, turnstileSiteKey string, icebreakers []string)
 						rows="4"
 						maxlength="4000"
 						required
-						placeholder="Say whatever's on your mind..."
+						placeholder="Say whatever's on your mind—a question, a confession, or a love poem..."
 						class="w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm leading-relaxed text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
 					></textarea>
 				</div>

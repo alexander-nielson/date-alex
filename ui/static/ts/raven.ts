@@ -10,11 +10,14 @@ export function initRavenStage(): void {
 
   const revealConfirmation = () => {
     const slot = document.getElementById("poem-confirmation-slot");
-    if (!slot) return;
-    const pending = slot.querySelector(".poem-reveal-pending");
-    if (pending) {
-      pending.classList.remove("poem-reveal-pending");
+    if (slot) {
+      slot.classList.remove("poem-reveal-pending");
+      const pending = slot.querySelectorAll(".poem-reveal-pending");
+      for (const el of pending) {
+        el.classList.remove("poem-reveal-pending");
+      }
     }
+    stage.setAttribute("data-poem-revealed", "true");
     const editor = stage.querySelector<HTMLElement>(".parchment-editor-wrap");
     if (editor) {
       editor.style.display = "none";
