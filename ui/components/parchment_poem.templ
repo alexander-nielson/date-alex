@@ -14,7 +14,10 @@ templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string
 			id="raven-stage"
 			data-signals="{poemState: 'drafting', poemAnonymous: false}"
 			data-attr:data-poem-state="$poemState"
-			class="relative"
+			data-attr:data-seal-state="$poemState"
+			data-seal-stage="true"
+			data-seal-confirm-slot="poem-confirmation-slot"
+			class="seal-stage relative"
 		>
 			<!-- Raven Flight SVG Overlay (triggered when poemState === 'sealed') -->
 			<div
@@ -35,7 +38,7 @@ templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string
 				</div>
 			</div>
 
-			<div class="parchment-editor-wrap scroll-shell">
+			<div class="seal-editor-wrap parchment-editor-wrap scroll-shell">
 				@ScrollRoller("top")
 
 				<div class="scroll-vellum parchment-grain px-6 py-10 sm:px-12 sm:py-12">

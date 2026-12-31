@@ -199,6 +199,9 @@ func TestSubmissionsSMS_Email_Scroll_AndAntiAbuse(t *testing.T) {
 		if !strings.Contains(sse, "Your date invitation is on its way to Alex") {
 			t.Fatalf("expected date confirmation, got:\n%s", sse)
 		}
+		if !strings.Contains(sse, `id="date-confirmation-slot"`) || !strings.Contains(sse, `"dateState":"sealed"`) {
+			t.Fatalf("expected date confirmation slot and dateState sealed signal, got:\n%s", sse)
+		}
 		if strings.Contains(sse, "+14155550133") || strings.Contains(sse, "+15550199999") {
 			t.Fatal("phone number leaked in visitor SSE response")
 		}

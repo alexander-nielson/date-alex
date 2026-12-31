@@ -339,7 +339,9 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 	}
 
 	sse := datastar.NewSSE(w, r)
-	_ = sse.PatchElementTempl(components.SubmissionConfirmation("date-builder-card", string(thread.Type), string(method), scrollURL, false))
+	_ = sse.PatchElementTempl(components.FormErrorBanner("date-form-error", ""))
+	_ = sse.PatchElementTempl(components.SubmissionConfirmation("date-confirmation-slot", string(thread.Type), string(method), scrollURL, true))
+	_ = sse.MarshalAndPatchSignals(map[string]any{"dateState": "sealed"})
 }
 
 // HandleMessage handles POST /submit/message.

@@ -26,7 +26,7 @@ func ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string)
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"parchment-poem\" class=\"mx-auto max-w-5xl px-6 py-16\"><div class=\"mb-8 max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Direct Note &amp; Wax Seal</p><h2 class=\"mt-2 font-editorial text-4xl font-semibold text-moonbone\">Send a Note or Leave a Love Poem</h2><p class=\"mt-2 text-sm leading-relaxed text-ash\">Not ready to pick a date yet? Send a quick message, ask me anything, or write a love poem, riddle, or honest confession. Press the blood-moon wax seal and my raven will carry it straight to me. Bonus points if you send me a lock of your hair.</p></div><div id=\"raven-stage\" data-signals=\"{poemState: 'drafting', poemAnonymous: false}\" data-attr:data-poem-state=\"$poemState\" class=\"relative\"><!-- Raven Flight SVG Overlay (triggered when poemState === 'sealed') --><div class=\"raven-flight-layer pointer-events-none absolute inset-0 z-30 flex items-center justify-center opacity-0\" aria-hidden=\"true\"><div class=\"flex flex-col items-center gap-2\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"parchment-poem\" class=\"mx-auto max-w-5xl px-6 py-16\"><div class=\"mb-8 max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Direct Note &amp; Wax Seal</p><h2 class=\"mt-2 font-editorial text-4xl font-semibold text-moonbone\">Send a Note or Leave a Love Poem</h2><p class=\"mt-2 text-sm leading-relaxed text-ash\">Not ready to pick a date yet? Send a quick message, ask me anything, or write a love poem, riddle, or honest confession. Press the blood-moon wax seal and my raven will carry it straight to me. Bonus points if you send me a lock of your hair.</p></div><div id=\"raven-stage\" data-signals=\"{poemState: 'drafting', poemAnonymous: false}\" data-attr:data-poem-state=\"$poemState\" data-attr:data-seal-state=\"$poemState\" data-seal-stage=\"true\" data-seal-confirm-slot=\"poem-confirmation-slot\" class=\"seal-stage relative\"><!-- Raven Flight SVG Overlay (triggered when poemState === 'sealed') --><div class=\"raven-flight-layer pointer-events-none absolute inset-0 z-30 flex items-center justify-center opacity-0\" aria-hidden=\"true\"><div class=\"flex flex-col items-center gap-2\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -42,7 +42,7 @@ func ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</div></div><div class=\"parchment-editor-wrap scroll-shell\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</div></div><div class=\"seal-editor-wrap parchment-editor-wrap scroll-shell\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -65,7 +65,7 @@ func ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string)
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(formTS).Resolve(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/parchment_poem.templ`, Line: 49, Col: 55}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/parchment_poem.templ`, Line: 52, Col: 55}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 		if templ_7745c5c3_Err != nil {
@@ -88,7 +88,7 @@ func ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string)
 				var templ_7745c5c3_Var3 string
 				templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(spark)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/parchment_poem.templ`, Line: 116, Col: 17}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/parchment_poem.templ`, Line: 119, Col: 17}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 				if templ_7745c5c3_Err != nil {
@@ -120,7 +120,7 @@ func ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string)
 			var templ_7745c5c3_Var4 string
 			templ_7745c5c3_Var4, templ_7745c5c3_Err = templruntime.NewAttributeExpression(turnstileSiteKey).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/parchment_poem.templ`, Line: 135, Col: 63}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/parchment_poem.templ`, Line: 138, Col: 63}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
 			if templ_7745c5c3_Err != nil {

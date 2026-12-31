@@ -55,6 +55,9 @@ func TestHomeAndHealthz(t *testing.T) {
 	if strings.Contains(body, `id="quick-message"`) {
 		t.Error("GET / should not render duplicate quick-message section")
 	}
+	if !strings.Contains(body, "/static/styles.css?v=") || !strings.Contains(body, "/static/main.js?v=") {
+		t.Error("GET / should reference cache-busted asset URLs")
+	}
 
 	// Unknown path should 404
 	req404 := httptest.NewRequest(http.MethodGet, "/missing-page", nil)

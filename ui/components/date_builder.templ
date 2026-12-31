@@ -16,7 +16,33 @@ templ DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) {
 			</p>
 		</div>
 
-		<div id="date-builder-card" class="tarot-card rounded-3xl p-6 sm:p-10">
+		<div
+			id="date-stage"
+			data-signals="{dateState: 'drafting'}"
+			data-attr:data-seal-state="$dateState"
+			data-seal-stage="true"
+			data-seal-confirm-slot="date-confirmation-slot"
+			class="seal-stage relative"
+		>
+			<!-- Raven Flight SVG Overlay (triggered when dateState === 'sealed') -->
+			<div
+				class="raven-flight-layer pointer-events-none absolute inset-0 z-30 flex items-center justify-center opacity-0"
+				aria-hidden="true"
+			>
+				<div class="flex flex-col items-center gap-2">
+					@RavenFlightSVG()
+					<span class="font-editorial text-base italic tracking-wide text-gold drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">Date invitation dispatched across the night...</span>
+				</div>
+			</div>
+
+			<!-- Centered wax stamp animation overlay -->
+			<div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center" aria-hidden="true">
+				<div class="scroll-wax-stamp flex h-24 w-24 items-center justify-center rounded-full border-2 border-gold/65 bg-wax shadow-[0_0_40px_rgba(140,35,50,0.85)]">
+					@WaxSealEmblem()
+				</div>
+			</div>
+
+			<div id="date-builder-card" class="seal-editor-wrap date-editor-card tarot-card rounded-3xl p-6 sm:p-10">
 			<form
 				id="date-builder-form"
 				class="relative z-10 space-y-8"
@@ -433,12 +459,16 @@ templ DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) {
 				<div class="flex items-center justify-end">
 					<button
 						type="submit"
-						class="rounded-full border border-gold/40 bg-wax px-7 py-3 text-sm font-semibold text-moonbone shadow-lg hover:bg-wax-hover transition-colors cursor-pointer"
+						class="wax-seal-btn inline-flex items-center gap-3 rounded-full border border-gold/45 px-7 py-3 text-sm font-semibold tracking-wide text-moonbone cursor-pointer"
 					>
-						Send Date Invitation
+						@WaxSealEmblem()
+						<span>Seal &amp; Send Date Invitation</span>
 					</button>
 				</div>
 			</form>
+		</div>
+
+		<div id="date-confirmation-slot"></div>
 		</div>
 	</section>
 }

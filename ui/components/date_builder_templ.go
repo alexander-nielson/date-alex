@@ -32,145 +32,143 @@ func DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) tem
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"date-builder\" class=\"mx-auto max-w-5xl px-6 py-16\"><div class=\"mb-8 max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-copper uppercase\">Curated Invitations</p><h2 class=\"mt-2 font-editorial text-4xl font-semibold text-moonbone\">Plan Our First Date</h2><p class=\"mt-2 text-sm leading-relaxed text-ash\">Pick a low-pressure Salt Lake City outing (or peek at cozy at-home ideas for once we've met and vibed), optionally add dinner, brunch, or a sweet treat, and tell me how to reach you.</p></div><div id=\"date-builder-card\" class=\"tarot-card rounded-3xl p-6 sm:p-10\"><form id=\"date-builder-form\" class=\"relative z-10 space-y-8\" data-signals=\"{dateTier: 'first_date', dateChoice: 'tea-grotto-tarot', dateSpotIsCustom: false, showFoodPicker: false, foodTab: 'dinner', foodIsCustom: false, dessertIsCustom: false}\" data-on:submit__prevent=\"@post('/submit/date', {contentType: 'form'})\"><input type=\"hidden\" name=\"form_ts\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"date-builder\" class=\"mx-auto max-w-5xl px-6 py-16\"><div class=\"mb-8 max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-copper uppercase\">Curated Invitations</p><h2 class=\"mt-2 font-editorial text-4xl font-semibold text-moonbone\">Plan Our First Date</h2><p class=\"mt-2 text-sm leading-relaxed text-ash\">Pick a low-pressure Salt Lake City outing (or peek at cozy at-home ideas for once we've met and vibed), optionally add dinner, brunch, or a sweet treat, and tell me how to reach you.</p></div><div id=\"date-stage\" data-signals=\"{dateState: 'drafting'}\" data-attr:data-seal-state=\"$dateState\" data-seal-stage=\"true\" data-seal-confirm-slot=\"date-confirmation-slot\" class=\"seal-stage relative\"><!-- Raven Flight SVG Overlay (triggered when dateState === 'sealed') --><div class=\"raven-flight-layer pointer-events-none absolute inset-0 z-30 flex items-center justify-center opacity-0\" aria-hidden=\"true\"><div class=\"flex flex-col items-center gap-2\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = RavenFlightSVG().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<span class=\"font-editorial text-base italic tracking-wide text-gold drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]\">Date invitation dispatched across the night...</span></div></div><!-- Centered wax stamp animation overlay --><div class=\"pointer-events-none absolute inset-0 z-20 flex items-center justify-center\" aria-hidden=\"true\"><div class=\"scroll-wax-stamp flex h-24 w-24 items-center justify-center rounded-full border-2 border-gold/65 bg-wax shadow-[0_0_40px_rgba(140,35,50,0.85)]\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = WaxSealEmblem().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</div></div><div id=\"date-builder-card\" class=\"seal-editor-wrap date-editor-card tarot-card rounded-3xl p-6 sm:p-10\"><form id=\"date-builder-form\" class=\"relative z-10 space-y-8\" data-signals=\"{dateTier: 'first_date', dateChoice: 'tea-grotto-tarot', dateSpotIsCustom: false, showFoodPicker: false, foodTab: 'dinner', foodIsCustom: false, dessertIsCustom: false}\" data-on:submit__prevent=\"@post('/submit/date', {contentType: 'form'})\"><input type=\"hidden\" name=\"form_ts\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(formTS).Resolve(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 26, Col: 54}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 52, Col: 54}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "\"> <input type=\"hidden\" name=\"date_tier\" value=\"first_date\" data-attr:value=\"$dateTier\"><div class=\"absolute -left-[9999px] h-0 w-0 overflow-hidden\" aria-hidden=\"true\"><label>Website URL</label> <input type=\"text\" name=\"website_url\" tabindex=\"-1\" autocomplete=\"off\"></div><!-- First Name --><div class=\"max-w-md space-y-2\"><label for=\"date-sender-name\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Your First Name</label> <input id=\"date-sender-name\" type=\"text\" name=\"sender_name\" maxlength=\"80\" placeholder=\"e.g., Maya (or leave blank if incognito)\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div><!-- Interests (17 chips + 3 custom Other Interests capped at 60 chars) --><div class=\"space-y-4\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\"> <input type=\"hidden\" name=\"date_tier\" value=\"first_date\" data-attr:value=\"$dateTier\"><div class=\"absolute -left-[9999px] h-0 w-0 overflow-hidden\" aria-hidden=\"true\"><label>Website URL</label> <input type=\"text\" name=\"website_url\" tabindex=\"-1\" autocomplete=\"off\"></div><!-- First Name --><div class=\"max-w-md space-y-2\"><label for=\"date-sender-name\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Your First Name</label> <input id=\"date-sender-name\" type=\"text\" name=\"sender_name\" maxlength=\"80\" placeholder=\"e.g., Maya (or leave blank if incognito)\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div><!-- Interests (17 chips + 3 custom Other Interests capped at 60 chars) --><div class=\"space-y-4\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if len(p.InterestTags) > 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"space-y-2.5\"><span class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Shared Interests</span><div class=\"flex flex-wrap gap-2\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<div class=\"space-y-2.5\"><span class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Shared Interests</span><div class=\"flex flex-wrap gap-2\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			for _, tag := range p.InterestTags {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<label class=\"cursor-pointer\"><input type=\"checkbox\" name=\"interests\" value=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<label class=\"cursor-pointer\"><input type=\"checkbox\" name=\"interests\" value=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var3 string
 				templ_7745c5c3_Var3, templ_7745c5c3_Err = templruntime.NewAttributeExpression(tag).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 56, Col: 61}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 82, Col: 61}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" class=\"peer sr-only\"> <span class=\"inline-block rounded-full border border-gold/25 bg-obsidian/70 px-3.5 py-1.5 text-xs font-medium text-ash transition-colors peer-checked:border-gold peer-checked:bg-nightshade peer-checked:text-moonbone hover:border-gold/50\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\" class=\"peer sr-only\"> <span class=\"inline-block rounded-full border border-gold/25 bg-obsidian/70 px-3.5 py-1.5 text-xs font-medium text-ash transition-colors peer-checked:border-gold peer-checked:bg-nightshade peer-checked:text-moonbone hover:border-gold/50\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var4 string
 				templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(tag)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 58, Col: 16}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 84, Col: 16}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</span></label>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</span></label>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<div class=\"space-y-2\"><span class=\"block text-[11px] font-semibold tracking-widest text-copper uppercase\">Up to 3 Other Interests / Special Interests (60 chars each)</span><div class=\"grid gap-3 sm:grid-cols-3\"><input type=\"text\" name=\"other_interest_1\" maxlength=\"60\" placeholder=\"Other interest 1...\" class=\"w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"> <input type=\"text\" name=\"other_interest_2\" maxlength=\"60\" placeholder=\"Other interest 2...\" class=\"w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"> <input type=\"text\" name=\"other_interest_3\" maxlength=\"60\" placeholder=\"Other interest 3...\" class=\"w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"></div></div></div><!-- Two-Tab Curated Date Picker --><div class=\"space-y-4\"><div class=\"flex flex-wrap items-center justify-between gap-3\"><span class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Choose a Date Vibe</span><div class=\"inline-flex rounded-full border border-gold/30 bg-obsidian/85 p-1\"><button type=\"button\" data-on:click=\"$dateTier = 'first_date'\" data-class=\"{'bg-wax text-moonbone': $dateTier === 'first_date', 'text-ash hover:text-moonbone': $dateTier !== 'first_date'}\" class=\"rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer\">First Dates (Out in SLC)</button> <button type=\"button\" data-on:click=\"$dateTier = 'cozy_home'\" data-class=\"{'bg-wax text-moonbone': $dateTier === 'cozy_home', 'text-ash hover:text-moonbone': $dateTier !== 'cozy_home'}\" class=\"rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer\">Cozy At-Home (Later)</button></div></div><!-- Tier 1: First Date Ideas (Out in SLC) --><div data-show=\"$dateTier === 'first_date'\" class=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"space-y-2\"><span class=\"block text-[11px] font-semibold tracking-widest text-copper uppercase\">Up to 3 Other Interests / Special Interests (60 chars each)</span><div class=\"grid gap-3 sm:grid-cols-3\"><input type=\"text\" name=\"other_interest_1\" maxlength=\"60\" placeholder=\"Other interest 1...\" class=\"w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"> <input type=\"text\" name=\"other_interest_2\" maxlength=\"60\" placeholder=\"Other interest 2...\" class=\"w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"> <input type=\"text\" name=\"other_interest_3\" maxlength=\"60\" placeholder=\"Other interest 3...\" class=\"w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"></div></div></div><!-- Two-Tab Curated Date Picker --><div class=\"space-y-4\"><div class=\"flex flex-wrap items-center justify-between gap-3\"><span class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Choose a Date Vibe</span><div class=\"inline-flex rounded-full border border-gold/30 bg-obsidian/85 p-1\"><button type=\"button\" data-on:click=\"$dateTier = 'first_date'\" data-class=\"{'bg-wax text-moonbone': $dateTier === 'first_date', 'text-ash hover:text-moonbone': $dateTier !== 'first_date'}\" class=\"rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer\">First Dates (Out in SLC)</button> <button type=\"button\" data-on:click=\"$dateTier = 'cozy_home'\" data-class=\"{'bg-wax text-moonbone': $dateTier === 'cozy_home', 'text-ash hover:text-moonbone': $dateTier !== 'cozy_home'}\" class=\"rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer\">Cozy At-Home (Later)</button></div></div><!-- Tier 1: First Date Ideas (Out in SLC) --><div data-show=\"$dateTier === 'first_date'\" class=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for i, d := range p.FirstDates {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<label class=\"cursor-pointer\"><input type=\"radio\" name=\"date_choice\" value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<label class=\"cursor-pointer\"><input type=\"radio\" name=\"date_choice\" value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var5 string
 			templ_7745c5c3_Var5, templ_7745c5c3_Err = templruntime.NewAttributeExpression(d.Slug).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 127, Col: 23}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 153, Col: 23}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if i == 0 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, " checked")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, " checked")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
 			if d.Slug == "brunch-date" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, " data-on:change=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, " data-on:change=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("$dateChoice = '%s'; $showFoodPicker = true; $foodTab = 'brunch'", d.Slug)).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 132, Col: 113}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 158, Col: 113}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, " else")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, " else")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if d.Slug == "dinner-date" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, " data-on:change=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, " data-on:change=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var7 string
 				templ_7745c5c3_Var7, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("$dateChoice = '%s'; $showFoodPicker = true; $foodTab = 'dinner'", d.Slug)).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 134, Col: 113}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 160, Col: 113}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "\"")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, " data-on:change=\"")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var8 string
-				templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("$dateChoice = '%s'", d.Slug)).Resolve(ctx)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 136, Col: 68}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -178,448 +176,466 @@ func DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) tem
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
+			} else {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, " data-on:change=\"")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var8 string
+				templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("$dateChoice = '%s'", d.Slug)).Resolve(ctx)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 162, Col: 68}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "\"")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, " class=\"peer sr-only\"><div class=\"h-full rounded-2xl border border-gold/25 bg-obsidian/65 p-5 transition-all peer-checked:border-gold peer-checked:bg-nightshade peer-checked:shadow-lg peer-checked:shadow-black/40 hover:border-gold/45\"><h3 class=\"font-editorial text-xl font-semibold text-moonbone\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, " class=\"peer sr-only\"><div class=\"h-full rounded-2xl border border-gold/25 bg-obsidian/65 p-5 transition-all peer-checked:border-gold peer-checked:bg-nightshade peer-checked:shadow-lg peer-checked:shadow-black/40 hover:border-gold/45\"><h3 class=\"font-editorial text-xl font-semibold text-moonbone\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var9 string
 			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(d.Title)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 141, Col: 81}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 167, Col: 81}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</h3><p class=\"mt-1.5 text-xs leading-relaxed text-ash\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</h3><p class=\"mt-1.5 text-xs leading-relaxed text-ash\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var10 string
 			templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(d.Vibe)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 142, Col: 68}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 168, Col: 68}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</p></div></label>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</p></div></label>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</div><!-- Tier 2: Cozy At-Home Dates (Once We've Met & Vibed) --><div data-show=\"$dateTier === 'cozy_home'\" class=\"space-y-4\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</div><!-- Tier 2: Cozy At-Home Dates (Once We've Met & Vibed) --><div data-show=\"$dateTier === 'cozy_home'\" class=\"space-y-4\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if p.CozyHomeNote != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<p class=\"rounded-xl border border-gold/20 bg-obsidian/60 px-4 py-3 text-xs leading-relaxed text-ash italic\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "<p class=\"rounded-xl border border-gold/20 bg-obsidian/60 px-4 py-3 text-xs leading-relaxed text-ash italic\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var11 string
 			templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(p.CozyHomeNote)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 152, Col: 24}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 178, Col: 24}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "<div class=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "<div class=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, d := range p.CozyHomeDates {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "<label class=\"cursor-pointer\"><input type=\"radio\" name=\"date_choice\" value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "<label class=\"cursor-pointer\"><input type=\"radio\" name=\"date_choice\" value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var12 string
 			templ_7745c5c3_Var12, templ_7745c5c3_Err = templruntime.NewAttributeExpression(d.Slug).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 161, Col: 24}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 187, Col: 24}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var12)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "\" data-on:change=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "\" data-on:change=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var13 string
 			templ_7745c5c3_Var13, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("$dateChoice = '%s'", d.Slug)).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 162, Col: 68}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 188, Col: 68}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var13)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "\" class=\"peer sr-only\"><div class=\"h-full rounded-2xl border border-copper/25 bg-obsidian/65 p-5 transition-all peer-checked:border-copper peer-checked:bg-nightshade peer-checked:shadow-lg peer-checked:shadow-black/40 hover:border-copper/50\"><h3 class=\"font-editorial text-xl font-semibold text-moonbone\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "\" class=\"peer sr-only\"><div class=\"h-full rounded-2xl border border-copper/25 bg-obsidian/65 p-5 transition-all peer-checked:border-copper peer-checked:bg-nightshade peer-checked:shadow-lg peer-checked:shadow-black/40 hover:border-copper/50\"><h3 class=\"font-editorial text-xl font-semibold text-moonbone\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var14 string
 			templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinStringErrs(d.Title)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 166, Col: 82}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 192, Col: 82}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var14))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "</h3><p class=\"mt-1.5 text-xs leading-relaxed text-ash\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "</h3><p class=\"mt-1.5 text-xs leading-relaxed text-ash\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var15 string
 			templ_7745c5c3_Var15, templ_7745c5c3_Err = templ.JoinStringErrs(d.Vibe)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 167, Col: 69}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 193, Col: 69}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var15))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "</p></div></label>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "</p></div></label>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "</div></div><!-- Required Sub-Options for Multi-Option Dates (e.g., Trail or Park Walk) -->")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "</div></div><!-- Required Sub-Options for Multi-Option Dates (e.g., Trail or Park Walk) -->")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, d := range p.FirstDates {
 			if len(d.SubOptions) > 0 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "<div data-show=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "<div data-show=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var16 string
 				templ_7745c5c3_Var16, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("$dateTier === 'first_date' && $dateChoice === '%s'", d.Slug)).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 178, Col: 93}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 204, Col: 93}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var16)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "\" class=\"rounded-2xl border border-copper/45 bg-obsidian/70 p-5 space-y-3\"><div><p class=\"text-xs font-semibold tracking-widest text-copper uppercase\">Choose Your Preferred Spot (Required)</p><p class=\"mt-0.5 text-xs text-ash\">Pick which ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "\" class=\"rounded-2xl border border-copper/45 bg-obsidian/70 p-5 space-y-3\"><div><p class=\"text-xs font-semibold tracking-widest text-copper uppercase\">Choose Your Preferred Spot (Required)</p><p class=\"mt-0.5 text-xs text-ash\">Pick which ")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var17 string
 				templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.JoinStringErrs(d.Title)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 183, Col: 64}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 209, Col: 64}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var17))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, " location you'd like best.</p></div><div class=\"flex flex-wrap gap-2\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, " location you'd like best.</p></div><div class=\"flex flex-wrap gap-2\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				for _, opt := range d.SubOptions {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<label class=\"cursor-pointer\"><input type=\"radio\" name=\"date_spot\" value=\"")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<label class=\"cursor-pointer\"><input type=\"radio\" name=\"date_spot\" value=\"")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var18 string
 					templ_7745c5c3_Var18, templ_7745c5c3_Err = templruntime.NewAttributeExpression(opt).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 191, Col: 23}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 217, Col: 23}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var18)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "\"")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "\"")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					if opt == "Pitch your own spot" {
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, " data-on:change=\"$dateSpotIsCustom = true\"")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, " data-on:change=\"$dateSpotIsCustom = true\"")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
 					} else {
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, " data-on:change=\"$dateSpotIsCustom = false\"")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 40, " data-on:change=\"$dateSpotIsCustom = false\"")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, " class=\"peer sr-only\"> <span class=\"inline-block rounded-full border border-copper/35 bg-obsidian/80 px-3.5 py-1.5 text-xs text-ash transition-colors peer-checked:border-gold peer-checked:bg-nightshade peer-checked:text-moonbone hover:border-copper/70\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, " class=\"peer sr-only\"> <span class=\"inline-block rounded-full border border-copper/35 bg-obsidian/80 px-3.5 py-1.5 text-xs text-ash transition-colors peer-checked:border-gold peer-checked:bg-nightshade peer-checked:text-moonbone hover:border-copper/70\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var19 string
 					templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.JoinStringErrs(opt)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 200, Col: 17}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 226, Col: 17}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var19))
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 40, "</span></label>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, "</span></label>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "</div><div data-show=\"$dateSpotIsCustom\" class=\"max-w-md pt-1\"><input type=\"text\" name=\"custom_date_spot\" maxlength=\"120\" placeholder=\"Name your favorite SLC trail or park...\" class=\"w-full rounded-xl border border-copper/40 bg-obsidian/85 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"></div></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, "</div><div data-show=\"$dateSpotIsCustom\" class=\"max-w-md pt-1\"><input type=\"text\" name=\"custom_date_spot\" maxlength=\"120\" placeholder=\"Name your favorite SLC trail or park...\" class=\"w-full rounded-xl border border-copper/40 bg-obsidian/85 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"></div></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, "<div data-show=\"$dateChoice === 'custom' || $dateChoice === 'cozy-custom'\" class=\"pt-1\"><label for=\"custom-date-idea\" class=\"block text-xs font-medium text-moonbone mb-1.5\">Pitch Your Ideal Date</label> <textarea id=\"custom-date-idea\" name=\"custom_idea\" rows=\"3\" maxlength=\"600\" placeholder=\"Tell me the neighborhood, tea spot, craft, or little adventure you have in mind...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></textarea></div></div><!-- Food, Brunch & Sweet Treat Drawer (Required for Brunch/Dinner Dates; Optional Add-On Otherwise) --><div data-class=\"{'border-copper/55 bg-obsidian/70': $dateChoice === 'brunch-date' || $dateChoice === 'dinner-date', 'border-gold/25 bg-obsidian/50': $dateChoice !== 'brunch-date' && $dateChoice !== 'dinner-date'}\" class=\"rounded-2xl border p-5 space-y-4 transition-colors\"><div class=\"flex flex-wrap items-center justify-between gap-3\"><div data-show=\"$dateChoice === 'brunch-date' || $dateChoice === 'dinner-date'\"><p class=\"text-xs font-semibold tracking-widest text-copper uppercase\">Choose Your Restaurant (Required)</p><p class=\"text-xs text-ash mt-0.5\">Pick a specific spot below so I know where to take you—sweet treat add-on is still optional.</p></div><div data-show=\"$dateChoice !== 'brunch-date' && $dateChoice !== 'dinner-date'\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Optional Add-On: Food &amp; Sweet Treat</p><p class=\"text-xs text-ash mt-0.5\">Pair any date with Dinner, SLC Brunch, or dessert (duh!).</p></div><button type=\"button\" data-show=\"$dateChoice !== 'brunch-date' && $dateChoice !== 'dinner-date'\" data-on:click=\"$showFoodPicker = !$showFoodPicker\" class=\"rounded-full border border-gold/35 bg-nightshade px-4 py-1.5 text-xs font-semibold text-moonbone hover:border-gold transition-colors cursor-pointer\" data-text=\"$showFoodPicker ? 'Hide Menus' : 'Browse SLC Spots'\">Browse SLC Spots</button></div><div data-show=\"$showFoodPicker || $dateChoice === 'brunch-date' || $dateChoice === 'dinner-date'\" class=\"space-y-5 pt-3 border-t border-gold/15\"><!-- Dinner vs Brunch Tabs --><div class=\"space-y-4\"><div class=\"inline-flex rounded-full border border-gold/25 bg-obsidian p-1\"><button type=\"button\" data-on:click=\"$foodTab = 'dinner'\" data-class=\"{'bg-nightshade text-gold': $foodTab === 'dinner', 'text-ash hover:text-moonbone': $foodTab !== 'dinner'}\" class=\"rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer\">Dinner / Lunch</button> <button type=\"button\" data-on:click=\"$foodTab = 'brunch'\" data-class=\"{'bg-nightshade text-gold': $foodTab === 'brunch', 'text-ash hover:text-moonbone': $foodTab !== 'brunch'}\" class=\"rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer\">Breakfast / Brunch</button></div><div data-show=\"$foodTab === 'dinner'\" class=\"space-y-3.5\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "<div data-show=\"$dateChoice === 'custom' || $dateChoice === 'cozy-custom'\" class=\"pt-1\"><label for=\"custom-date-idea\" class=\"block text-xs font-medium text-moonbone mb-1.5\">Pitch Your Ideal Date</label> <textarea id=\"custom-date-idea\" name=\"custom_idea\" rows=\"3\" maxlength=\"600\" placeholder=\"Tell me the neighborhood, tea spot, craft, or little adventure you have in mind...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></textarea></div></div><!-- Food, Brunch & Sweet Treat Drawer (Required for Brunch/Dinner Dates; Optional Add-On Otherwise) --><div data-class=\"{'border-copper/55 bg-obsidian/70': $dateChoice === 'brunch-date' || $dateChoice === 'dinner-date', 'border-gold/25 bg-obsidian/50': $dateChoice !== 'brunch-date' && $dateChoice !== 'dinner-date'}\" class=\"rounded-2xl border p-5 space-y-4 transition-colors\"><div class=\"flex flex-wrap items-center justify-between gap-3\"><div data-show=\"$dateChoice === 'brunch-date' || $dateChoice === 'dinner-date'\"><p class=\"text-xs font-semibold tracking-widest text-copper uppercase\">Choose Your Restaurant (Required)</p><p class=\"text-xs text-ash mt-0.5\">Pick a specific spot below so I know where to take you—sweet treat add-on is still optional.</p></div><div data-show=\"$dateChoice !== 'brunch-date' && $dateChoice !== 'dinner-date'\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Optional Add-On: Food &amp; Sweet Treat</p><p class=\"text-xs text-ash mt-0.5\">Pair any date with Dinner, SLC Brunch, or dessert (duh!).</p></div><button type=\"button\" data-show=\"$dateChoice !== 'brunch-date' && $dateChoice !== 'dinner-date'\" data-on:click=\"$showFoodPicker = !$showFoodPicker\" class=\"rounded-full border border-gold/35 bg-nightshade px-4 py-1.5 text-xs font-semibold text-moonbone hover:border-gold transition-colors cursor-pointer\" data-text=\"$showFoodPicker ? 'Hide Menus' : 'Browse SLC Spots'\">Browse SLC Spots</button></div><div data-show=\"$showFoodPicker || $dateChoice === 'brunch-date' || $dateChoice === 'dinner-date'\" class=\"space-y-5 pt-3 border-t border-gold/15\"><!-- Dinner vs Brunch Tabs --><div class=\"space-y-4\"><div class=\"inline-flex rounded-full border border-gold/25 bg-obsidian p-1\"><button type=\"button\" data-on:click=\"$foodTab = 'dinner'\" data-class=\"{'bg-nightshade text-gold': $foodTab === 'dinner', 'text-ash hover:text-moonbone': $foodTab !== 'dinner'}\" class=\"rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer\">Dinner / Lunch</button> <button type=\"button\" data-on:click=\"$foodTab = 'brunch'\" data-class=\"{'bg-nightshade text-gold': $foodTab === 'brunch', 'text-ash hover:text-moonbone': $foodTab !== 'brunch'}\" class=\"rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer\">Breakfast / Brunch</button></div><div data-show=\"$foodTab === 'dinner'\" class=\"space-y-3.5\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, group := range p.FoodMenus.DinnerGroups {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, "<div class=\"space-y-2\"><p class=\"text-[11px] font-semibold tracking-widest text-gold/85 uppercase\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "<div class=\"space-y-2\"><p class=\"text-[11px] font-semibold tracking-widest text-gold/85 uppercase\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var20 string
 			templ_7745c5c3_Var20, templ_7745c5c3_Err = templ.JoinStringErrs(group.Genre)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 283, Col: 99}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 309, Col: 99}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var20))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "</p><div class=\"flex flex-wrap gap-2\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "</p><div class=\"flex flex-wrap gap-2\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			for _, spot := range group.Spots {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "<label class=\"cursor-pointer\"><input type=\"radio\" name=\"food_choice\" value=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 47, "<label class=\"cursor-pointer\"><input type=\"radio\" name=\"food_choice\" value=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var21 string
 				templ_7745c5c3_Var21, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.DinnerSpotValue(group.Genre, spot)).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 290, Col: 58}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 316, Col: 58}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var21)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				if spot == "Pitch your own idea" {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 47, " data-on:change=\"$foodIsCustom = true\"")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, " data-on:change=\"$foodIsCustom = true\"")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				} else {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, " data-on:change=\"$foodIsCustom = false\"")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, " data-on:change=\"$foodIsCustom = false\"")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, " class=\"peer sr-only\"> <span class=\"inline-block rounded-full border border-gold/25 bg-obsidian/70 px-3 py-1.5 text-xs text-ash transition-colors peer-checked:border-gold peer-checked:bg-nightshade peer-checked:text-moonbone hover:border-gold/50\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, " class=\"peer sr-only\"> <span class=\"inline-block rounded-full border border-gold/25 bg-obsidian/70 px-3 py-1.5 text-xs text-ash transition-colors peer-checked:border-gold peer-checked:bg-nightshade peer-checked:text-moonbone hover:border-gold/50\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var22 string
 				templ_7745c5c3_Var22, templ_7745c5c3_Err = templ.JoinStringErrs(spot)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 299, Col: 20}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 325, Col: 20}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var22))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, "</span></label>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 52, "</span></label>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, "</div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 53, "</div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 52, "</div><div data-show=\"$foodTab === 'brunch'\" class=\"flex flex-wrap gap-2\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 54, "</div><div data-show=\"$foodTab === 'brunch'\" class=\"flex flex-wrap gap-2\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, spot := range p.FoodMenus.Brunch {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 53, "<label class=\"cursor-pointer\"><input type=\"radio\" name=\"food_choice\" value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 55, "<label class=\"cursor-pointer\"><input type=\"radio\" name=\"food_choice\" value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var23 string
 			templ_7745c5c3_Var23, templ_7745c5c3_Err = templruntime.NewAttributeExpression(spot).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 314, Col: 23}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 340, Col: 23}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var23)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 54, "\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 56, "\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if spot == "Pitch your own idea" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 55, " data-on:change=\"$foodIsCustom = true\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 57, " data-on:change=\"$foodIsCustom = true\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 56, " data-on:change=\"$foodIsCustom = false\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 58, " data-on:change=\"$foodIsCustom = false\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 57, " class=\"peer sr-only\"> <span class=\"inline-block rounded-full border border-gold/25 bg-obsidian/70 px-3 py-1.5 text-xs text-ash transition-colors peer-checked:border-gold peer-checked:bg-nightshade peer-checked:text-moonbone hover:border-gold/50\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 59, " class=\"peer sr-only\"> <span class=\"inline-block rounded-full border border-gold/25 bg-obsidian/70 px-3 py-1.5 text-xs text-ash transition-colors peer-checked:border-gold peer-checked:bg-nightshade peer-checked:text-moonbone hover:border-gold/50\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var24 string
 			templ_7745c5c3_Var24, templ_7745c5c3_Err = templ.JoinStringErrs(spot)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 323, Col: 17}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 349, Col: 17}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var24))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 58, "</span></label>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 60, "</span></label>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 59, "</div><div data-show=\"$foodIsCustom\" class=\"max-w-md\"><input type=\"text\" name=\"custom_food\" maxlength=\"120\" placeholder=\"Name your favorite SLC dinner or brunch spot...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"></div></div><!-- Sweet Treat Add-on --><div class=\"space-y-2.5 border-t border-gold/15 pt-4\"><span class=\"block text-xs font-semibold tracking-widest text-copper uppercase\">Sweet Treat Add-On?</span><div class=\"flex flex-wrap gap-2\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 61, "</div><div data-show=\"$foodIsCustom\" class=\"max-w-md\"><input type=\"text\" name=\"custom_food\" maxlength=\"120\" placeholder=\"Name your favorite SLC dinner or brunch spot...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"></div></div><!-- Sweet Treat Add-on --><div class=\"space-y-2.5 border-t border-gold/15 pt-4\"><span class=\"block text-xs font-semibold tracking-widest text-copper uppercase\">Sweet Treat Add-On?</span><div class=\"flex flex-wrap gap-2\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, treat := range p.FoodMenus.Dessert {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 60, "<label class=\"cursor-pointer\"><input type=\"radio\" name=\"dessert_choice\" value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 62, "<label class=\"cursor-pointer\"><input type=\"radio\" name=\"dessert_choice\" value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var25 string
 			templ_7745c5c3_Var25, templ_7745c5c3_Err = templruntime.NewAttributeExpression(treat).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 349, Col: 24}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 375, Col: 24}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var25)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 61, "\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 63, "\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if treat == "Pitch your own idea" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 62, " data-on:change=\"$dessertIsCustom = true\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 64, " data-on:change=\"$dessertIsCustom = true\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 63, " data-on:change=\"$dessertIsCustom = false\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 65, " data-on:change=\"$dessertIsCustom = false\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 64, " class=\"peer sr-only\"> <span class=\"inline-block rounded-full border border-copper/30 bg-obsidian/70 px-3 py-1.5 text-xs text-ash transition-colors peer-checked:border-copper peer-checked:bg-copper/20 peer-checked:text-moonbone hover:border-copper/60\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 66, " class=\"peer sr-only\"> <span class=\"inline-block rounded-full border border-copper/30 bg-obsidian/70 px-3 py-1.5 text-xs text-ash transition-colors peer-checked:border-copper peer-checked:bg-copper/20 peer-checked:text-moonbone hover:border-copper/60\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var26 string
 			templ_7745c5c3_Var26, templ_7745c5c3_Err = templ.JoinStringErrs(treat)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 358, Col: 18}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 384, Col: 18}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var26))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 65, "</span></label>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 67, "</span></label>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 66, "</div><div data-show=\"$dessertIsCustom\" class=\"max-w-md\"><input type=\"text\" name=\"custom_dessert\" maxlength=\"120\" placeholder=\"Pitch your sweet treat...\" class=\"w-full rounded-xl border border-copper/35 bg-obsidian/80 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"></div></div></div></div><!-- Availability --><div class=\"grid gap-6 sm:grid-cols-12\"><div class=\"sm:col-span-7 space-y-2.5\"><span class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">When Are You Usually Free?</span> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 68, "</div><div data-show=\"$dessertIsCustom\" class=\"max-w-md\"><input type=\"text\" name=\"custom_dessert\" maxlength=\"120\" placeholder=\"Pitch your sweet treat...\" class=\"w-full rounded-xl border border-copper/35 bg-obsidian/80 px-3.5 py-2 text-xs text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"></div></div></div></div><!-- Availability --><div class=\"grid gap-6 sm:grid-cols-12\"><div class=\"sm:col-span-7 space-y-2.5\"><span class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">When Are You Usually Free?</span> ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if p.AvailabilitySummary != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 67, "<p class=\"text-[11px] text-ash\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 69, "<p class=\"text-[11px] text-ash\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var27 string
 			templ_7745c5c3_Var27, templ_7745c5c3_Err = templ.JoinStringErrs(p.AvailabilitySummary)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 381, Col: 62}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 407, Col: 62}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var27))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 68, "</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 70, "</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 69, "<div class=\"flex flex-wrap gap-2\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 71, "<div class=\"flex flex-wrap gap-2\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, slot := range p.AvailabilityPresets {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 70, "<label class=\"cursor-pointer\"><input type=\"checkbox\" name=\"availability\" value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 72, "<label class=\"cursor-pointer\"><input type=\"checkbox\" name=\"availability\" value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var28 string
 			templ_7745c5c3_Var28, templ_7745c5c3_Err = templruntime.NewAttributeExpression(slot).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 386, Col: 64}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 412, Col: 64}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var28)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 71, "\" class=\"peer sr-only\"> <span class=\"inline-block rounded-full border border-gold/25 bg-obsidian/70 px-3.5 py-1.5 text-xs font-medium text-ash transition-colors peer-checked:border-copper peer-checked:bg-copper/20 peer-checked:text-moonbone hover:border-gold/50\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 73, "\" class=\"peer sr-only\"> <span class=\"inline-block rounded-full border border-gold/25 bg-obsidian/70 px-3.5 py-1.5 text-xs font-medium text-ash transition-colors peer-checked:border-copper peer-checked:bg-copper/20 peer-checked:text-moonbone hover:border-gold/50\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var29 string
 			templ_7745c5c3_Var29, templ_7745c5c3_Err = templ.JoinStringErrs(slot)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 388, Col: 16}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 414, Col: 16}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var29))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 72, "</span></label>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 74, "</span></label>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 73, "</div></div><div class=\"sm:col-span-5 space-y-2\"><label for=\"date-preferred-day\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Specific Day / Time Note (Optional)</label> <input id=\"date-preferred-day\" type=\"text\" name=\"preferred_day\" maxlength=\"120\" placeholder=\"e.g., Next Thursday around 6:30 PM\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div></div><!-- Optional Social URL --><div class=\"space-y-2\"><label for=\"date-social-url\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Optional: Public IG, LinkedIn, or photo link so I can put a face to the name</label> <input id=\"date-social-url\" type=\"url\" name=\"social_url\" maxlength=\"250\" placeholder=\"https://instagram.com/...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div><!-- 3-Pill Reply Selector -->")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 75, "</div></div><div class=\"sm:col-span-5 space-y-2\"><label for=\"date-preferred-day\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Specific Day / Time Note (Optional)</label> <input id=\"date-preferred-day\" type=\"text\" name=\"preferred_day\" maxlength=\"120\" placeholder=\"e.g., Next Thursday around 6:30 PM\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div></div><!-- Optional Social URL --><div class=\"space-y-2\"><label for=\"date-social-url\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Optional: Public IG, LinkedIn, or photo link so I can put a face to the name</label> <input id=\"date-social-url\" type=\"url\" name=\"social_url\" maxlength=\"250\" placeholder=\"https://instagram.com/...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div><!-- 3-Pill Reply Selector -->")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -628,25 +644,33 @@ func DateBuilder(p *content.Profile, formTS string, turnstileSiteKey string) tem
 			return templ_7745c5c3_Err
 		}
 		if turnstileSiteKey != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 74, "<div class=\"cf-turnstile\" data-sitekey=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 76, "<div class=\"cf-turnstile\" data-sitekey=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var30 string
 			templ_7745c5c3_Var30, templ_7745c5c3_Err = templruntime.NewAttributeExpression(turnstileSiteKey).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 428, Col: 62}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/date_builder.templ`, Line: 454, Col: 62}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var30)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 75, "\" data-theme=\"dark\"></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 77, "\" data-theme=\"dark\"></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 76, "<div id=\"date-form-error\" aria-live=\"polite\"></div><div class=\"flex items-center justify-end\"><button type=\"submit\" class=\"rounded-full border border-gold/40 bg-wax px-7 py-3 text-sm font-semibold text-moonbone shadow-lg hover:bg-wax-hover transition-colors cursor-pointer\">Send Date Invitation</button></div></form></div></section>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 78, "<div id=\"date-form-error\" aria-live=\"polite\"></div><div class=\"flex items-center justify-end\"><button type=\"submit\" class=\"wax-seal-btn inline-flex items-center gap-3 rounded-full border border-gold/45 px-7 py-3 text-sm font-semibold tracking-wide text-moonbone cursor-pointer\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = WaxSealEmblem().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 79, "<span>Seal &amp; Send Date Invitation</span></button></div></form></div><div id=\"date-confirmation-slot\"></div></div></section>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
