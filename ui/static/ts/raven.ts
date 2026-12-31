@@ -34,10 +34,10 @@ export function initRavenStage(): void {
       return;
     }
 
-    // Allow wax-seal fold + raven soar choreography (~1.6s) before revealing confirmation card.
+    // Allow scroll roll-up, wax stamp, and flapping raven soar (~2.15s) before opening confirmation scroll.
     window.setTimeout(() => {
       revealConfirmation();
-    }, 1600);
+    }, 2150);
   };
 
   const observer = new MutationObserver((mutations) => {

@@ -147,64 +147,84 @@ templ ScrollPage(
 				data-init={ fmt.Sprintf("@get('/scroll/%s/stream?count=%d', {retry: 'always', retryInterval: 1000, retryScaler: 1.5, retryMaxWait: 10000, retryMaxCount: 10000, filterSignals: {include: /^$/}})", thread.ID, len(thread.Messages)) }
 			></div>
 
-			<!-- Conversation Thread -->
-			@ScrollMessagesList(thread.Messages)
+			<!-- Unrolled Manuscript Scroll: Conversation Thread + Reply Composer -->
+			<div class="scroll-shell">
+				@ScrollRoller("top")
 
-			<!-- Reply Composer -->
-			<div class="parchment-surface parchment-grain rounded-3xl border border-gold/30 p-6 sm:p-8">
-				<form
-					id="scroll-reply-form"
-					class="relative z-10 space-y-4"
-					data-signals="{scrollReplyBody: ''}"
-					data-on:submit__prevent={ fmt.Sprintf("@post('/scroll/%s/reply', {contentType: 'form'})", thread.ID) }
-				>
-					<input type="hidden" name="form_ts" value={ formTS }/>
-					if isAdmin {
-						<input type="hidden" name="admin" value={ adminToken }/>
-					} else {
-						<div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-							<input type="text" name="website_url" tabindex="-1" autocomplete="off"/>
+				<div class="scroll-vellum parchment-grain px-5 py-9 sm:px-10 sm:py-11 space-y-8">
+					@ScrollCornerFiligree()
+
+					<div class="relative z-10 space-y-8">
+						<!-- Conversation Thread -->
+						@ScrollMessagesList(thread.Messages)
+
+						<div class="flex items-center gap-3 text-gold/45" aria-hidden="true">
+							<span class="h-px flex-1 bg-gold/25"></span>
+							<span class="font-arcane text-[10px] tracking-[0.25em] uppercase">Inscribe a Reply</span>
+							<span class="h-px flex-1 bg-gold/25"></span>
 						</div>
-					}
 
-					<label for="scroll-reply-body" class="block text-xs font-semibold tracking-widest text-gold uppercase">
-						if isAdmin {
-							Write Back as Alex
-						} else {
-							Add a Follow-Up Note
-						}
-					</label>
-					<textarea
-						id="scroll-reply-body"
-						name="body"
-						rows="4"
-						maxlength="4000"
-						required
-						data-bind="scrollReplyBody"
-						placeholder="Write your reply on the scroll..."
-						class="w-full rounded-xl border border-gold/30 bg-obsidian/75 px-4 py-3 text-sm leading-relaxed text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
-					></textarea>
-
-					if !isAdmin && meta.TurnstileSiteKey != "" {
-						<div class="cf-turnstile" data-sitekey={ meta.TurnstileSiteKey } data-theme="dark"></div>
-					}
-
-					<div id="scroll-reply-error" aria-live="polite"></div>
-
-					<div class="flex items-center justify-between gap-4">
-						<span class="text-[11px] text-ash/80">Ctrl+Enter / ⌘+Enter to send</span>
-						<button
-							type="submit"
-							class="rounded-full border border-gold/40 bg-wax px-6 py-2.5 text-sm font-semibold text-moonbone hover:bg-wax-hover transition-colors cursor-pointer"
+						<!-- Reply Composer -->
+						<form
+							id="scroll-reply-form"
+							class="space-y-4"
+							data-signals="{scrollReplyBody: ''}"
+							data-on:submit__prevent={ fmt.Sprintf("@post('/scroll/%s/reply', {contentType: 'form'})", thread.ID) }
 						>
+							<input type="hidden" name="form_ts" value={ formTS }/>
 							if isAdmin {
-								Seal Alex's Reply
+								<input type="hidden" name="admin" value={ adminToken }/>
 							} else {
-								Send Follow-Up Note
+								<div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+									<input type="text" name="website_url" tabindex="-1" autocomplete="off"/>
+								</div>
 							}
-						</button>
+
+							<label for="scroll-reply-body" class="block text-xs font-semibold tracking-widest text-gold uppercase">
+								if isAdmin {
+									Write Back as Alex
+								} else {
+									Add a Follow-Up Note
+								}
+							</label>
+							<textarea
+								id="scroll-reply-body"
+								name="body"
+								rows="4"
+								maxlength="4000"
+								required
+								data-bind="scrollReplyBody"
+								placeholder="Write your reply on the scroll..."
+								class="w-full rounded-xl border border-gold/30 bg-obsidian/75 px-4 py-3 text-sm leading-relaxed text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+							></textarea>
+
+							if !isAdmin && meta.TurnstileSiteKey != "" {
+								<div class="cf-turnstile" data-sitekey={ meta.TurnstileSiteKey } data-theme="dark"></div>
+							}
+
+							<div id="scroll-reply-error" aria-live="polite"></div>
+
+							<div class="flex items-center justify-between gap-4">
+								<span class="text-[11px] text-ash/80">Ctrl+Enter / ⌘+Enter to send</span>
+								<button
+									type="submit"
+									class="wax-seal-btn inline-flex items-center gap-2.5 rounded-full border border-gold/40 px-6 py-2.5 text-sm font-semibold text-moonbone cursor-pointer"
+								>
+									@WaxSealEmblem()
+									<span>
+										if isAdmin {
+											Seal Alex's Reply
+										} else {
+											Send Follow-Up Note
+										}
+									</span>
+								</button>
+							</div>
+						</form>
 					</div>
-				</form>
+				</div>
+
+				@ScrollRoller("bottom")
 			</div>
 
 			<!-- Visitor "Share my number" SMS upgrade (never echoes Phone back) -->

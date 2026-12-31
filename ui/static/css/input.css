@@ -95,25 +95,125 @@
   transform: translateY(1px) scale(0.985);
 }
 
-/* Ritual-paced Raven & folding smoked-vellum animation states */
+/* Physical Smoked Vellum Scroll chrome (turned brass rods + curled parchment) */
+.scroll-shell {
+  position: relative;
+}
+
+.scroll-rod {
+  background: linear-gradient(
+    180deg,
+    #4c3f5a 0%,
+    #2b2236 24%,
+    #181320 56%,
+    #0e0b13 84%,
+    #07050a 100%
+  );
+  border-top: 1px solid rgba(201, 162, 86, 0.32);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.9);
+  box-shadow:
+    0 10px 22px -8px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(240, 213, 146, 0.25);
+}
+
+.scroll-roller-top {
+  margin-bottom: -6px;
+  transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-roller-bottom {
+  margin-top: -6px;
+  transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-vellum {
+  position: relative;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 162, 86, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(184, 107, 67, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 22% 18%, #251e2f 0%, #1b1622 52%, #120e17 100%);
+  border-left: 1px solid rgba(201, 162, 86, 0.34);
+  border-right: 1px solid rgba(201, 162, 86, 0.34);
+  box-shadow:
+    inset 0 26px 32px -14px rgba(0, 0, 0, 0.92),
+    inset 0 -26px 32px -14px rgba(0, 0, 0, 0.92),
+    inset 18px 0 32px -24px rgba(201, 162, 86, 0.2),
+    inset -18px 0 32px -24px rgba(201, 162, 86, 0.2),
+    0 24px 54px -22px rgba(0, 0, 0, 0.88);
+  transform-origin: center center;
+}
+
+@media (min-width: 640px) {
+  .scroll-vellum {
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+  }
+}
+
+/* Wax stamp overlay displayed as scroll rolls shut */
+.scroll-wax-stamp {
+  opacity: 0;
+  transform: scale(1.75) rotate(-14deg);
+}
+
+/* Ritual-paced Scroll roll-up, wax stamp & articulated Raven animation states */
 #raven-stage {
   transition: opacity 450ms ease;
 }
 
-#raven-stage[data-poem-state="sealed"] .parchment-editor-wrap {
-  animation: fold-scroll 850ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+#raven-stage[data-poem-state="sealed"] .scroll-vellum {
+  animation: scroll-roll-shut 950ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
+}
+
+#raven-stage[data-poem-state="sealed"] .scroll-roller-top {
+  animation: roller-close-top 950ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
+}
+
+#raven-stage[data-poem-state="sealed"] .scroll-roller-bottom {
+  animation: roller-close-bottom 950ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
+}
+
+#raven-stage[data-poem-state="sealed"] .scroll-wax-stamp {
+  animation: wax-stamp-in 650ms cubic-bezier(0.2, 0.9, 0.3, 1.15) 180ms forwards;
 }
 
 #raven-stage[data-poem-state="sealed"] .raven-flight-layer {
   opacity: 1;
-  animation: raven-soar 1750ms cubic-bezier(0.22, 1, 0.36, 1) 400ms forwards;
+  animation: raven-soar 1950ms cubic-bezier(0.22, 1, 0.36, 1) 350ms forwards;
 }
+
+#raven-stage[data-poem-state="sealed"] .raven-wing-near {
+  transform-box: view-box;
+  transform-origin: 122px 78px;
+  animation: wing-flap-near 420ms ease-in-out infinite;
+}
+
+#raven-stage[data-poem-state="sealed"] .raven-wing-far {
+  transform-box: view-box;
+  transform-origin: 126px 76px;
+  animation: wing-flap-far 420ms ease-in-out -60ms infinite;
+}
+
+#raven-stage[data-poem-state="sealed"] .raven-body {
+  animation: raven-body-bob 420ms ease-in-out infinite;
+}
+
+#raven-stage[data-poem-state="sealed"] .raven-ember {
+  animation: ember-twinkle 700ms ease-in-out infinite alternate;
+}
+
+#raven-stage[data-poem-state="sealed"] .ember-2 { animation-delay: 140ms; }
+#raven-stage[data-poem-state="sealed"] .ember-3 { animation-delay: 260ms; }
+#raven-stage[data-poem-state="sealed"] .ember-4 { animation-delay: 380ms; }
+#raven-stage[data-poem-state="sealed"] .ember-5 { animation-delay: 480ms; }
 
 .poem-reveal-pending {
   opacity: 0;
   max-height: 0;
   overflow: hidden;
-  transition: opacity 500ms ease;
+  transition: opacity 550ms ease;
 }
 
 #raven-stage[data-poem-revealed="true"] .poem-reveal-pending {
@@ -122,43 +222,105 @@
   overflow: visible;
 }
 
-@keyframes fold-scroll {
+@keyframes scroll-roll-shut {
   0% {
-    transform: scale(1) rotateX(0deg);
+    transform: scaleY(1);
     opacity: 1;
   }
-  55% {
-    transform: scaleY(0.28) scaleX(0.76) rotateX(22deg);
-    opacity: 0.92;
+  58% {
+    transform: scaleY(0.14);
+    opacity: 0.96;
   }
   100% {
-    transform: scale(0.15) translateY(-24px);
+    transform: scaleY(0.02) translateY(-10px);
     opacity: 0;
     pointer-events: none;
   }
 }
 
+@keyframes roller-close-top {
+  0% { transform: translateY(0); opacity: 1; }
+  65% { transform: translateY(115px); opacity: 1; }
+  100% { transform: translateY(115px) scale(0.5); opacity: 0; }
+}
+
+@keyframes roller-close-bottom {
+  0% { transform: translateY(0); opacity: 1; }
+  65% { transform: translateY(-115px); opacity: 1; }
+  100% { transform: translateY(-115px) scale(0.5); opacity: 0; }
+}
+
+@keyframes wax-stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.85) rotate(-18deg);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(0.92) rotate(2deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.75) translateY(-20px);
+  }
+}
+
 @keyframes raven-soar {
   0% {
-    transform: translate(-30px, 30px) scale(0.85) rotate(-6deg);
+    transform: translate(-120px, 72px) scale(0.72) rotate(-10deg);
     opacity: 0;
   }
-  22% {
-    transform: translate(0px, 0px) scale(1) rotate(0deg);
+  18% {
+    transform: translate(-36px, 20px) scale(0.98) rotate(-4deg);
+    opacity: 1;
+  }
+  48% {
+    transform: translate(12px, -8px) scale(1.05) rotate(2deg);
     opacity: 1;
   }
   100% {
-    transform: translate(260px, -190px) scale(0.65) rotate(14deg);
+    transform: translate(270px, -195px) scale(0.58) rotate(16deg);
     opacity: 0;
   }
+}
+
+@keyframes wing-flap-near {
+  0%, 100% { transform: rotate(-22deg) scaleY(1); }
+  50% { transform: rotate(28deg) scaleY(0.78); }
+}
+
+@keyframes wing-flap-far {
+  0%, 100% { transform: rotate(20deg) scaleY(0.92); }
+  50% { transform: rotate(-26deg) scaleY(0.8); }
+}
+
+@keyframes raven-body-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes ember-twinkle {
+  0% { opacity: 0.25; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1.2); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  #raven-stage[data-poem-state="sealed"] .parchment-editor-wrap,
-  #raven-stage[data-poem-state="sealed"] .raven-flight-layer {
+  #raven-stage[data-poem-state="sealed"] .scroll-vellum,
+  #raven-stage[data-poem-state="sealed"] .scroll-roller-top,
+  #raven-stage[data-poem-state="sealed"] .scroll-roller-bottom,
+  #raven-stage[data-poem-state="sealed"] .scroll-wax-stamp,
+  #raven-stage[data-poem-state="sealed"] .raven-flight-layer,
+  #raven-stage[data-poem-state="sealed"] .raven-wing-near,
+  #raven-stage[data-poem-state="sealed"] .raven-wing-far,
+  #raven-stage[data-poem-state="sealed"] .raven-body,
+  #raven-stage[data-poem-state="sealed"] .raven-ember {
     animation: none !important;
   }
 }

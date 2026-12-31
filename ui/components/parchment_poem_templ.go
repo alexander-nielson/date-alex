@@ -26,53 +26,85 @@ func ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string)
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"parchment-poem\" class=\"mx-auto max-w-5xl px-6 py-16\"><div class=\"mb-8 max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Direct Note &amp; Wax Seal</p><h2 class=\"mt-2 font-editorial text-4xl font-semibold text-moonbone\">Send a Note or Leave a Love Poem</h2><p class=\"mt-2 text-sm leading-relaxed text-ash\">Not ready to pick a date yet? Send a quick message, ask me anything, or write a love poem, riddle, or honest confession. Press the blood-moon wax seal and my raven will carry it straight to me. Bonus points if you send me a lock of your hair.</p></div><div id=\"raven-stage\" data-signals=\"{poemState: 'drafting', poemAnonymous: false}\" data-attr:data-poem-state=\"$poemState\" class=\"relative\"><!-- Raven Flight SVG Overlay (triggered when poemState === 'sealed') --><div class=\"raven-flight-layer pointer-events-none absolute inset-0 z-20 flex items-center justify-center opacity-0\" aria-hidden=\"true\"><div class=\"flex flex-col items-center gap-2\"><svg width=\"110\" height=\"84\" viewBox=\"0 0 110 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 46C28 24 52 16 74 28C86 18 96 14 106 18C96 28 91 36 86 44C93 52 99 58 104 64C84 60 68 54 54 48C41 59 24 66 8 68C16 59 18 52 12 46Z\" fill=\"#0D0B11\" stroke=\"#C9A256\" stroke-width=\"1.6\"></path> <circle cx=\"84\" cy=\"30\" r=\"2\" fill=\"#C9A256\"></circle> <rect x=\"44\" y=\"50\" width=\"24\" height=\"10\" rx=\"2\" fill=\"#211C2B\" stroke=\"#C9A256\" stroke-width=\"1.2\"></rect> <circle cx=\"56\" cy=\"55\" r=\"3\" fill=\"#8C2332\"></circle></svg> <span class=\"font-editorial text-sm italic text-gold\">Raven dispatched across the night...</span></div><canvas id=\"raven-rive-canvas\" class=\"hidden\"></canvas></div><div class=\"parchment-editor-wrap parchment-surface parchment-grain rounded-3xl border border-gold/35 p-6 sm:p-10\"><!-- Tarot Corner Filigree --><div class=\"pointer-events-none absolute top-3 left-3 h-5 w-5 border-t border-l border-gold/45 rounded-tl-lg\"></div><div class=\"pointer-events-none absolute top-3 right-3 h-5 w-5 border-t border-r border-gold/45 rounded-tr-lg\"></div><div class=\"pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-gold/45 rounded-bl-lg\"></div><div class=\"pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-gold/45 rounded-br-lg\"></div><form id=\"parchment-poem-form\" class=\"relative z-10 space-y-6\" data-on:submit__prevent=\"@post('/submit/poem', {contentType: 'form'})\"><input type=\"hidden\" name=\"form_ts\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"parchment-poem\" class=\"mx-auto max-w-5xl px-6 py-16\"><div class=\"mb-8 max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Direct Note &amp; Wax Seal</p><h2 class=\"mt-2 font-editorial text-4xl font-semibold text-moonbone\">Send a Note or Leave a Love Poem</h2><p class=\"mt-2 text-sm leading-relaxed text-ash\">Not ready to pick a date yet? Send a quick message, ask me anything, or write a love poem, riddle, or honest confession. Press the blood-moon wax seal and my raven will carry it straight to me. Bonus points if you send me a lock of your hair.</p></div><div id=\"raven-stage\" data-signals=\"{poemState: 'drafting', poemAnonymous: false}\" data-attr:data-poem-state=\"$poemState\" class=\"relative\"><!-- Raven Flight SVG Overlay (triggered when poemState === 'sealed') --><div class=\"raven-flight-layer pointer-events-none absolute inset-0 z-30 flex items-center justify-center opacity-0\" aria-hidden=\"true\"><div class=\"flex flex-col items-center gap-2\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = RavenFlightSVG().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<span class=\"font-editorial text-base italic tracking-wide text-gold drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]\">Raven dispatched across the night...</span></div><canvas id=\"raven-rive-canvas\" class=\"hidden\"></canvas></div><!-- Centered wax stamp animation overlay --><div class=\"pointer-events-none absolute inset-0 z-20 flex items-center justify-center\" aria-hidden=\"true\"><div class=\"scroll-wax-stamp flex h-24 w-24 items-center justify-center rounded-full border-2 border-gold/65 bg-wax shadow-[0_0_40px_rgba(140,35,50,0.85)]\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = WaxSealEmblem().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</div></div><div class=\"parchment-editor-wrap scroll-shell\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = ScrollRoller("top").Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<div class=\"scroll-vellum parchment-grain px-6 py-10 sm:px-12 sm:py-12\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = ScrollCornerFiligree().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<form id=\"parchment-poem-form\" class=\"relative z-10 space-y-6\" data-on:submit__prevent=\"@post('/submit/poem', {contentType: 'form'})\"><input type=\"hidden\" name=\"form_ts\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(formTS).Resolve(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/parchment_poem.templ`, Line: 48, Col: 55}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/parchment_poem.templ`, Line: 49, Col: 55}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "\"><div class=\"absolute -left-[9999px] h-0 w-0 overflow-hidden\" aria-hidden=\"true\"><label>Website URL</label> <input type=\"text\" name=\"website_url\" tabindex=\"-1\" autocomplete=\"off\"></div><!-- Sign Scroll vs Secret Admirer Toggle --><div class=\"flex flex-wrap items-center justify-between gap-4 border-b border-gold/20 pb-4\"><div class=\"inline-flex rounded-full border border-gold/30 bg-obsidian/80 p-1\"><button type=\"button\" data-on:click=\"$poemAnonymous = false\" data-class=\"{'bg-nightshade text-gold': !$poemAnonymous, 'text-ash hover:text-moonbone': $poemAnonymous}\" class=\"rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer\">Sign my scroll</button> <button type=\"button\" data-on:click=\"$poemAnonymous = true\" data-class=\"{'bg-nightshade text-gold': $poemAnonymous, 'text-ash hover:text-moonbone': !$poemAnonymous}\" class=\"rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer\">Send as a Secret Admirer</button></div><input type=\"hidden\" name=\"anonymous\" value=\"false\" data-attr:value=\"$poemAnonymous ? 'true' : 'false'\"> <span class=\"font-editorial text-sm italic text-ash\">Up to 4,000 characters</span></div><div data-show=\"!$poemAnonymous\" class=\"grid gap-5 sm:grid-cols-2\"><div class=\"space-y-2\"><label for=\"poem-sender-name\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Your Name or Alias</label> <input id=\"poem-sender-name\" type=\"text\" name=\"sender_name\" maxlength=\"80\" placeholder=\"Signed, ...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/70 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div><div class=\"space-y-2\"><label for=\"poem-social-url\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Optional: Public IG, LinkedIn, or photo link so I can put a face to the name</label> <input id=\"poem-social-url\" type=\"url\" name=\"social_url\" maxlength=\"250\" placeholder=\"https://...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/70 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div></div><div class=\"space-y-2\"><label for=\"poem-body\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Your Note, Question, or Love Poem</label> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "\"><div class=\"absolute -left-[9999px] h-0 w-0 overflow-hidden\" aria-hidden=\"true\"><label>Website URL</label> <input type=\"text\" name=\"website_url\" tabindex=\"-1\" autocomplete=\"off\"></div><!-- Sign Scroll vs Secret Admirer Toggle --><div class=\"flex flex-wrap items-center justify-between gap-4 border-b border-gold/20 pb-4\"><div class=\"inline-flex rounded-full border border-gold/30 bg-obsidian/80 p-1\"><button type=\"button\" data-on:click=\"$poemAnonymous = false\" data-class=\"{'bg-nightshade text-gold': !$poemAnonymous, 'text-ash hover:text-moonbone': $poemAnonymous}\" class=\"rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer\">Sign my scroll</button> <button type=\"button\" data-on:click=\"$poemAnonymous = true\" data-class=\"{'bg-nightshade text-gold': $poemAnonymous, 'text-ash hover:text-moonbone': !$poemAnonymous}\" class=\"rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer\">Send as a Secret Admirer</button></div><input type=\"hidden\" name=\"anonymous\" value=\"false\" data-attr:value=\"$poemAnonymous ? 'true' : 'false'\"> <span class=\"font-editorial text-sm italic text-ash\">Up to 4,000 characters</span></div><div data-show=\"!$poemAnonymous\" class=\"grid gap-5 sm:grid-cols-2\"><div class=\"space-y-2\"><label for=\"poem-sender-name\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Your Name or Alias</label> <input id=\"poem-sender-name\" type=\"text\" name=\"sender_name\" maxlength=\"80\" placeholder=\"Signed, ...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/70 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div><div class=\"space-y-2\"><label for=\"poem-social-url\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Optional: Public IG, LinkedIn, or photo link so I can put a face to the name</label> <input id=\"poem-social-url\" type=\"url\" name=\"social_url\" maxlength=\"250\" placeholder=\"https://...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/70 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></div></div><div class=\"space-y-2\"><label for=\"poem-body\" class=\"block text-xs font-semibold tracking-widest text-gold uppercase\">Your Note, Question, or Love Poem</label> ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if len(icebreakers) > 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"flex flex-wrap gap-2 pb-1\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<div class=\"flex flex-wrap gap-2 pb-1\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			for _, spark := range icebreakers {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<span class=\"rounded-full border border-gold/25 bg-obsidian/60 px-3 py-1 text-[11px] italic text-ash\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<span class=\"rounded-full border border-gold/25 bg-obsidian/60 px-3 py-1 text-[11px] italic text-ash\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var3 string
 				templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(spark)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/parchment_poem.templ`, Line: 115, Col: 17}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/parchment_poem.templ`, Line: 116, Col: 17}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</span>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</span>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<textarea id=\"poem-body\" name=\"body\" rows=\"6\" maxlength=\"4000\" required placeholder=\"Say whatever's on your mind—a quick hello, a question, a confession, or a love poem in midnight ink...\" class=\"font-editorial w-full rounded-2xl border border-gold/30 bg-obsidian/65 px-5 py-4 text-xl leading-relaxed text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"></textarea></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<textarea id=\"poem-body\" name=\"body\" rows=\"6\" maxlength=\"4000\" required placeholder=\"Say whatever's on your mind—a quick hello, a question, a confession, or a love poem in midnight ink...\" class=\"font-editorial w-full rounded-2xl border border-gold/30 bg-obsidian/65 px-5 py-4 text-xl leading-relaxed text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none\"></textarea></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -81,25 +113,41 @@ func ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string)
 			return templ_7745c5c3_Err
 		}
 		if turnstileSiteKey != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<div class=\"cf-turnstile\" data-sitekey=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<div class=\"cf-turnstile\" data-sitekey=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var4 string
 			templ_7745c5c3_Var4, templ_7745c5c3_Err = templruntime.NewAttributeExpression(turnstileSiteKey).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/parchment_poem.templ`, Line: 134, Col: 63}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/parchment_poem.templ`, Line: 135, Col: 63}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "\" data-theme=\"dark\"></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "\" data-theme=\"dark\"></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div id=\"poem-form-error\" aria-live=\"polite\"></div><div class=\"flex flex-col sm:flex-row items-center justify-between gap-4 pt-2\"><p class=\"text-xs text-ash\">Sealed securely in Alex's private grimoire.</p><button type=\"submit\" class=\"wax-seal-btn inline-flex items-center gap-3 rounded-full border border-gold/40 px-7 py-3.5 text-sm font-semibold tracking-wide text-moonbone cursor-pointer\"><span class=\"inline-block h-3 w-3 rounded-full border border-gold/70 bg-wax-dark\"></span> Press Wax Seal &amp; Dispatch Raven</button></div></form></div><div id=\"poem-confirmation-slot\"></div></div></section>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<div id=\"poem-form-error\" aria-live=\"polite\"></div><div class=\"flex flex-col sm:flex-row items-center justify-between gap-4 pt-2\"><p class=\"text-xs text-ash\">Sealed securely in Alex's private grimoire.</p><button type=\"submit\" class=\"wax-seal-btn inline-flex items-center gap-3 rounded-full border border-gold/45 px-7 py-3 text-sm font-semibold tracking-wide text-moonbone cursor-pointer\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = WaxSealEmblem().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<span>Press Wax Seal &amp; Dispatch Raven</span></button></div></form></div>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = ScrollRoller("bottom").Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</div><div id=\"poem-confirmation-slot\"></div></div></section>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
