@@ -28,12 +28,12 @@ func Hero(h content.HeroSection, vitals []content.VitalPill) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section class=\"relative overflow-hidden border-b border-gold/20\"><div class=\"mx-auto max-w-5xl px-6 py-16 md:py-22 space-y-12\"><div class=\"grid gap-12 md:grid-cols-12 md:items-center\"><div class=\"md:col-span-7 space-y-6\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section class=\"relative overflow-hidden border-b border-gold/20\"><div class=\"mx-auto max-w-5xl px-4 sm:px-6 py-10 sm:py-16 md:py-22 space-y-10 sm:space-y-12\"><div class=\"grid gap-8 md:gap-12 md:grid-cols-12 md:items-center\"><div class=\"md:col-span-7 space-y-6\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if h.Badge != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"inline-flex items-center gap-2.5 rounded-full border border-gold/30 bg-grimoire px-4 py-1.5 text-xs font-semibold tracking-widest text-gold uppercase\"><span class=\"h-1.5 w-1.5 rounded-full bg-copper\"></span> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"inline-flex items-center gap-2 rounded-2xl sm:rounded-full border border-gold/30 bg-grimoire px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wider sm:tracking-widest text-gold uppercase\"><span class=\"h-1.5 w-1.5 shrink-0 rounded-full bg-copper\"></span> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -51,7 +51,7 @@ func Hero(h content.HeroSection, vitals []content.VitalPill) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<h1 class=\"font-editorial text-5xl sm:text-6xl font-semibold leading-[1.06] tracking-tight text-moonbone\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<h1 class=\"font-editorial text-4xl sm:text-6xl font-semibold leading-[1.06] tracking-tight text-moonbone\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -77,7 +77,7 @@ func Hero(h content.HeroSection, vitals []content.VitalPill) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</p><div class=\"flex flex-wrap items-center gap-4 pt-2\"><a href=\"#date-builder\" class=\"inline-flex items-center gap-2 rounded-full border border-gold/35 bg-wax px-6 py-3 text-sm font-semibold text-moonbone shadow-lg shadow-black/40 hover:bg-wax-hover transition-colors\">Plan Our First Date</a> <a href=\"#parchment-poem\" class=\"inline-flex items-center gap-2 rounded-full border border-gold/35 bg-nightshade px-6 py-3 text-sm font-semibold text-moonbone hover:border-copper/60 hover:bg-grimoire transition-colors\">Send a Note or Poem</a></div></div><div class=\"md:col-span-5\"><div class=\"parchment-surface tarot-card relative overflow-hidden rounded-3xl p-3\"><div class=\"relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-obsidian/90 flex items-center justify-center border border-gold/25\"><!-- Tarot Corner Filigree --><div class=\"pointer-events-none absolute top-3 left-3 h-5 w-5 border-t border-l border-gold/45\"></div><div class=\"pointer-events-none absolute top-3 right-3 h-5 w-5 border-t border-r border-gold/45\"></div><div class=\"pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-gold/45\"></div><div class=\"pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-gold/45\"></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</p><div class=\"flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2\"><a href=\"#date-builder\" class=\"inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-gold/35 bg-wax px-6 py-3 text-sm font-semibold text-moonbone shadow-lg shadow-black/40 hover:bg-wax-hover transition-colors\">Plan Our First Date</a> <a href=\"#parchment-poem\" class=\"inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-gold/35 bg-nightshade px-6 py-3 text-sm font-semibold text-moonbone hover:border-copper/60 hover:bg-grimoire transition-colors\">Send a Note or Poem</a></div></div><div class=\"md:col-span-5\"><div class=\"parchment-surface tarot-card relative overflow-hidden rounded-3xl p-3\"><div class=\"relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-obsidian/90 flex items-center justify-center border border-gold/25\"><!-- Tarot Corner Filigree --><div class=\"pointer-events-none absolute top-3 left-3 h-5 w-5 border-t border-l border-gold/45\"></div><div class=\"pointer-events-none absolute top-3 right-3 h-5 w-5 border-t border-r border-gold/45\"></div><div class=\"pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-gold/45\"></div><div class=\"pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-gold/45\"></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -121,7 +121,7 @@ func Hero(h content.HeroSection, vitals []content.VitalPill) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</div><div class=\"mt-3 flex items-center justify-between px-2 pb-1 text-xs text-ash\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</div><div class=\"mt-3 flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-ash\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -146,7 +146,7 @@ func Hero(h content.HeroSection, vitals []content.VitalPill) templ.Component {
 				return templ_7745c5c3_Err
 			}
 			for _, v := range vitals {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<div class=\"rounded-2xl border border-gold/20 bg-grimoire/75 px-4 py-3 text-center sm:text-left\"><p class=\"font-arcane text-[10px] tracking-[0.18em] text-gold/85 uppercase\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<div class=\"rounded-2xl border border-gold/20 bg-grimoire/75 px-3.5 py-2.5 sm:px-4 sm:py-3 text-left\"><p class=\"font-arcane text-[10px] tracking-[0.18em] text-gold/85 uppercase\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

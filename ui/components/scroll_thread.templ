@@ -18,7 +18,7 @@ templ ScrollPage(
 	meta layouts.PageMeta,
 ) {
 	@layouts.Base(meta) {
-		<section class="mx-auto max-w-3xl px-6 py-12 sm:py-16 space-y-8">
+		<section class="mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-16 space-y-6 sm:space-y-8">
 			<div class="flex flex-wrap items-center justify-between gap-4">
 				<div>
 					<p class="text-xs font-semibold tracking-widest text-gold uppercase">
@@ -28,7 +28,7 @@ templ ScrollPage(
 							Private Two-Way Secret Scroll
 						}
 					</p>
-					<h1 class="mt-1 font-editorial text-4xl font-semibold text-moonbone">
+					<h1 class="mt-1 font-editorial text-3xl sm:text-4xl font-semibold text-moonbone">
 						if thread.Type == store.ThreadPoem {
 							Smoked Vellum &amp; Raven Thread
 						} else if thread.Type == store.ThreadDateRequest {
@@ -38,7 +38,7 @@ templ ScrollPage(
 						}
 					</h1>
 				</div>
-				<div class="flex items-center gap-2">
+				<div class="flex flex-wrap items-center gap-2">
 					<span class="inline-flex items-center gap-1.5 rounded-full border border-sage/40 bg-sage/10 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-sage uppercase">
 						<span class="h-1.5 w-1.5 rounded-full bg-sage animate-pulse"></span>
 						Live Scroll
@@ -122,9 +122,9 @@ templ ScrollPage(
 				<div data-ignore class="rounded-2xl border border-gold/25 bg-grimoire/90 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 					<div class="min-w-0">
 						<p class="text-xs font-semibold tracking-widest text-gold uppercase">Bookmark This Scroll</p>
-						<p class="mt-1 truncate font-mono text-xs text-ash">{ scrollURL }</p>
+						<p class="mt-1 break-all sm:truncate font-mono text-xs text-ash">{ scrollURL }</p>
 					</div>
-					<div class="flex items-center gap-2 shrink-0">
+					<div class="flex flex-wrap items-center gap-2 shrink-0">
 						<button
 							type="button"
 							data-copy-scroll={ scrollURL }
@@ -154,7 +154,7 @@ templ ScrollPage(
 			<div class="scroll-shell">
 				@ScrollRoller("top")
 
-				<div class="scroll-vellum parchment-grain px-5 py-9 sm:px-10 sm:py-11 space-y-8">
+				<div class="scroll-vellum parchment-grain px-4 py-8 sm:px-10 sm:py-11 space-y-6 sm:space-y-8">
 					@ScrollCornerFiligree()
 
 					<div class="relative z-10 space-y-8">
@@ -198,20 +198,22 @@ templ ScrollPage(
 								required
 								data-bind="scrollReplyBody"
 								placeholder="Write your reply on the scroll..."
-								class="w-full rounded-xl border border-gold/30 bg-obsidian/75 px-4 py-3 text-sm leading-relaxed text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+								class="w-full rounded-xl border border-gold/30 bg-obsidian/75 px-4 py-3 text-base sm:text-sm leading-relaxed text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
 							></textarea>
 
 							if !isAdmin && meta.TurnstileSiteKey != "" {
-								<div class="cf-turnstile" data-sitekey={ meta.TurnstileSiteKey } data-theme="dark"></div>
+								<div class="cf-turnstile-wrap">
+									<div class="cf-turnstile" data-sitekey={ meta.TurnstileSiteKey } data-theme="dark" data-size="flexible"></div>
+								</div>
 							}
 
 							<div id="scroll-reply-error" aria-live="polite"></div>
 
 							<div class="flex items-center justify-between gap-4">
-								<span class="text-[11px] text-ash/80">Ctrl+Enter / ⌘+Enter to send</span>
+								<span class="hidden sm:inline text-[11px] text-ash/80">Ctrl+Enter / ⌘+Enter to send</span>
 								<button
 									type="submit"
-									class="wax-seal-btn inline-flex items-center gap-2.5 rounded-full border border-gold/40 px-6 py-2.5 text-sm font-semibold text-moonbone cursor-pointer"
+									class="wax-seal-btn w-full sm:w-auto inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full border border-gold/40 px-6 py-2.5 text-sm font-semibold text-moonbone cursor-pointer"
 								>
 									@WaxSealEmblem()
 									<span>
@@ -245,12 +247,12 @@ templ ScrollMessagesList(messages []store.Note) {
 				id={ fmt.Sprintf("scroll-msg-%d", i) }
 				data-ignore
 				class={
-					"rounded-2xl border p-6 space-y-2",
-					templ.KV("border-gold/40 bg-grimoire/95 mr-4 sm:mr-12", m.Author == "alex"),
-					templ.KV("border-copper/35 bg-nightshade/80 ml-4 sm:ml-12", m.Author != "alex"),
+					"rounded-2xl border p-4 sm:p-6 space-y-2",
+					templ.KV("border-gold/40 bg-grimoire/95 mr-2 sm:mr-12", m.Author == "alex"),
+					templ.KV("border-copper/35 bg-nightshade/80 ml-2 sm:ml-12", m.Author != "alex"),
 				}
 			>
-				<div class="flex items-center justify-between text-xs">
+				<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
 					<span class={ "font-semibold tracking-wider uppercase", templ.KV("text-gold", m.Author == "alex"), templ.KV("text-copper", m.Author != "alex") }>
 						if m.Author == "alex" {
 							Alex Nielson
@@ -262,7 +264,7 @@ templ ScrollMessagesList(messages []store.Note) {
 						{ m.SentAt.UTC().Format("Jan 2, 2006 · 15:04 UTC") }
 					</time>
 				</div>
-				<p class="whitespace-pre-wrap text-sm leading-relaxed text-moonbone">{ m.Body }</p>
+				<p class="whitespace-pre-wrap break-words text-sm leading-relaxed text-moonbone">{ m.Body }</p>
 			</article>
 		}
 	</div>
@@ -285,7 +287,7 @@ templ ScrollUpgradeCard(threadID string, hasSharedPhone bool, formTS string, tur
 					<button
 						type="button"
 						data-on:click="$showUpgradeForm = !$showUpgradeForm"
-						class="rounded-full border border-gold/40 bg-nightshade px-5 py-2 text-xs font-semibold text-moonbone hover:border-gold transition-colors cursor-pointer shrink-0"
+						class="min-h-[44px] rounded-full border border-gold/40 bg-nightshade px-5 py-2 text-xs font-semibold text-moonbone hover:border-gold transition-colors cursor-pointer shrink-0"
 					>
 						Send Alex my number
 					</button>
@@ -303,19 +305,22 @@ templ ScrollUpgradeCard(threadID string, hasSharedPhone bool, formTS string, tur
 						<input
 							type="tel"
 							name="phone"
+							inputmode="tel"
 							required
 							placeholder="(555) 234-5678"
-							class="flex-1 rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+							class="flex-1 rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-base sm:text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
 						/>
 						<button
 							type="submit"
-							class="rounded-full bg-wax px-6 py-2.5 text-xs font-semibold text-moonbone hover:bg-wax-hover transition-colors cursor-pointer"
+							class="min-h-[44px] rounded-full bg-wax px-6 py-2.5 text-xs font-semibold text-moonbone hover:bg-wax-hover transition-colors cursor-pointer"
 						>
 							Share Number Privately
 						</button>
 					</div>
 					if turnstileSiteKey != "" {
-						<div class="cf-turnstile" data-sitekey={ turnstileSiteKey } data-theme="dark"></div>
+						<div class="cf-turnstile-wrap">
+							<div class="cf-turnstile" data-sitekey={ turnstileSiteKey } data-theme="dark" data-size="flexible"></div>
+						</div>
 					}
 					<div id="scroll-upgrade-error" aria-live="polite"></div>
 				</form>

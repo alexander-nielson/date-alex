@@ -14,7 +14,7 @@ templ SubmissionConfirmation(containerID string, kind string, replyMethod string
 	<div id={ containerID } class={ templ.KV("poem-reveal-pending", isPoem) }>
 		<div class="scroll-shell">
 			@ScrollRoller("top")
-			<div class="scroll-vellum parchment-grain px-8 py-10 sm:px-12 sm:py-12 space-y-5">
+			<div class="scroll-vellum parchment-grain px-4 py-8 sm:px-12 sm:py-12 space-y-5">
 				@ScrollCornerFiligree()
 				<div class="relative z-10 space-y-4">
 					<div class="inline-flex items-center gap-2 rounded-full border border-sage/50 bg-sage/15 px-3.5 py-1 text-xs font-semibold tracking-wider text-sage uppercase">
@@ -22,7 +22,7 @@ templ SubmissionConfirmation(containerID string, kind string, replyMethod string
 						Scroll Sealed &amp; Delivered
 					</div>
 
-					<h3 class="font-editorial text-3xl sm:text-4xl font-semibold text-moonbone">
+					<h3 class="font-editorial text-2xl sm:text-4xl font-semibold text-moonbone">
 						if kind == "poem" {
 							Your parchment has taken flight.
 						} else if kind == "date_request" {
@@ -52,28 +52,28 @@ templ SubmissionConfirmation(containerID string, kind string, replyMethod string
 							<div class="flex flex-col sm:flex-row sm:items-center gap-3">
 								<a
 									href={ templ.SafeURL(scrollURL) }
-									class="truncate font-mono text-xs text-moonbone underline decoration-gold/50 hover:text-gold"
+									class="min-w-0 max-w-full break-all sm:truncate font-mono text-xs text-moonbone underline decoration-gold/50 hover:text-gold"
 								>
 									{ scrollURL }
 								</a>
-								<div class="flex items-center gap-2 shrink-0">
+								<div class="flex flex-wrap items-center gap-2 shrink-0">
 									<a
 										href={ templ.SafeURL(scrollURL) }
-										class="rounded-full border border-gold/50 bg-wax px-4 py-1.5 text-xs font-semibold text-moonbone hover:bg-wax-hover transition-colors"
+										class="rounded-full border border-gold/50 bg-wax px-4 py-2 text-xs font-semibold text-moonbone hover:bg-wax-hover transition-colors"
 									>
 										Open Scroll
 									</a>
 									<button
 										type="button"
 										data-copy-scroll={ scrollURL }
-										class="rounded-full border border-gold/40 bg-nightshade px-4 py-1.5 text-xs font-semibold text-moonbone hover:border-gold transition-colors cursor-pointer"
+										class="rounded-full border border-gold/40 bg-nightshade px-4 py-2 text-xs font-semibold text-moonbone hover:border-gold transition-colors cursor-pointer"
 									>
 										Copy Link
 									</button>
 									<button
 										type="button"
 										data-share-scroll={ scrollURL }
-										class="rounded-full border border-copper/40 bg-copper/20 px-4 py-1.5 text-xs font-semibold text-moonbone hover:bg-copper/35 transition-colors cursor-pointer"
+										class="rounded-full border border-copper/40 bg-copper/20 px-4 py-2 text-xs font-semibold text-moonbone hover:bg-copper/35 transition-colors cursor-pointer"
 									>
 										Share
 									</button>

@@ -108,7 +108,7 @@ func ReplySelector(signalName string, defaultMethod string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\" class=\"rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer\"><span class=\"block font-semibold\">Text Me</span> <span class=\"block text-[11px] opacity-80\">Personal SMS</span></button> <button type=\"button\" data-on:click=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\" class=\"min-h-[52px] rounded-xl border px-3.5 py-3 sm:py-2.5 text-left text-sm font-medium transition-colors cursor-pointer\"><span class=\"block font-semibold\">Text Me</span> <span class=\"block text-[11px] opacity-80\">Personal SMS</span></button> <button type=\"button\" data-on:click=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -147,7 +147,7 @@ func ReplySelector(signalName string, defaultMethod string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "\" class=\"rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer\"><span class=\"block font-semibold\">Email Me</span> <span class=\"block text-[11px] opacity-80\">Raven receipt + reply</span></button> <button type=\"button\" data-on:click=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "\" class=\"min-h-[52px] rounded-xl border px-3.5 py-3 sm:py-2.5 text-left text-sm font-medium transition-colors cursor-pointer\"><span class=\"block font-semibold\">Email Me</span> <span class=\"block text-[11px] opacity-80\">Raven receipt + reply</span></button> <button type=\"button\" data-on:click=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -186,7 +186,7 @@ func ReplySelector(signalName string, defaultMethod string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "\" class=\"rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer\"><span class=\"block font-semibold\">Secret Scroll</span> <span class=\"block text-[11px] opacity-80\">Anonymous link</span></button></div></div><!-- SMS input & microcopy --><div data-show=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "\" class=\"min-h-[52px] rounded-xl border px-3.5 py-3 sm:py-2.5 text-left text-sm font-medium transition-colors cursor-pointer\"><span class=\"block font-semibold\">Secret Scroll</span> <span class=\"block text-[11px] opacity-80\">Anonymous link</span></button></div></div><!-- SMS input & microcopy --><div data-show=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -199,27 +199,27 @@ func ReplySelector(signalName string, defaultMethod string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" class=\"space-y-2 rounded-xl border border-gold/20 bg-obsidian/55 p-4\"><label class=\"block text-xs font-medium text-moonbone\">Your Phone Number</label> <input type=\"tel\" name=\"phone\" autocomplete=\"tel\" placeholder=\"(555) 234-5678\" class=\"w-full rounded-lg border border-gold/30 bg-nightshade px-3.5 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"><p class=\"text-xs leading-relaxed text-ash\">No automated spam—I'll text you personally from my local number.</p></div><!-- Email input & microcopy --><div data-show=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" class=\"space-y-2 rounded-xl border border-gold/20 bg-obsidian/55 p-4\"><label class=\"block text-xs font-medium text-moonbone\">Your Phone Number</label> <input type=\"tel\" name=\"phone\" inputmode=\"tel\" autocomplete=\"tel\" placeholder=\"(555) 234-5678\" class=\"w-full rounded-lg border border-gold/30 bg-nightshade px-3.5 py-2.5 text-base sm:text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"><p class=\"text-xs leading-relaxed text-ash\">No automated spam—I'll text you personally from my local number.</p></div><!-- Email input & microcopy --><div data-show=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var15 string
 		templ_7745c5c3_Var15, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("$%s === 'email'", signalName)).Resolve(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/reply_selector.templ`, Line: 72, Col: 61}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/reply_selector.templ`, Line: 73, Col: 61}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var15)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\" class=\"space-y-2 rounded-xl border border-gold/20 bg-obsidian/55 p-4\"><label class=\"block text-xs font-medium text-moonbone\">Your Email Address</label> <input type=\"email\" name=\"email\" autocomplete=\"email\" placeholder=\"you@example.com\" class=\"w-full rounded-lg border border-gold/30 bg-nightshade px-3.5 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"><p class=\"text-xs leading-relaxed text-ash\">My digital raven will drop a receipt in your inbox right away, and I'll reply personally.</p></div><!-- Secret Scroll microcopy (zero required contact fields) --><div data-show=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\" class=\"space-y-2 rounded-xl border border-gold/20 bg-obsidian/55 p-4\"><label class=\"block text-xs font-medium text-moonbone\">Your Email Address</label> <input type=\"email\" name=\"email\" inputmode=\"email\" autocapitalize=\"none\" autocorrect=\"off\" autocomplete=\"email\" placeholder=\"you@example.com\" class=\"w-full rounded-lg border border-gold/30 bg-nightshade px-3.5 py-2.5 text-base sm:text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"><p class=\"text-xs leading-relaxed text-ash\">My digital raven will drop a receipt in your inbox right away, and I'll reply personally.</p></div><!-- Secret Scroll microcopy (zero required contact fields) --><div data-show=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var16 string
 		templ_7745c5c3_Var16, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("$%s === 'scroll'", signalName)).Resolve(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/reply_selector.templ`, Line: 87, Col: 62}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/reply_selector.templ`, Line: 91, Col: 62}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var16)
 		if templ_7745c5c3_Err != nil {

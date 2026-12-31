@@ -144,7 +144,7 @@ func SubmissionConfirmation(containerID string, kind string, replyMethod string,
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"scroll-vellum parchment-grain px-8 py-10 sm:px-12 sm:py-12 space-y-5\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"scroll-vellum parchment-grain px-4 py-8 sm:px-12 sm:py-12 space-y-5\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -152,7 +152,7 @@ func SubmissionConfirmation(containerID string, kind string, replyMethod string,
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<div class=\"relative z-10 space-y-4\"><div class=\"inline-flex items-center gap-2 rounded-full border border-sage/50 bg-sage/15 px-3.5 py-1 text-xs font-semibold tracking-wider text-sage uppercase\"><span class=\"h-1.5 w-1.5 rounded-full bg-sage\"></span> Scroll Sealed &amp; Delivered</div><h3 class=\"font-editorial text-3xl sm:text-4xl font-semibold text-moonbone\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<div class=\"relative z-10 space-y-4\"><div class=\"inline-flex items-center gap-2 rounded-full border border-sage/50 bg-sage/15 px-3.5 py-1 text-xs font-semibold tracking-wider text-sage uppercase\"><span class=\"h-1.5 w-1.5 rounded-full bg-sage\"></span> Scroll Sealed &amp; Delivered</div><h3 class=\"font-editorial text-2xl sm:text-4xl font-semibold text-moonbone\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -206,7 +206,7 @@ func SubmissionConfirmation(containerID string, kind string, replyMethod string,
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "\" class=\"truncate font-mono text-xs text-moonbone underline decoration-gold/50 hover:text-gold\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "\" class=\"min-w-0 max-w-full break-all sm:truncate font-mono text-xs text-moonbone underline decoration-gold/50 hover:text-gold\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -219,7 +219,7 @@ func SubmissionConfirmation(containerID string, kind string, replyMethod string,
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</a><div class=\"flex items-center gap-2 shrink-0\"><a href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</a><div class=\"flex flex-wrap items-center gap-2 shrink-0\"><a href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -232,7 +232,7 @@ func SubmissionConfirmation(containerID string, kind string, replyMethod string,
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "\" class=\"rounded-full border border-gold/50 bg-wax px-4 py-1.5 text-xs font-semibold text-moonbone hover:bg-wax-hover transition-colors\">Open Scroll</a> <button type=\"button\" data-copy-scroll=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "\" class=\"rounded-full border border-gold/50 bg-wax px-4 py-2 text-xs font-semibold text-moonbone hover:bg-wax-hover transition-colors\">Open Scroll</a> <button type=\"button\" data-copy-scroll=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -245,7 +245,7 @@ func SubmissionConfirmation(containerID string, kind string, replyMethod string,
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "\" class=\"rounded-full border border-gold/40 bg-nightshade px-4 py-1.5 text-xs font-semibold text-moonbone hover:border-gold transition-colors cursor-pointer\">Copy Link</button> <button type=\"button\" data-share-scroll=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "\" class=\"rounded-full border border-gold/40 bg-nightshade px-4 py-2 text-xs font-semibold text-moonbone hover:border-gold transition-colors cursor-pointer\">Copy Link</button> <button type=\"button\" data-share-scroll=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -258,7 +258,7 @@ func SubmissionConfirmation(containerID string, kind string, replyMethod string,
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "\" class=\"rounded-full border border-copper/40 bg-copper/20 px-4 py-1.5 text-xs font-semibold text-moonbone hover:bg-copper/35 transition-colors cursor-pointer\">Share</button></div></div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "\" class=\"rounded-full border border-copper/40 bg-copper/20 px-4 py-2 text-xs font-semibold text-moonbone hover:bg-copper/35 transition-colors cursor-pointer\">Share</button></div></div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

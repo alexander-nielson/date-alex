@@ -28,12 +28,12 @@ func ProfileSections(p *content.Profile) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"about\" class=\"mx-auto max-w-5xl px-6 py-16 space-y-20\"><!-- Positive Qualities (4 Cards) --><div class=\"space-y-8\"><div class=\"max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-copper uppercase\">Who You're Meeting</p><h2 class=\"mt-2 font-editorial text-4xl font-semibold text-moonbone\">A Few Things You Should Know</h2></div><div class=\"grid gap-6 sm:grid-cols-2\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section id=\"about\" class=\"mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-16 space-y-14 sm:space-y-20 scroll-mt-28\"><!-- Positive Qualities (4 Cards) --><div class=\"space-y-8\"><div class=\"max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-copper uppercase\">Who You're Meeting</p><h2 class=\"mt-2 font-editorial text-3xl sm:text-4xl font-semibold text-moonbone\">A Few Things You Should Know</h2></div><div class=\"grid gap-6 sm:grid-cols-2\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, q := range p.PositiveQualities {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<article class=\"tarot-card rounded-2xl p-6 transition-colors hover:border-gold/45\"><h3 class=\"font-editorial text-2xl font-semibold text-moonbone\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<article class=\"tarot-card rounded-2xl p-5 sm:p-6 transition-colors hover:border-gold/45\"><h3 class=\"font-editorial text-2xl font-semibold text-moonbone\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -69,7 +69,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		if len(p.Gallery) > 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div id=\"gallery\" class=\"space-y-8\"><div class=\"flex flex-col sm:flex-row sm:items-end justify-between gap-4\"><div class=\"max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Snapshots &amp; Lore</p><h2 class=\"mt-2 font-editorial text-4xl font-semibold text-moonbone\">From the Study &amp; the Mountains</h2></div></div><div class=\"grid gap-5 sm:grid-cols-2 lg:grid-cols-3\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div id=\"gallery\" class=\"space-y-8 scroll-mt-28\"><div class=\"flex flex-col sm:flex-row sm:items-end justify-between gap-4\"><div class=\"max-w-2xl\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Snapshots &amp; Lore</p><h2 class=\"mt-2 font-editorial text-3xl sm:text-4xl font-semibold text-moonbone\">From the Study &amp; the Mountains</h2></div></div><div class=\"grid gap-5 sm:grid-cols-2 lg:grid-cols-3\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -79,7 +79,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 					return templ_7745c5c3_Err
 				}
 				if item.Kind == "video" {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, " id=\"intro-video\" class=\"tarot-card group rounded-2xl p-2.5 transition-colors hover:border-gold/45 scroll-mt-24\"")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, " id=\"intro-video\" class=\"tarot-card group rounded-2xl p-2.5 transition-colors hover:border-gold/45 scroll-mt-28\"")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -121,7 +121,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "\" controls preload=\"metadata\" playsinline class=\"h-full w-full object-cover\"></video>")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "\" controls controlslist=\"nodownload\" preload=\"metadata\" playsinline class=\"h-full w-full object-cover\"></video>")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
@@ -133,13 +133,13 @@ func ProfileSections(p *content.Profile) templ.Component {
 						var templ_7745c5c3_Var6 string
 						templ_7745c5c3_Var6, templ_7745c5c3_Err = templruntime.NewAttributeExpression(item.URL).ResolveURL(ctx)
 						if templ_7745c5c3_Err != nil {
-							return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 60, Col: 25}
+							return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 61, Col: 25}
 						}
 						_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\" controls preload=\"metadata\" playsinline class=\"h-full w-full object-cover\"></video>")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\" controls controlslist=\"nodownload\" preload=\"metadata\" playsinline class=\"h-full w-full object-cover\"></video>")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
@@ -152,7 +152,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 					var templ_7745c5c3_Var7 string
 					templ_7745c5c3_Var7, templ_7745c5c3_Err = templruntime.NewAttributeExpression(item.URL).ResolveURL(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 69, Col: 24}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 71, Col: 24}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
 					if templ_7745c5c3_Err != nil {
@@ -165,7 +165,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 					var templ_7745c5c3_Var8 string
 					templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.NewAttributeExpression(item.Title).Resolve(ctx)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 70, Col: 26}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 72, Col: 26}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
 					if templ_7745c5c3_Err != nil {
@@ -198,7 +198,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 					var templ_7745c5c3_Var9 string
 					templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(item.PlaceholderGlyph)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 88, Col: 108}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 90, Col: 108}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 					if templ_7745c5c3_Err != nil {
@@ -211,7 +211,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 					var templ_7745c5c3_Var10 string
 					templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(item.Title)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 89, Col: 90}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 91, Col: 90}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 					if templ_7745c5c3_Err != nil {
@@ -229,7 +229,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 				var templ_7745c5c3_Var11 string
 				templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(item.Title)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 96, Col: 82}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 98, Col: 82}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 				if templ_7745c5c3_Err != nil {
@@ -242,7 +242,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 				var templ_7745c5c3_Var12 string
 				templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(item.Caption)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 97, Col: 66}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 99, Col: 66}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
 				if templ_7745c5c3_Err != nil {
@@ -263,14 +263,14 @@ func ProfileSections(p *content.Profile) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		if p.Epigraph.Quote != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "<figure class=\"mx-auto max-w-3xl text-center py-6 space-y-4\"><div class=\"mx-auto flex items-center justify-center gap-4 text-gold/50\"><span class=\"h-px w-16 bg-gold/30\"></span> <span class=\"text-xs tracking-widest\">✦</span> <span class=\"h-px w-16 bg-gold/30\"></span></div><blockquote class=\"font-editorial text-2xl sm:text-3xl italic leading-relaxed text-moonbone\">“")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "<figure class=\"mx-auto max-w-3xl text-center py-6 space-y-4\"><div class=\"mx-auto flex items-center justify-center gap-4 text-gold/50\"><span class=\"h-px w-16 bg-gold/30\"></span> <span class=\"text-xs tracking-widest\">✦</span> <span class=\"h-px w-16 bg-gold/30\"></span></div><blockquote class=\"px-2 font-editorial text-xl sm:text-3xl italic leading-relaxed text-moonbone\">“")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var13 string
 			templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinStringErrs(p.Epigraph.Quote)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 114, Col: 26}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 116, Col: 26}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
 			if templ_7745c5c3_Err != nil {
@@ -283,7 +283,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 			var templ_7745c5c3_Var14 string
 			templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinStringErrs(p.Epigraph.Author)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 117, Col: 24}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 119, Col: 24}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var14))
 			if templ_7745c5c3_Err != nil {
@@ -301,7 +301,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 				var templ_7745c5c3_Var15 string
 				templ_7745c5c3_Var15, templ_7745c5c3_Err = templ.JoinStringErrs(p.Epigraph.Source)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 119, Col: 52}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 121, Col: 52}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var15))
 				if templ_7745c5c3_Err != nil {
@@ -317,14 +317,14 @@ func ProfileSections(p *content.Profile) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<!-- Life Philosophy & Pillars (Charred Grimoire Card) --><div class=\"parchment-surface parchment-grain rounded-3xl border border-gold/30 p-8 sm:p-12\"><div class=\"relative z-10 grid gap-8 md:grid-cols-12 md:items-start\"><div class=\"md:col-span-6 space-y-3\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Life Philosophy</p><h2 class=\"font-editorial text-3xl sm:text-4xl font-semibold leading-snug text-moonbone\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<!-- Life Philosophy & Pillars (Charred Grimoire Card) --><div class=\"parchment-surface parchment-grain rounded-3xl border border-gold/30 p-5 sm:p-8 md:p-12\"><div class=\"relative z-10 grid gap-8 md:grid-cols-12 md:items-start\"><div class=\"md:col-span-6 space-y-3\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Life Philosophy</p><h2 class=\"font-editorial text-2xl sm:text-3xl md:text-4xl font-semibold leading-snug text-moonbone\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var16 string
 		templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.JoinStringErrs(p.LifePhilosophy.Summary)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 131, Col: 32}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 133, Col: 32}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var16))
 		if templ_7745c5c3_Err != nil {
@@ -342,7 +342,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 			var templ_7745c5c3_Var17 string
 			templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.JoinStringErrs(pillar)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 139, Col: 22}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 141, Col: 22}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var17))
 			if templ_7745c5c3_Err != nil {
@@ -358,7 +358,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		if len(p.PersonalityNotes) > 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "<article class=\"tarot-card rounded-2xl p-6 space-y-4\"><div><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">The Field Guide</p><h3 class=\"mt-1 font-editorial text-2xl font-semibold text-moonbone\">Charts &amp; Specs</h3></div><dl class=\"space-y-3 text-xs leading-relaxed\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "<article class=\"tarot-card rounded-2xl p-5 sm:p-6 space-y-4\"><div><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">The Field Guide</p><h3 class=\"mt-1 font-editorial text-2xl font-semibold text-moonbone\">Charts &amp; Specs</h3></div><dl class=\"space-y-3 text-xs leading-relaxed\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -370,7 +370,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 				var templ_7745c5c3_Var18 string
 				templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.JoinStringErrs(note.Label)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 158, Col: 83}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 160, Col: 83}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var18))
 				if templ_7745c5c3_Err != nil {
@@ -383,7 +383,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 				var templ_7745c5c3_Var19 string
 				templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.JoinStringErrs(note.Value)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 159, Col: 48}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 161, Col: 48}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var19))
 				if templ_7745c5c3_Err != nil {
@@ -399,14 +399,14 @@ func ProfileSections(p *content.Profile) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "<article class=\"tarot-card rounded-2xl p-6 space-y-4\"><div><p class=\"text-xs font-semibold tracking-widest text-sage uppercase\">Routines &amp; Rhythm</p><h3 class=\"mt-1 font-editorial text-2xl font-semibold text-moonbone\">Ideal Sunday &amp; Sleep</h3></div><div class=\"space-y-4 text-xs leading-relaxed text-ash\"><div><p class=\"font-semibold tracking-wider text-moonbone uppercase mb-1\">A Great Sunday</p><p>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "<article class=\"tarot-card rounded-2xl p-5 sm:p-6 space-y-4\"><div><p class=\"text-xs font-semibold tracking-widest text-sage uppercase\">Routines &amp; Rhythm</p><h3 class=\"mt-1 font-editorial text-2xl font-semibold text-moonbone\">Ideal Sunday &amp; Sleep</h3></div><div class=\"space-y-4 text-xs leading-relaxed text-ash\"><div><p class=\"font-semibold tracking-wider text-moonbone uppercase mb-1\">A Great Sunday</p><p>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var20 string
 		templ_7745c5c3_Var20, templ_7745c5c3_Err = templ.JoinStringErrs(p.HomeAndRhythm.IdealSunday)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 174, Col: 38}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 176, Col: 38}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var20))
 		if templ_7745c5c3_Err != nil {
@@ -419,20 +419,20 @@ func ProfileSections(p *content.Profile) templ.Component {
 		var templ_7745c5c3_Var21 string
 		templ_7745c5c3_Var21, templ_7745c5c3_Err = templ.JoinStringErrs(p.HomeAndRhythm.NightRitual)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 178, Col: 38}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 180, Col: 38}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var21))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "</p></div></div></article><article class=\"tarot-card rounded-2xl p-6 space-y-4\"><div><p class=\"text-xs font-semibold tracking-widest text-copper uppercase\">Home &amp; Heart</p><h3 class=\"mt-1 font-editorial text-2xl font-semibold text-moonbone\">Cats, Kids &amp; Future</h3></div><p class=\"text-xs leading-relaxed text-ash\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "</p></div></div></article><article class=\"tarot-card rounded-2xl p-5 sm:p-6 space-y-4\"><div><p class=\"text-xs font-semibold tracking-widest text-copper uppercase\">Home &amp; Heart</p><h3 class=\"mt-1 font-editorial text-2xl font-semibold text-moonbone\">Cats, Kids &amp; Future</h3></div><p class=\"text-xs leading-relaxed text-ash\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var22 string
 		templ_7745c5c3_Var22, templ_7745c5c3_Err = templ.JoinStringErrs(p.HomeAndRhythm.CatsAndFamily)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 188, Col: 79}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 190, Col: 79}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var22))
 		if templ_7745c5c3_Err != nil {
@@ -445,13 +445,13 @@ func ProfileSections(p *content.Profile) templ.Component {
 		var templ_7745c5c3_Var23 string
 		templ_7745c5c3_Var23, templ_7745c5c3_Err = templ.JoinStringErrs(p.CurrentlyInto.DailyRitual)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 191, Col: 78}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 193, Col: 78}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var23))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, "</p></div></article></div><!-- Match Traits + Currently Into Mini-Shelf --><div class=\"grid gap-8 md:grid-cols-12\"><div class=\"md:col-span-7 tarot-card rounded-2xl p-7 space-y-5\"><div><p class=\"text-xs font-semibold tracking-widest text-copper uppercase\">Who I'm Hoping to Meet</p><h2 class=\"mt-1 font-editorial text-3xl font-semibold text-moonbone\">You Might Be My Match If...</h2></div><ul class=\"space-y-3\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, "</p></div></article></div><!-- Match Traits + Currently Into Mini-Shelf --><div class=\"grid gap-8 md:grid-cols-12\"><div class=\"md:col-span-7 tarot-card rounded-2xl p-5 sm:p-7 space-y-5\"><div><p class=\"text-xs font-semibold tracking-widest text-copper uppercase\">Who I'm Hoping to Meet</p><h2 class=\"mt-1 font-editorial text-2xl sm:text-3xl font-semibold text-moonbone\">You Might Be My Match If...</h2></div><ul class=\"space-y-3\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -463,7 +463,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 			var templ_7745c5c3_Var24 string
 			templ_7745c5c3_Var24, templ_7745c5c3_Err = templ.JoinStringErrs(trait)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 207, Col: 20}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 209, Col: 20}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var24))
 			if templ_7745c5c3_Err != nil {
@@ -474,7 +474,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 53, "</ul></div><div class=\"md:col-span-5 tarot-card rounded-2xl p-7 space-y-6\"><div><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">On the Nightstand</p><h2 class=\"mt-1 font-editorial text-3xl font-semibold text-moonbone\">Currently Into</h2></div><div class=\"space-y-2\"><p class=\"text-[11px] font-semibold tracking-widest text-copper uppercase\">Books I Keep Recommending</p><ul class=\"space-y-1.5 text-xs leading-relaxed text-ash\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 53, "</ul></div><div class=\"md:col-span-5 tarot-card rounded-2xl p-5 sm:p-7 space-y-6\"><div><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">On the Nightstand</p><h2 class=\"mt-1 font-editorial text-2xl sm:text-3xl font-semibold text-moonbone\">Currently Into</h2></div><div class=\"space-y-2\"><p class=\"text-[11px] font-semibold tracking-widest text-copper uppercase\">Books I Keep Recommending</p><ul class=\"space-y-1.5 text-xs leading-relaxed text-ash\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -486,7 +486,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 			var templ_7745c5c3_Var25 string
 			templ_7745c5c3_Var25, templ_7745c5c3_Err = templ.JoinStringErrs(book)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 224, Col: 20}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 226, Col: 20}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var25))
 			if templ_7745c5c3_Err != nil {
@@ -509,7 +509,7 @@ func ProfileSections(p *content.Profile) templ.Component {
 			var templ_7745c5c3_Var26 string
 			templ_7745c5c3_Var26, templ_7745c5c3_Err = templ.JoinStringErrs(artist)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 234, Col: 16}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/profile_sections.templ`, Line: 236, Col: 16}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var26))
 			if templ_7745c5c3_Err != nil {

@@ -1,10 +1,10 @@
 package components
 
 templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string) {
-	<section id="parchment-poem" class="mx-auto max-w-5xl px-6 py-16">
+	<section id="parchment-poem" class="mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-16 scroll-mt-28">
 		<div class="mb-8 max-w-2xl">
 			<p class="text-xs font-semibold tracking-widest text-gold uppercase">Direct Note &amp; Wax Seal</p>
-			<h2 class="mt-2 font-editorial text-4xl font-semibold text-moonbone">Send a Note or Leave a Love Poem</h2>
+			<h2 class="mt-2 font-editorial text-3xl sm:text-4xl font-semibold text-moonbone">Send a Note or Leave a Love Poem</h2>
 			<p class="mt-2 text-sm leading-relaxed text-ash">
 				Not ready to pick a date yet? Send a quick message, ask me anything, or write a love poem, riddle, or honest confession. Press the blood-moon wax seal and my raven will carry it straight to me. Bonus points if you send me a lock of your hair.
 			</p>
@@ -41,7 +41,7 @@ templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string
 			<div class="seal-editor-wrap parchment-editor-wrap scroll-shell">
 				@ScrollRoller("top")
 
-				<div class="scroll-vellum parchment-grain px-6 py-10 sm:px-12 sm:py-12">
+				<div class="scroll-vellum parchment-grain px-4 py-8 sm:px-12 sm:py-12">
 					@ScrollCornerFiligree()
 
 					<form
@@ -57,12 +57,12 @@ templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string
 
 					<!-- Sign Scroll vs Secret Admirer Toggle -->
 					<div class="flex flex-wrap items-center justify-between gap-4 border-b border-gold/20 pb-4">
-						<div class="inline-flex rounded-full border border-gold/30 bg-obsidian/80 p-1">
+						<div class="grid grid-cols-2 w-full sm:w-auto sm:inline-flex rounded-2xl sm:rounded-full border border-gold/30 bg-obsidian/80 p-1 gap-1">
 							<button
 								type="button"
 								data-on:click="$poemAnonymous = false"
 								data-class="{'bg-nightshade text-gold': !$poemAnonymous, 'text-ash hover:text-moonbone': $poemAnonymous}"
-								class="rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+								class="rounded-xl sm:rounded-full px-3 py-2 sm:px-4 sm:py-1.5 text-xs font-semibold text-center transition-colors cursor-pointer"
 							>
 								Sign my scroll
 							</button>
@@ -70,7 +70,7 @@ templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string
 								type="button"
 								data-on:click="$poemAnonymous = true"
 								data-class="{'bg-nightshade text-gold': $poemAnonymous, 'text-ash hover:text-moonbone': !$poemAnonymous}"
-								class="rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+								class="rounded-xl sm:rounded-full px-3 py-2 sm:px-4 sm:py-1.5 text-xs font-semibold text-center transition-colors cursor-pointer"
 							>
 								Send as a Secret Admirer
 							</button>
@@ -90,7 +90,7 @@ templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string
 								name="sender_name"
 								maxlength="80"
 								placeholder="Signed, ..."
-								class="w-full rounded-xl border border-gold/30 bg-obsidian/70 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+								class="w-full rounded-xl border border-gold/30 bg-obsidian/70 px-4 py-2.5 text-base sm:text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
 							/>
 						</div>
 						<div class="space-y-2">
@@ -101,9 +101,12 @@ templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string
 								id="poem-social-url"
 								type="url"
 								name="social_url"
+								inputmode="url"
+								autocapitalize="none"
+								autocorrect="off"
 								maxlength="250"
 								placeholder="https://..."
-								class="w-full rounded-xl border border-gold/30 bg-obsidian/70 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+								class="w-full rounded-xl border border-gold/30 bg-obsidian/70 px-4 py-2.5 text-base sm:text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
 							/>
 						</div>
 					</div>
@@ -128,14 +131,16 @@ templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string
 							maxlength="4000"
 							required
 							placeholder="Say whatever's on your mind—a quick hello, a question, a confession, or a love poem in midnight ink..."
-							class="font-editorial w-full rounded-2xl border border-gold/30 bg-obsidian/65 px-5 py-4 text-xl leading-relaxed text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none"
+							class="font-editorial w-full rounded-2xl border border-gold/30 bg-obsidian/65 px-4 py-3.5 sm:px-5 sm:py-4 text-lg sm:text-xl leading-relaxed text-moonbone placeholder:text-ash/55 focus:border-gold focus:outline-none"
 						></textarea>
 					</div>
 
 					@ReplySelector("poemReplyMethod", "scroll")
 
 					if turnstileSiteKey != "" {
-						<div class="cf-turnstile" data-sitekey={ turnstileSiteKey } data-theme="dark"></div>
+						<div class="cf-turnstile-wrap">
+							<div class="cf-turnstile" data-sitekey={ turnstileSiteKey } data-theme="dark" data-size="flexible"></div>
+						</div>
 					}
 
 					<div id="poem-form-error" aria-live="polite"></div>
@@ -146,7 +151,7 @@ templ ParchmentPoem(formTS string, turnstileSiteKey string, icebreakers []string
 						</p>
 						<button
 							type="submit"
-							class="wax-seal-btn inline-flex items-center gap-3 rounded-full border border-gold/45 px-7 py-3 text-sm font-semibold tracking-wide text-moonbone cursor-pointer"
+							class="wax-seal-btn w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full border border-gold/45 px-7 py-3 text-sm font-semibold tracking-wide text-moonbone cursor-pointer"
 						>
 							@WaxSealEmblem()
 							<span>Press Wax Seal &amp; Dispatch Raven</span>

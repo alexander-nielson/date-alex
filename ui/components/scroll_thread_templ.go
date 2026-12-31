@@ -54,7 +54,7 @@ func ScrollPage(
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section class=\"mx-auto max-w-3xl px-6 py-12 sm:py-16 space-y-8\"><div class=\"flex flex-wrap items-center justify-between gap-4\"><div><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section class=\"mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-16 space-y-6 sm:space-y-8\"><div class=\"flex flex-wrap items-center justify-between gap-4\"><div><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -69,7 +69,7 @@ func ScrollPage(
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</p><h1 class=\"mt-1 font-editorial text-4xl font-semibold text-moonbone\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</p><h1 class=\"mt-1 font-editorial text-3xl sm:text-4xl font-semibold text-moonbone\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -89,7 +89,7 @@ func ScrollPage(
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</h1></div><div class=\"flex items-center gap-2\"><span class=\"inline-flex items-center gap-1.5 rounded-full border border-sage/40 bg-sage/10 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-sage uppercase\"><span class=\"h-1.5 w-1.5 rounded-full bg-sage animate-pulse\"></span> Live Scroll</span> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</h1></div><div class=\"flex flex-wrap items-center gap-2\"><span class=\"inline-flex items-center gap-1.5 rounded-full border border-sage/40 bg-sage/10 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-sage uppercase\"><span class=\"h-1.5 w-1.5 rounded-full bg-sage animate-pulse\"></span> Live Scroll</span> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -395,20 +395,20 @@ func ScrollPage(
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "<!-- Visitor bookmark/share bar --> <div data-ignore class=\"rounded-2xl border border-gold/25 bg-grimoire/90 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4\"><div class=\"min-w-0\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Bookmark This Scroll</p><p class=\"mt-1 truncate font-mono text-xs text-ash\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "<!-- Visitor bookmark/share bar --> <div data-ignore class=\"rounded-2xl border border-gold/25 bg-grimoire/90 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4\"><div class=\"min-w-0\"><p class=\"text-xs font-semibold tracking-widest text-gold uppercase\">Bookmark This Scroll</p><p class=\"mt-1 break-all sm:truncate font-mono text-xs text-ash\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var17 string
 				templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.JoinStringErrs(scrollURL)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 125, Col: 69}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 125, Col: 82}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var17))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "</p></div><div class=\"flex items-center gap-2 shrink-0\"><button type=\"button\" data-copy-scroll=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "</p></div><div class=\"flex flex-wrap items-center gap-2 shrink-0\"><button type=\"button\" data-copy-scroll=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -460,7 +460,7 @@ func ScrollPage(
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, "<div class=\"scroll-vellum parchment-grain px-5 py-9 sm:px-10 sm:py-11 space-y-8\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, "<div class=\"scroll-vellum parchment-grain px-4 py-8 sm:px-10 sm:py-11 space-y-6 sm:space-y-8\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -545,30 +545,30 @@ func ScrollPage(
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 62, "</label> <textarea id=\"scroll-reply-body\" name=\"body\" rows=\"4\" maxlength=\"4000\" required data-bind=\"scrollReplyBody\" placeholder=\"Write your reply on the scroll...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/75 px-4 py-3 text-sm leading-relaxed text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></textarea> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 62, "</label> <textarea id=\"scroll-reply-body\" name=\"body\" rows=\"4\" maxlength=\"4000\" required data-bind=\"scrollReplyBody\" placeholder=\"Write your reply on the scroll...\" class=\"w-full rounded-xl border border-gold/30 bg-obsidian/75 px-4 py-3 text-base sm:text-sm leading-relaxed text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"></textarea> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if !isAdmin && meta.TurnstileSiteKey != "" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 63, "<div class=\"cf-turnstile\" data-sitekey=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 63, "<div class=\"cf-turnstile-wrap\"><div class=\"cf-turnstile\" data-sitekey=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var24 string
 				templ_7745c5c3_Var24, templ_7745c5c3_Err = templruntime.NewAttributeExpression(meta.TurnstileSiteKey).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 205, Col: 70}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 206, Col: 71}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var24)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 64, "\" data-theme=\"dark\"></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 64, "\" data-theme=\"dark\" data-size=\"flexible\"></div></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 65, "<div id=\"scroll-reply-error\" aria-live=\"polite\"></div><div class=\"flex items-center justify-between gap-4\"><span class=\"text-[11px] text-ash/80\">Ctrl+Enter / ⌘+Enter to send</span> <button type=\"submit\" class=\"wax-seal-btn inline-flex items-center gap-2.5 rounded-full border border-gold/40 px-6 py-2.5 text-sm font-semibold text-moonbone cursor-pointer\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 65, "<div id=\"scroll-reply-error\" aria-live=\"polite\"></div><div class=\"flex items-center justify-between gap-4\"><span class=\"hidden sm:inline text-[11px] text-ash/80\">Ctrl+Enter / ⌘+Enter to send</span> <button type=\"submit\" class=\"wax-seal-btn w-full sm:w-auto inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full border border-gold/40 px-6 py-2.5 text-sm font-semibold text-moonbone cursor-pointer\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -656,7 +656,7 @@ func ScrollMessagesList(messages []store.Note) templ.Component {
 				var templ_7745c5c3_Var26 string
 				templ_7745c5c3_Var26, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("scroll-msg-%d", i)).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 245, Col: 40}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 247, Col: 40}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var26)
 				if templ_7745c5c3_Err != nil {
@@ -666,9 +666,9 @@ func ScrollMessagesList(messages []store.Note) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var27 = []any{"rounded-2xl border p-6 space-y-2",
-					templ.KV("border-gold/40 bg-grimoire/95 mr-4 sm:mr-12", m.Author == "alex"),
-					templ.KV("border-copper/35 bg-nightshade/80 ml-4 sm:ml-12", m.Author != "alex"),
+				var templ_7745c5c3_Var27 = []any{"rounded-2xl border p-4 sm:p-6 space-y-2",
+					templ.KV("border-gold/40 bg-grimoire/95 mr-2 sm:mr-12", m.Author == "alex"),
+					templ.KV("border-copper/35 bg-nightshade/80 ml-2 sm:ml-12", m.Author != "alex"),
 				}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var27...)
 				if templ_7745c5c3_Err != nil {
@@ -697,7 +697,7 @@ func ScrollMessagesList(messages []store.Note) templ.Component {
 				}
 				templ.ReleaseBuffer(templ_7745c5c3_Buffer)
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 76, "><div class=\"flex items-center justify-between text-xs\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 76, "><div class=\"flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -759,7 +759,7 @@ func ScrollMessagesList(messages []store.Note) templ.Component {
 			var templ_7745c5c3_Var31 string
 			templ_7745c5c3_Var31, templ_7745c5c3_Err = templruntime.NewAttributeExpression(m.SentAt.UTC().Format(time.RFC3339)).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 261, Col: 57}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 263, Col: 57}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var31)
 			if templ_7745c5c3_Err != nil {
@@ -772,20 +772,20 @@ func ScrollMessagesList(messages []store.Note) templ.Component {
 			var templ_7745c5c3_Var32 string
 			templ_7745c5c3_Var32, templ_7745c5c3_Err = templ.JoinStringErrs(m.SentAt.UTC().Format("Jan 2, 2006 · 15:04 UTC"))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 262, Col: 57}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 264, Col: 57}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var32))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 84, "</time></div><p class=\"whitespace-pre-wrap text-sm leading-relaxed text-moonbone\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 84, "</time></div><p class=\"whitespace-pre-wrap break-words text-sm leading-relaxed text-moonbone\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var33 string
 			templ_7745c5c3_Var33, templ_7745c5c3_Err = templ.JoinStringErrs(m.Body)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 265, Col: 81}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 267, Col: 93}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var33))
 			if templ_7745c5c3_Err != nil {
@@ -831,14 +831,14 @@ func ScrollUpgradeCard(threadID string, hasSharedPhone bool, formTS string, turn
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 89, "<div class=\"relative z-10 space-y-4\" data-signals=\"{showUpgradeForm: false}\"><div class=\"flex flex-col sm:flex-row sm:items-center justify-between gap-4\"><div><h2 class=\"font-editorial text-2xl font-semibold text-moonbone\">Ready for a real text?</h2><p class=\"text-xs text-ash\">You can drop your phone number anytime—only Alex ever sees it.</p></div><button type=\"button\" data-on:click=\"$showUpgradeForm = !$showUpgradeForm\" class=\"rounded-full border border-gold/40 bg-nightshade px-5 py-2 text-xs font-semibold text-moonbone hover:border-gold transition-colors cursor-pointer shrink-0\">Send Alex my number</button></div><form data-show=\"$showUpgradeForm\" data-on:submit__prevent=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 89, "<div class=\"relative z-10 space-y-4\" data-signals=\"{showUpgradeForm: false}\"><div class=\"flex flex-col sm:flex-row sm:items-center justify-between gap-4\"><div><h2 class=\"font-editorial text-2xl font-semibold text-moonbone\">Ready for a real text?</h2><p class=\"text-xs text-ash\">You can drop your phone number anytime—only Alex ever sees it.</p></div><button type=\"button\" data-on:click=\"$showUpgradeForm = !$showUpgradeForm\" class=\"min-h-[44px] rounded-full border border-gold/40 bg-nightshade px-5 py-2 text-xs font-semibold text-moonbone hover:border-gold transition-colors cursor-pointer shrink-0\">Send Alex my number</button></div><form data-show=\"$showUpgradeForm\" data-on:submit__prevent=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var35 string
 			templ_7745c5c3_Var35, templ_7745c5c3_Err = templruntime.NewAttributeExpression(fmt.Sprintf("@post('/scroll/%s/upgrade', {contentType: 'form'})", threadID)).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 295, Col: 106}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 297, Col: 106}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var35)
 			if templ_7745c5c3_Err != nil {
@@ -851,31 +851,31 @@ func ScrollUpgradeCard(threadID string, hasSharedPhone bool, formTS string, turn
 			var templ_7745c5c3_Var36 string
 			templ_7745c5c3_Var36, templ_7745c5c3_Err = templruntime.NewAttributeExpression(formTS).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 298, Col: 55}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 300, Col: 55}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var36)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 91, "\"><div class=\"absolute -left-[9999px] h-0 w-0 overflow-hidden\" aria-hidden=\"true\"><input type=\"text\" name=\"website_url\" tabindex=\"-1\" autocomplete=\"off\"></div><div class=\"flex flex-col sm:flex-row gap-3\"><input type=\"tel\" name=\"phone\" required placeholder=\"(555) 234-5678\" class=\"flex-1 rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"> <button type=\"submit\" class=\"rounded-full bg-wax px-6 py-2.5 text-xs font-semibold text-moonbone hover:bg-wax-hover transition-colors cursor-pointer\">Share Number Privately</button></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 91, "\"><div class=\"absolute -left-[9999px] h-0 w-0 overflow-hidden\" aria-hidden=\"true\"><input type=\"text\" name=\"website_url\" tabindex=\"-1\" autocomplete=\"off\"></div><div class=\"flex flex-col sm:flex-row gap-3\"><input type=\"tel\" name=\"phone\" inputmode=\"tel\" required placeholder=\"(555) 234-5678\" class=\"flex-1 rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-2.5 text-base sm:text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none\"> <button type=\"submit\" class=\"min-h-[44px] rounded-full bg-wax px-6 py-2.5 text-xs font-semibold text-moonbone hover:bg-wax-hover transition-colors cursor-pointer\">Share Number Privately</button></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if turnstileSiteKey != "" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 92, "<div class=\"cf-turnstile\" data-sitekey=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 92, "<div class=\"cf-turnstile-wrap\"><div class=\"cf-turnstile\" data-sitekey=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var37 string
 				templ_7745c5c3_Var37, templ_7745c5c3_Err = templruntime.NewAttributeExpression(turnstileSiteKey).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 318, Col: 63}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `ui/components/scroll_thread.templ`, Line: 322, Col: 64}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var37)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 93, "\" data-theme=\"dark\"></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 93, "\" data-theme=\"dark\" data-size=\"flexible\"></div></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

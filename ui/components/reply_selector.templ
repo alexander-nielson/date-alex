@@ -25,7 +25,7 @@ templ ReplySelector(signalName string, defaultMethod string) {
 					data-on:click={ fmt.Sprintf("$%s = 'sms'", signalName) }
 					data-attr:aria-pressed={ fmt.Sprintf("$%s === 'sms' ? 'true' : 'false'", signalName) }
 					data-class={ fmt.Sprintf("{'border-gold bg-wax text-moonbone shadow-md': $%s === 'sms', 'border-gold/25 bg-obsidian/70 text-ash hover:text-moonbone hover:border-gold/50': $%s !== 'sms'}", signalName, signalName) }
-					class="rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer"
+					class="min-h-[52px] rounded-xl border px-3.5 py-3 sm:py-2.5 text-left text-sm font-medium transition-colors cursor-pointer"
 				>
 					<span class="block font-semibold">Text Me</span>
 					<span class="block text-[11px] opacity-80">Personal SMS</span>
@@ -35,7 +35,7 @@ templ ReplySelector(signalName string, defaultMethod string) {
 					data-on:click={ fmt.Sprintf("$%s = 'email'", signalName) }
 					data-attr:aria-pressed={ fmt.Sprintf("$%s === 'email' ? 'true' : 'false'", signalName) }
 					data-class={ fmt.Sprintf("{'border-gold bg-wax text-moonbone shadow-md': $%s === 'email', 'border-gold/25 bg-obsidian/70 text-ash hover:text-moonbone hover:border-gold/50': $%s !== 'email'}", signalName, signalName) }
-					class="rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer"
+					class="min-h-[52px] rounded-xl border px-3.5 py-3 sm:py-2.5 text-left text-sm font-medium transition-colors cursor-pointer"
 				>
 					<span class="block font-semibold">Email Me</span>
 					<span class="block text-[11px] opacity-80">Raven receipt + reply</span>
@@ -45,7 +45,7 @@ templ ReplySelector(signalName string, defaultMethod string) {
 					data-on:click={ fmt.Sprintf("$%s = 'scroll'", signalName) }
 					data-attr:aria-pressed={ fmt.Sprintf("$%s === 'scroll' ? 'true' : 'false'", signalName) }
 					data-class={ fmt.Sprintf("{'border-gold bg-wax text-moonbone shadow-md': $%s === 'scroll', 'border-gold/25 bg-obsidian/70 text-ash hover:text-moonbone hover:border-gold/50': $%s !== 'scroll'}", signalName, signalName) }
-					class="rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer"
+					class="min-h-[52px] rounded-xl border px-3.5 py-3 sm:py-2.5 text-left text-sm font-medium transition-colors cursor-pointer"
 				>
 					<span class="block font-semibold">Secret Scroll</span>
 					<span class="block text-[11px] opacity-80">Anonymous link</span>
@@ -59,9 +59,10 @@ templ ReplySelector(signalName string, defaultMethod string) {
 			<input
 				type="tel"
 				name="phone"
+				inputmode="tel"
 				autocomplete="tel"
 				placeholder="(555) 234-5678"
-				class="w-full rounded-lg border border-gold/30 bg-nightshade px-3.5 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+				class="w-full rounded-lg border border-gold/30 bg-nightshade px-3.5 py-2.5 text-base sm:text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
 			/>
 			<p class="text-xs leading-relaxed text-ash">
 				No automated spam—I'll text you personally from my local number.
@@ -74,9 +75,12 @@ templ ReplySelector(signalName string, defaultMethod string) {
 			<input
 				type="email"
 				name="email"
+				inputmode="email"
+				autocapitalize="none"
+				autocorrect="off"
 				autocomplete="email"
 				placeholder="you@example.com"
-				class="w-full rounded-lg border border-gold/30 bg-nightshade px-3.5 py-2.5 text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
+				class="w-full rounded-lg border border-gold/30 bg-nightshade px-3.5 py-2.5 text-base sm:text-sm text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
 			/>
 			<p class="text-xs leading-relaxed text-ash">
 				My digital raven will drop a receipt in your inbox right away, and I'll reply personally.

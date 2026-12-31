@@ -22,12 +22,26 @@
 }
 
 @layer base {
+  html, body {
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+
   html {
     scroll-behavior: smooth;
     background-color: var(--color-obsidian);
     color: var(--color-moonbone);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 
   h1, h2, h3, .font-editorial {
@@ -126,10 +140,24 @@
   transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+@media (hover: none), (pointer: coarse) {
+  .parchment-grain::before {
+    filter: none;
+    opacity: 0.08;
+    background-image: radial-gradient(rgba(201, 162, 86, 0.22) 1px, transparent 0);
+    background-size: 18px 18px;
+  }
+}
+
+.cf-turnstile-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .scroll-vellum {
   position: relative;
-  margin-left: 0.5rem;
-  margin-right: 0.5rem;
+  margin-left: 0.25rem;
+  margin-right: 0.25rem;
   background:
     radial-gradient(ellipse at 50% 0%, rgba(201, 162, 86, 0.08) 0%, transparent 55%),
     radial-gradient(ellipse at 50% 100%, rgba(184, 107, 67, 0.07) 0%, transparent 50%),
@@ -160,6 +188,7 @@
 
 /* Ritual-paced Scroll roll-up, wax stamp & articulated Raven animation states */
 .seal-stage {
+  overflow-x: clip;
   transition: opacity 450ms ease;
 }
 

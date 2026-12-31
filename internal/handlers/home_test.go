@@ -67,6 +67,17 @@ func TestHomeAndHealthz(t *testing.T) {
 	if !strings.Contains(raw, `<meta name="robots" content="noindex, nofollow"`) || !strings.Contains(raw, `<meta name="robots" content="noai, noimageai"`) {
 		t.Error("GET / missing noindex/noai robots meta tags")
 	}
+	for _, want := range []string{
+		`viewport-fit=cover`,
+		`<meta name="theme-color" content="#0d0b11"`,
+		`<meta name="format-detection" content="telephone=no"`,
+		`aria-label="Quick navigation"`,
+		`inputmode="tel"`,
+	} {
+		if !strings.Contains(raw, want) {
+			t.Errorf("GET / missing mobile enhancement %q", want)
+		}
+	}
 
 	// Unknown path should 404
 	req404 := httptest.NewRequest(http.MethodGet, "/missing-page", nil)
