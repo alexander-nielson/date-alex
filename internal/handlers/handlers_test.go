@@ -380,6 +380,9 @@ func TestScrollTwoWayReplyAndUpgrade(t *testing.T) {
 	if !strings.Contains(recAdminPost.Body.String(), "Thank you for writing") {
 		t.Fatalf("expected admin reply in SSE patch, got:\n%s", recAdminPost.Body.String())
 	}
+	if !strings.Contains(recAdminPost.Body.String(), `"scrollReplyBody":""`) {
+		t.Fatalf("expected scrollReplyBody signal reset in SSE patch, got:\n%s", recAdminPost.Body.String())
+	}
 
 	// Visitor posts follow-up reply (triggers NotifyScrollReply)
 	visitorReplyForm := url.Values{
@@ -413,5 +416,78 @@ func TestScrollTwoWayReplyAndUpgrade(t *testing.T) {
 	}
 	if len(spy.upgrades) != 1 || spy.upgrades[0].Phone != "+12065550188" {
 		t.Fatalf("expected upgrade notification with normalized phone, got %+v", spy.upgrades)
+	}
+}
+
+func TestScrollRealtimeStream(t *testing.T) {
+	_, scr, mem, _, _, baseNow := newTestRig(t)
+	scr.StreamMaxDuration = 250 * time.Millisecond
+
+	id, err := store.NewThreadID()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := mem.Create(t.Context(), &store.Thread{
+		ID:          id,
+		Type:        store.ThreadMessage,
+		CreatedAt:   baseNow,
+		UpdatedAt:   baseNow,
+		ReplyMethod: store.ReplyScroll,
+		Phone:       "+15550101111",
+		Email:       "hidden-stream@example.com",
+		Messages:    []store.Note{{Author: "visitor", Body: "Opening note", SentAt: baseNow}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	req := httptest.NewRequest(http.MethodGet, "/scroll/"+id+"/stream?count=1", nil)
+	req.SetPathValue("token", id)
+	rec := httptest.NewRecorder()
+
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		scr.StreamScroll(rec, req)
+	}()
+
+	time.Sleep(40 * time.Millisecond)
+	if _, err := mem.AppendMessage(t.Context(), id, store.Note{
+		Author: "alex",
+		Body:   "Realtime hello from Alex",
+		SentAt: baseNow.Add(2 * time.Second),
+	}); err != nil {
+		t.Fatalf("AppendMessage() error: %v", err)
+	}
+
+	select {
+	case <-done:
+	case <-time.After(2 * time.Second):
+		t.Fatal("StreamScroll did not exit after StreamMaxDuration")
+	}
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200", rec.Code)
+	}
+	if ct := rec.Header().Get("Content-Type"); !strings.Contains(ct, "text/event-stream") {
+		t.Errorf("Content-Type = %q, want text/event-stream", ct)
+	}
+	if cc := rec.Header().Get("Cache-Control"); !strings.Contains(cc, "no-cache") {
+		t.Errorf("Cache-Control = %q, want no-cache", cc)
+	}
+	if robots := rec.Header().Get("X-Robots-Tag"); robots != "noindex, nofollow" {
+		t.Errorf("X-Robots-Tag = %q, want noindex, nofollow", robots)
+	}
+
+	streamBody := rec.Body.String()
+	if !strings.Contains(streamBody, "id: 2") {
+		t.Errorf("expected SSE event id 2, got:\n%s", streamBody)
+	}
+	if !strings.Contains(streamBody, `id="scroll-messages"`) || !strings.Contains(streamBody, "Realtime hello from Alex") {
+		t.Errorf("expected live message patch in SSE stream, got:\n%s", streamBody)
+	}
+	for _, secretVal := range []string{"+15550101111", "hidden-stream@example.com", "+15550199999"} {
+		if strings.Contains(streamBody, secretVal) {
+			t.Fatalf("SSE stream leaked PII %q", secretVal)
+		}
 	}
 }

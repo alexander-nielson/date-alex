@@ -133,6 +133,42 @@ func (f *FirestoreStore) UpgradeToSMS(ctx context.Context, id string, normalized
 	return updated, nil
 }
 
+// Watch streams Firestore document snapshots for thread id until ctx is cancelled.
+func (f *FirestoreStore) Watch(ctx context.Context, id string) (<-chan *Thread, error) {
+	it := f.docRef(id).Snapshots(ctx)
+	ch := make(chan *Thread, 1)
+
+	go func() {
+		defer close(ch)
+		defer it.Stop()
+		for {
+			snap, err := it.Next()
+			if err != nil || !snap.Exists() {
+				return
+			}
+			var t Thread
+			if err := snap.DataTo(&t); err != nil {
+				continue
+			}
+			select {
+			case ch <- &t:
+			default:
+				select {
+				case <-ch:
+				default:
+				}
+				select {
+				case ch <- &t:
+				case <-ctx.Done():
+					return
+				}
+			}
+		}
+	}()
+
+	return ch, nil
+}
+
 func (f *FirestoreStore) Close() error {
 	return f.client.Close()
 }

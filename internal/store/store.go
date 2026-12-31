@@ -68,6 +68,7 @@ type ThreadStore interface {
 	Get(ctx context.Context, id string) (*Thread, error)
 	AppendMessage(ctx context.Context, id string, note Note) (*Thread, error)
 	UpgradeToSMS(ctx context.Context, id string, normalizedPhone string) (*Thread, error)
+	Watch(ctx context.Context, id string) (<-chan *Thread, error)
 	Close() error
 }
 

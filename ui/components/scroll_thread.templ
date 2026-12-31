@@ -3,6 +3,7 @@ package components
 import (
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/alexander-nielson/date-alex/internal/store"
 	"github.com/alexander-nielson/date-alex/ui/layouts"
@@ -37,15 +38,21 @@ templ ScrollPage(
 						}
 					</h1>
 				</div>
-				if thread.SenderName != "" {
-					<span data-ignore class="rounded-full border border-gold/30 bg-grimoire px-4 py-1.5 text-xs font-medium text-copper">
-						From { thread.SenderName }
+				<div class="flex items-center gap-2">
+					<span class="inline-flex items-center gap-1.5 rounded-full border border-sage/40 bg-sage/10 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-sage uppercase">
+						<span class="h-1.5 w-1.5 rounded-full bg-sage animate-pulse"></span>
+						Live Scroll
 					</span>
-				} else {
-					<span class="rounded-full border border-gold/30 bg-grimoire px-4 py-1.5 text-xs font-medium text-ash">
-						Secret Admirer
-					</span>
-				}
+					if thread.SenderName != "" {
+						<span data-ignore class="rounded-full border border-gold/30 bg-grimoire px-4 py-1.5 text-xs font-medium text-copper">
+							From { thread.SenderName }
+						</span>
+					} else {
+						<span class="rounded-full border border-gold/30 bg-grimoire px-4 py-1.5 text-xs font-medium text-ash">
+							Secret Admirer
+						</span>
+					}
+				</div>
 			</div>
 
 			<!-- Date Request Context Summary (data-ignore on all user-supplied text) -->
@@ -133,6 +140,13 @@ templ ScrollPage(
 				</div>
 			}
 
+			<!-- Realtime SSE subscription anchor -->
+			<div
+				class="hidden"
+				aria-hidden="true"
+				data-init={ fmt.Sprintf("@get('/scroll/%s/stream?count=%d', {retry: 'always', retryInterval: 1000, retryScaler: 1.5, retryMaxWait: 10000, retryMaxCount: 10000, filterSignals: {include: /^$/}})", thread.ID, len(thread.Messages)) }
+			></div>
+
 			<!-- Conversation Thread -->
 			@ScrollMessagesList(thread.Messages)
 
@@ -141,6 +155,7 @@ templ ScrollPage(
 				<form
 					id="scroll-reply-form"
 					class="relative z-10 space-y-4"
+					data-signals="{scrollReplyBody: ''}"
 					data-on:submit__prevent={ fmt.Sprintf("@post('/scroll/%s/reply', {contentType: 'form'})", thread.ID) }
 				>
 					<input type="hidden" name="form_ts" value={ formTS }/>
@@ -165,6 +180,7 @@ templ ScrollPage(
 						rows="4"
 						maxlength="4000"
 						required
+						data-bind="scrollReplyBody"
 						placeholder="Write your reply on the scroll..."
 						class="w-full rounded-xl border border-gold/30 bg-obsidian/75 px-4 py-3 text-sm leading-relaxed text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"
 					></textarea>
@@ -175,7 +191,8 @@ templ ScrollPage(
 
 					<div id="scroll-reply-error" aria-live="polite"></div>
 
-					<div class="flex justify-end">
+					<div class="flex items-center justify-between gap-4">
+						<span class="text-[11px] text-ash/80">Ctrl+Enter / ⌘+Enter to send</span>
 						<button
 							type="submit"
 							class="rounded-full border border-gold/40 bg-wax px-6 py-2.5 text-sm font-semibold text-moonbone hover:bg-wax-hover transition-colors cursor-pointer"
@@ -200,13 +217,14 @@ templ ScrollPage(
 
 templ ScrollMessagesList(messages []store.Note) {
 	<div id="scroll-messages" class="space-y-4">
-		for _, m := range messages {
+		for i, m := range messages {
 			<article
+				id={ fmt.Sprintf("scroll-msg-%d", i) }
 				data-ignore
 				class={
 					"rounded-2xl border p-6 space-y-2",
-					templ.KV("border-gold/35 bg-grimoire/95", m.Author == "alex"),
-					templ.KV("border-copper/30 bg-nightshade/75", m.Author != "alex"),
+					templ.KV("border-gold/40 bg-grimoire/95 mr-4 sm:mr-12", m.Author == "alex"),
+					templ.KV("border-copper/35 bg-nightshade/80 ml-4 sm:ml-12", m.Author != "alex"),
 				}
 			>
 				<div class="flex items-center justify-between text-xs">
@@ -217,7 +235,9 @@ templ ScrollMessagesList(messages []store.Note) {
 							Visitor
 						}
 					</span>
-					<time class="text-ash">{ m.SentAt.UTC().Format("Jan 2, 2006 · 15:04 UTC") }</time>
+					<time datetime={ m.SentAt.UTC().Format(time.RFC3339) } data-local-time class="text-ash">
+						{ m.SentAt.UTC().Format("Jan 2, 2006 · 15:04 UTC") }
+					</time>
 				</div>
 				<p class="whitespace-pre-wrap text-sm leading-relaxed text-moonbone">{ m.Body }</p>
 			</article>

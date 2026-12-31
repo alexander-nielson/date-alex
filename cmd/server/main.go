@@ -139,6 +139,7 @@ func newServerHandler(
 	mux.Handle("POST /submit/message", rateLimiter.Middleware(http.HandlerFunc(sub.HandleMessage)))
 
 	mux.HandleFunc("GET /scroll/{token}", scr.ViewScroll)
+	mux.HandleFunc("GET /scroll/{token}/stream", scr.StreamScroll)
 	mux.Handle("POST /scroll/{token}/reply", rateLimiter.Middleware(http.HandlerFunc(scr.HandleReply)))
 	mux.Handle("POST /scroll/{token}/upgrade", rateLimiter.Middleware(http.HandlerFunc(scr.HandleUpgrade)))
 

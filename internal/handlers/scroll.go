@@ -1,10 +1,12 @@
 package handlers
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"net"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
@@ -16,16 +18,26 @@ import (
 	"github.com/alexander-nielson/date-alex/ui/layouts"
 )
 
+const defaultStreamMaxDuration = 45 * time.Second
+
 // ScrollHandler serves the private two-way Secret Scroll conversation routes.
 type ScrollHandler struct {
-	Store            store.ThreadStore
-	Turnstile        security.TurnstileVerifier
-	Notifier         ThreadNotifier
-	SigningSecret    []byte
-	BaseURL          string
-	TurnstileSiteKey string
-	IsCloudEnv       bool
-	NowFn            func() time.Time
+	Store             store.ThreadStore
+	Turnstile         security.TurnstileVerifier
+	Notifier          ThreadNotifier
+	SigningSecret     []byte
+	BaseURL           string
+	TurnstileSiteKey  string
+	IsCloudEnv        bool
+	StreamMaxDuration time.Duration
+	NowFn             func() time.Time
+}
+
+func (h *ScrollHandler) streamMaxDuration() time.Duration {
+	if h.StreamMaxDuration > 0 {
+		return h.StreamMaxDuration
+	}
+	return defaultStreamMaxDuration
 }
 
 func (h *ScrollHandler) now() time.Time {
@@ -153,7 +165,77 @@ func (h *ScrollHandler) HandleReply(w http.ResponseWriter, r *http.Request) {
 	sse := datastar.NewSSE(w, r)
 	_ = sse.PatchElementTempl(components.FormErrorBanner("scroll-reply-error", ""))
 	_ = sse.PatchElementTempl(components.ScrollMessagesList(updated.Messages))
-	_ = sse.PatchElements(`<textarea id="scroll-reply-body" name="body" rows="4" maxlength="4000" required placeholder="Write your reply on the scroll..." class="w-full rounded-xl border border-gold/30 bg-obsidian/75 px-4 py-3 text-sm leading-relaxed text-moonbone placeholder:text-ash/60 focus:border-gold focus:outline-none"></textarea>`)
+	_ = sse.MarshalAndPatchSignals(map[string]any{"scrollReplyBody": ""})
+}
+
+// StreamScroll handles GET /scroll/{token}/stream to push realtime message updates over SSE.
+func (h *ScrollHandler) StreamScroll(w http.ResponseWriter, r *http.Request) {
+	token := r.PathValue("token")
+	if !store.IsValidThreadID(token) {
+		http.NotFound(w, r)
+		return
+	}
+
+	if _, err := h.Store.Get(r.Context(), token); err != nil {
+		if errors.Is(err, store.ErrNotFound) {
+			http.NotFound(w, r)
+			return
+		}
+		http.Error(w, "unable to load scroll", http.StatusInternalServerError)
+		return
+	}
+
+	rc := http.NewResponseController(w)
+	_ = rc.SetWriteDeadline(time.Time{})
+
+	w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate")
+	w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+	w.Header().Set("X-Accel-Buffering", "no")
+
+	lastCount := -1
+	if rawID := strings.TrimSpace(r.Header.Get("Last-Event-ID")); rawID != "" {
+		if n, err := strconv.Atoi(rawID); err == nil && n >= 0 {
+			lastCount = n
+		}
+	} else if rawCount := strings.TrimSpace(r.URL.Query().Get("count")); rawCount != "" {
+		if n, err := strconv.Atoi(rawCount); err == nil && n >= 0 {
+			lastCount = n
+		}
+	}
+
+	streamCtx, cancel := context.WithTimeout(r.Context(), h.streamMaxDuration())
+	defer cancel()
+
+	updates, err := h.Store.Watch(streamCtx, token)
+	if err != nil {
+		if errors.Is(err, store.ErrNotFound) {
+			http.NotFound(w, r)
+			return
+		}
+		http.Error(w, "unable to stream scroll", http.StatusInternalServerError)
+		return
+	}
+
+	sse := datastar.NewSSE(w, r)
+	for {
+		select {
+		case <-streamCtx.Done():
+			return
+		case t, ok := <-updates:
+			if !ok {
+				return
+			}
+			if t != nil && len(t.Messages) != lastCount {
+				lastCount = len(t.Messages)
+				if err := sse.PatchElementTempl(
+					components.ScrollMessagesList(t.Messages),
+					datastar.WithPatchElementsEventID(strconv.Itoa(lastCount)),
+				); err != nil {
+					return
+				}
+			}
+		}
+	}
 }
 
 // HandleUpgrade handles POST /scroll/{token}/upgrade to share a visitor's phone number.
