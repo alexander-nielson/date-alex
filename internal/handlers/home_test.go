@@ -78,6 +78,11 @@ func TestHomeAndHealthz(t *testing.T) {
 	if strings.Index(body, profile.Epigraph.Author) >= strings.Index(body, "A Few Things You Should Know") {
 		t.Error("GET / should render epigraph before Positive Qualities section")
 	}
+	for _, want := range []string{"THE FOOL", "THE MAGICIAN", "XVIII", "THE MOON", "THE STAR"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("GET / missing Major Arcana tarot label %q", want)
+		}
+	}
 	if !strings.Contains(raw, `<meta name="robots" content="noindex, nofollow"`) || !strings.Contains(raw, `<meta name="robots" content="noai, noimageai"`) {
 		t.Error("GET / missing noindex/noai robots meta tags")
 	}
