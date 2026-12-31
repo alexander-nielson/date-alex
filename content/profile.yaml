@@ -18,15 +18,15 @@ vitals:
   - label: "Chart"
     value: "Libra ☉ · Libra ☽ · Cancer ↑"
   - label: "Home"
-    value: "Wizard Lair · 2 Cats · No TV "
+    value: "Wizard Lair · 2 Cats · No TV"
 
 positive_qualities:
   - title: "Spiritual"
     description: "I've been a practicing Zen Buddhist since 2022 with a strong daily practice, and I also identify as a mystic who loves all things occult and witchy. Catch me on mountain trails or vibing in the woods doing a little chanting."
   - title: "Deep Connection"
-    description: "I love building real bonds by sharing our challenges, joys, and philosophies - I want to hear what makes your brain tick. Tell me your special interests. I have a big heart and love being around wholesome, compassionate people."
+    description: "I love building real bonds by sharing our challenges, joys, and philosophies, and I love being around wholesome, compassionate people."
   - title: "Neurodivergent AF"
-    description: "ADHD + Autism means thoughtful problem-solving and curated gifts that genuinely make life easier. My ADHD creates chaos and my 'tism tames it with order-so yes, I have hella organized bins for all my hobbies."
+    description: "ADHD + Autism means thoughtful problem-solving and curated gifts that genuinely make life easier. My ADHD creates chaos and my 'tism tames it with order - so yes, I have hella organized bins for all my hobbies."
   - title: "Reliable Problem Solver (When You Want It)"
     description: "Always down to just listen and be present first. When you do want help, I bring my day-job brain to ease your load. I love helping people solve problems and make life easier, but I also know when to step back and let you handle things your way."
 
@@ -40,7 +40,7 @@ gallery:
     arcana_name: "THE FOOL"
     placeholder_glyph: "PLAY · INTRO CLIP"
   - title: "Aura Farming"
-    caption: "Foggy Redwoods coast, black rain shell, maximum main-character energy."
+    caption: "Foggy Redwoods coast, black rain shell, zero visibility."
     url: "https://storage.googleapis.com/alex-love-prod-datealex-media/gallery/v1/gallery-aura-farming.webp"
     kind: "image"
     arcana_number: "I"
@@ -86,7 +86,7 @@ life_philosophy:
     - "Presence over screens - no social media, no TV in the house, and full attention when we're together."
     - "Compassion in action - listen with warmth first, and happily support you in solving problems when you want a hand."
     - "Spirituality - Zen meditation and rituals, witchcraft, and reverence for nature."
-    - "Directness wrapped in warmth - neurodivergent honesty, healthy attachment, and zero mixed signals."
+    - "Direct & warm - neurodivergent honesty, healthy attachment, and zero mixed signals."
 
 personality_notes:
   - label: "Zodiac"
@@ -98,7 +98,7 @@ personality_notes:
   - label: "Love Languages"
     value: "All of them... duh! Extra bonus points for cuddles, head scratches, and telling me how much you love me."
   - label: "Neurodivergence"
-    value: "Autistic + ADHD - hyperfixations for days. One of the best things you can do is tell me about your special interests."
+    value: "Autistic + ADHD - hyperfixations for days, organized hobby bins, and zero small-talk energy."
 
 home_and_rhythm:
   ideal_sunday: "Wake up around 5 AM for breakfast and a mountain hike or trail run, shower, grab smoothies or brunch, make some art or crafts together, trade massages, and snuggle."
@@ -106,7 +106,7 @@ home_and_rhythm:
   cats_and_family: "Two cats (Mouse & Oliver) and no kids yet. Kids aren't a dealbreaker either way - I've had a few intuitive nudges lately that I might be a girl-dad one day, though right now I'm simply focused on finding the right woman."
 
 desired_partner_traits:
-  - "You embody kindness and compassion, strive for healthy attachment, and want a genuine long-term partner (no one-night stands or situationships)."
+  - "You're genuinely kind, emotionally grounded, and looking for a real long-term partner."
   - "You have a spiritual, mindful, or witchy streak - whether Buddhism, witchcraft/tarot, or simply reverence for nature."
   - "You enjoy long walks on piña coladas, sipping the beach - plus trail runs, mountain adventures, and snuggling with a good book."
   - "You light up talking about your special interests and want a partner who loves learning how your brain ticks."
@@ -130,8 +130,8 @@ currently_into:
   daily_ritual: "My mobility routine with a lacrosse ball and Hip Hook."
   icebreakers:
     - "Tell me your favorite tarot or divination card"
-    - "What could you give an impromptu TED Talk on right now?"
-    - "Would you rather fight one horse-sized duck or 100 duck-sized horses?"
+    - "What's a niche topic you could ramble about for 45 minutes straight?"
+    - "What's the most unhinged rabbit hole you've gone down at 2 AM?"
 
 interest_tags:
   - "Witchcraft & Rituals"
@@ -186,7 +186,7 @@ first_dates:
     title: "Pitch Your Own Idea"
     vibe: "You pick the spot in SLC - I'm game."
 
-cozy_home_note: "While I'm always down for an adventure, I connect best one-on-one in my lair-and I want you to feel completely safe and comfortable before coming over, so these are great for after we've met and vibed."
+cozy_home_note: "While I'm always down for an adventure, I connect best one-on-one in my lair - and I want you to feel completely safe and comfortable before coming over, so these are great for after we've met and vibed."
 
 cozy_home_dates:
   - slug: "home-tea-tarot"
