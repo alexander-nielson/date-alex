@@ -26,7 +26,7 @@ positive_qualities:
   - title: "Deep Connection"
     description: "I love building real bonds by sharing our challenges, joys, and philosophies - I want to hear what makes your brain tick. Tell me your special interests. I have a big heart and love being around wholesome, compassionate people."
   - title: "Neurodivergent AF"
-    description: "ADHD + Autism means thoughtful problem-solving and curated gifts that genuinely make life easier. My ADHD creates chaos and my 'tism tames it with order - so yes, I have hella organized bins for all my hobbies."
+    description: "ADHD + Autism means thoughtful problem-solving and curated gifts that genuinely make life easier. My ADHD creates chaos and my 'tism tames it with order-so yes, I have hella organized bins for all my hobbies."
   - title: "Reliable Problem Solver (When You Want It)"
     description: "Always down to just listen and be present first. When you do want help, I bring my day-job brain to ease your load. I love helping people solve problems and make life easier, but I also know when to step back and let you handle things your way."
 
@@ -109,6 +109,12 @@ currently_into:
     - "Shinnobu"
     - "Luis Miguel"
     - "Clairo"
+    - "The Marias"
+    - "Tennis"
+    - "$uicideboy$"
+    - "Ghostemane"
+    - "1986 OMEGA TRIBE"
+    - "Blood Orange"
   daily_ritual: "My mobility routine with a lacrosse ball and Hip Hook."
   icebreakers:
     - "Tell me your favorite tarot or divination card"
@@ -168,7 +174,7 @@ first_dates:
     title: "Pitch Your Own Idea"
     vibe: "You pick the spot in SLC - I'm game."
 
-cozy_home_note: "While I'm always down for an adventure, I connect best one-on-one in my lair - and I want you to feel completely safe and comfortable before coming over, so these are great for after we've met and vibed."
+cozy_home_note: "While I'm always down for an adventure, I connect best one-on-one in my lair-and I want you to feel completely safe and comfortable before coming over, so these are great for after we've met and vibed."
 
 cozy_home_dates:
   - slug: "home-tea-tarot"
