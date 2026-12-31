@@ -58,6 +58,14 @@ func TestHomeAndHealthz(t *testing.T) {
 	if !strings.Contains(body, "/static/styles.css?v=") || !strings.Contains(body, "/static/main.js?v=") {
 		t.Error("GET / should reference cache-busted asset URLs")
 	}
+	for _, want := range []string{`/static/favicon.svg?v=`, `/favicon.ico`, `/apple-touch-icon.png`} {
+		if !strings.Contains(raw, want) {
+			t.Errorf("GET / missing favicon link %q", want)
+		}
+	}
+	if strings.Contains(raw, "onerror=") {
+		t.Error("GET / should not contain inline onerror event handlers (CSP)")
+	}
 	if profile.Gallery[0].Title != "A Quick Hello" {
 		t.Errorf("gallery[0] = %q, want A Quick Hello", profile.Gallery[0].Title)
 	}

@@ -95,7 +95,7 @@ func Hero(h content.HeroSection, vitals []content.VitalPill) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "\" alt=\"Portrait of Alex Nielson\" class=\"h-full w-full object-cover\" loading=\"eager\" onerror=\"this.style.display='none';this.nextElementSibling.style.display='flex';\"><div class=\"hidden h-full w-full flex-col items-center justify-center p-8 text-center\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "\" alt=\"Portrait of Alex Nielson\" data-portrait-img=\"true\" class=\"h-full w-full object-cover\" loading=\"eager\"><div class=\"hidden h-full w-full flex-col items-center justify-center p-8 text-center\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

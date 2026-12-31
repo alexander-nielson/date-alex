@@ -47,9 +47,9 @@ templ Hero(h content.HeroSection, vitals []content.VitalPill) {
 								<img
 									src={ h.PortraitURL }
 									alt="Portrait of Alex Nielson"
+									data-portrait-img="true"
 									class="h-full w-full object-cover"
 									loading="eager"
-									onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
 								/>
 								<div class="hidden h-full w-full flex-col items-center justify-center p-8 text-center">
 									@heroPortraitPlaceholder(h.PortraitCaption)

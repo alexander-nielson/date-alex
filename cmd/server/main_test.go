@@ -77,7 +77,28 @@ func TestFullStackCloudEnvironmentsAndEmbeddedAssets(t *testing.T) {
 				}
 			}
 
-			// 5. Crawler & AI agent opt-out files served with X-Robots-Tag noindex
+			// 5. Favicons served with expected Content-Types
+			for _, fav := range []struct {
+				path string
+				ct   string
+			}{
+				{"/favicon.ico", "image/x-icon"},
+				{"/apple-touch-icon.png", "image/png"},
+				{"/static/favicon.svg", "image/svg+xml"},
+			} {
+				reqFav := httptest.NewRequest(http.MethodGet, fav.path, nil)
+				reqFav.Header.Set(middleware.OriginSecretHeader, originSecret)
+				recFav := httptest.NewRecorder()
+				handler.ServeHTTP(recFav, reqFav)
+				if recFav.Code != http.StatusOK || recFav.Body.Len() == 0 {
+					t.Fatalf("GET %s status=%d len=%d, want 200 non-empty", fav.path, recFav.Code, recFav.Body.Len())
+				}
+				if got := recFav.Header().Get("Content-Type"); !strings.Contains(got, fav.ct) {
+					t.Errorf("GET %s Content-Type = %q, want %q", fav.path, got, fav.ct)
+				}
+			}
+
+			// 6. Crawler & AI agent opt-out files served with X-Robots-Tag noindex
 			for _, botPath := range []string{"/robots.txt", "/llms.txt", "/ai.txt"} {
 				reqBot := httptest.NewRequest(http.MethodGet, botPath, nil)
 				reqBot.Header.Set(middleware.OriginSecretHeader, originSecret)
