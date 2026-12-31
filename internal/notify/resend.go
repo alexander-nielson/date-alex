@@ -131,6 +131,7 @@ type SafeDateSummary struct {
 	HasCustomInterest bool
 	Availability      []string
 	HasTimingNote     bool
+	HasExtraContext   bool
 }
 
 // BuildSafeDateSummary filters a Thread through the embedded profile allowlist.
@@ -183,6 +184,7 @@ func BuildSafeDateSummary(p *content.Profile, t *store.Thread) SafeDateSummary {
 		}
 	}
 	s.HasTimingNote = strings.TrimSpace(t.PreferredDay) != ""
+	s.HasExtraContext = strings.TrimSpace(t.ExtraContext) != ""
 	return s
 }
 
@@ -206,7 +208,8 @@ var visitorDateReceiptTmpl = template.Must(template.New("visitorDateReceipt").Pa
       {{if .Interests}}<p style="margin:0 0 6px 0;color:#A39B93;">Shared Interests: <strong style="color:#EAE2D3;">{{.InterestsJoined}}</strong></p>{{end}}
       {{if .HasCustomInterest}}<p style="margin:0 0 6px 0;color:#A39B93;">Extra Interests: <strong style="color:#EAE2D3;">Saved with your invitation</strong></p>{{end}}
       {{if .Availability}}<p style="margin:0 0 6px 0;color:#A39B93;">Availability: <strong style="color:#EAE2D3;">{{.AvailabilityJoined}}</strong></p>{{end}}
-      {{if .HasTimingNote}}<p style="margin:0 0 0 0;color:#A39B93;">Timing Note: <strong style="color:#EAE2D3;">Saved with your invitation</strong></p>{{end}}
+      {{if .HasTimingNote}}<p style="margin:0 0 6px 0;color:#A39B93;">Timing Note: <strong style="color:#EAE2D3;">Saved with your invitation</strong></p>{{end}}
+      {{if .HasExtraContext}}<p style="margin:0 0 0 0;color:#A39B93;">Additional Context: <strong style="color:#EAE2D3;">Saved with your invitation</strong></p>{{end}}
     </div>
     <p style="margin:18px 0 0 0;font-size:14px;line-height:1.5;color:#A39B93;font-family:sans-serif;">
       - Alex Nielson
@@ -265,6 +268,9 @@ func BuildVisitorDateConfirmationEmail(summary SafeDateSummary) (subject, htmlBo
 	}
 	if summary.HasTimingNote {
 		txt.WriteString("- Timing Note: Saved with your invitation\n")
+	}
+	if summary.HasExtraContext {
+		txt.WriteString("- Additional Context: Saved with your invitation\n")
 	}
 	txt.WriteString("\n- Alex Nielson")
 	return subject, htmlBody, txt.String()

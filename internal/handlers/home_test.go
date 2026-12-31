@@ -79,6 +79,7 @@ func TestHomeAndHealthz(t *testing.T) {
 		`<meta name="format-detection" content="telephone=no"`,
 		`aria-label="Quick navigation"`,
 		`inputmode="tel"`,
+		`name="extra_context"`,
 	} {
 		if !strings.Contains(raw, want) {
 			t.Errorf("GET / missing mobile enhancement %q", want)

@@ -291,6 +291,7 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 	}
 	availability := cleanSlice(r.Form["availability"], 10, 60)
 	preferredDay := truncateClean(r.FormValue("preferred_day"), MaxPrefDayLen)
+	extraContext := truncateClean(r.FormValue("extra_context"), MaxCustomIdeaLen)
 
 	tierLabel := "First Date (Out in SLC)"
 	if dateTier == "cozy_home" {
@@ -321,6 +322,9 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 	if preferredDay != "" {
 		summaryLines = append(summaryLines, "Timing note: "+preferredDay)
 	}
+	if extraContext != "" {
+		summaryLines = append(summaryLines, "Additional context: "+extraContext)
+	}
 
 	id, err := store.NewThreadID()
 	if err != nil {
@@ -348,6 +352,7 @@ func (h *SubmissionHandler) HandleDate(w http.ResponseWriter, r *http.Request) {
 		DessertChoice: dessertChoice,
 		Availability:  availability,
 		PreferredDay:  preferredDay,
+		ExtraContext:  extraContext,
 		Messages: []store.Note{
 			{Author: "visitor", Body: strings.Join(summaryLines, "\n"), SentAt: now},
 		},
