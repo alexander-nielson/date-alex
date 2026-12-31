@@ -64,9 +64,7 @@ templ Hero(h content.HeroSection, vitals []content.VitalPill) {
 							if h.IntroVideoURL != "" {
 								<span>A quick hello in person</span>
 								<a
-									href={ templ.SafeURL(h.IntroVideoURL) }
-									target="_blank"
-									rel="noopener noreferrer"
+									href="#intro-video"
 									class="font-semibold text-copper hover:text-gold transition-colors"
 								>
 									Watch intro clip →

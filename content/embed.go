@@ -59,6 +59,7 @@ type GalleryItem struct {
 	Title            string `yaml:"title"`
 	Caption          string `yaml:"caption"`
 	URL              string `yaml:"url"`
+	PosterURL        string `yaml:"poster_url,omitempty"`
 	Kind             string `yaml:"kind"` // "image" | "video"
 	PlaceholderGlyph string `yaml:"placeholder_glyph"`
 }
